@@ -1,118 +1,514 @@
 
-// ==========================================
-// REBECCA DEARRY — ABOUT ME INTERACTIONS
-// ==========================================
+"use strict";
 
-(() => {
+/* ==========================================
+   REBECCA DEARRY, RN
+   ABOUT ME — INTERACTIVE ART GALLERY
+   ========================================== */
 
-    const page = document.querySelector('.about-page');
+document.addEventListener("DOMContentLoaded", () => {
 
-    if (!page) return;
+    const root = document.documentElement;
 
-    const stories = [
-        ...page.querySelectorAll('details.about-story')
-    ];
+    const themeButton =
+        document.getElementById("theme");
 
-    const expand = page.querySelector('#about-expand');
+    const arcadeButton =
+        document.getElementById("arcade");
 
-    // 01. UPDATE EXPAND ALL BUTTON
+    const viewer =
+        document.getElementById("viewer");
 
-    const update = () => {
+    const viewerImage =
+        document.getElementById("viewer-image");
 
-        const allOpen = stories.every(story => story.open);
+    const viewerTitle =
+        document.getElementById("viewer-title");
 
-        expand.textContent = allOpen
-            ? 'Collapse all −'
-            : 'Expand all ＋';
-    };
+    const closeViewer =
+        document.getElementById("close-viewer");
 
-    // 02. EXPAND OR COLLAPSE ALL STORIES
+    let lastArtwork = null;
 
-    expand.hidden = false;
+    /* ==========================================
+       SAFE LOCAL STORAGE
+       ========================================== */
 
-    expand.addEventListener('click', () => {
+    function readPreference(key) {
 
-        const open = !stories.every(story => story.open);
+        try {
+            return localStorage.getItem(key);
+        } catch {
+            return null;
+        }
 
-        stories.forEach(story => {
-            story.open = open;
-        });
+    }
 
-        update();
-    });
+    function savePreference(key, value) {
 
-    // 03. TRACK INDIVIDUAL STORIES
+        try {
+            localStorage.setItem(key, value);
+        } catch {
+            // Continue without saved preferences.
+        }
 
-    stories.forEach(story => {
+    }
 
-        story.addEventListener('toggle', update);
+    /* ==========================================
+       LIGHT AND DARK MODE
+       ========================================== */
 
-    });
+    function setTheme(theme) {
 
-    // 04. INTERACTIVE TABLE OF CONTENTS
+        root.dataset.theme = theme;
 
-    page.querySelectorAll('.about-index a').forEach(link => {
+        const isLight = theme === "light";
 
-        link.addEventListener('click', () => {
+        if (themeButton) {
 
-            const story = document.getElementById(
-                link.hash.slice(1)
+            themeButton.textContent = isLight
+                ? "Dark mode"
+                : "Light mode";
+
+            themeButton.setAttribute(
+                "aria-pressed",
+                String(isLight)
             );
 
-            if (story) {
-                story.open = true;
+            themeButton.setAttribute(
+                "aria-label",
+                isLight
+                    ? "Switch to dark mode"
+                    : "Switch to light mode"
+            );
+
+        }
+
+        savePreference(
+            "rebecca-about-theme",
+            theme
+        );
+
+    }
+
+    const savedTheme =
+        readPreference("rebecca-about-theme");
+
+    setTheme(
+        savedTheme === "light"
+            ? "light"
+            : "dark"
+    );
+
+    if (themeButton) {
+
+        themeButton.addEventListener("click", () => {
+
+            const nextTheme =
+                root.dataset.theme === "dark"
+                    ? "light"
+                    : "dark";
+
+            setTheme(nextTheme);
+
+        });
+
+    }
+
+    /* ==========================================
+       OPTIONAL RETRO ARCADE MODE
+       OFF BY DEFAULT
+       ========================================== */
+
+    root.classList.remove("arcade");
+
+    if (arcadeButton) {
+
+        arcadeButton.textContent = "Arcade: off";
+
+        arcadeButton.setAttribute(
+            "aria-pressed",
+            "false"
+        );
+
+        arcadeButton.addEventListener("click", () => {
+
+            const arcadeOn =
+                root.classList.toggle("arcade");
+
+            arcadeButton.textContent = arcadeOn
+                ? "Arcade: on"
+                : "Arcade: off";
+
+            arcadeButton.setAttribute(
+                "aria-pressed",
+                String(arcadeOn)
+            );
+
+        });
+
+    }
+
+    /* ==========================================
+       ORIGINAL ARTWORK VIEWER
+       ========================================== */
+
+    const artworkLinks =
+        document.querySelectorAll("[data-art]");
+
+    artworkLinks.forEach(link => {
+
+        const image =
+            link.querySelector("img");
+
+        const missing =
+            link.querySelector(".missing");
+
+        const zoom =
+            link.querySelector(".zoom");
+
+        if (!image) {
+            return;
+        }
+
+        /* Handle missing artwork gracefully */
+
+        function handleMissingImage() {
+
+            image.hidden = true;
+
+            if (missing) {
+                missing.hidden = false;
+            }
+
+            if (zoom) {
+                zoom.hidden = true;
+            }
+
+            link.classList.add("artwork-unavailable");
+
+            link.setAttribute(
+                "aria-disabled",
+                "true"
+            );
+
+            link.removeAttribute("href");
+
+            link.style.cursor = "default";
+
+        }
+
+        image.addEventListener(
+            "error",
+            handleMissingImage
+        );
+
+        if (
+            image.complete &&
+            image.naturalWidth === 0
+        ) {
+            handleMissingImage();
+        }
+
+        /* Open artwork at full available size */
+
+        link.addEventListener("click", event => {
+
+            if (
+                link.classList.contains(
+                    "artwork-unavailable"
+                )
+            ) {
+
+                event.preventDefault();
+                return;
+
+            }
+
+            if (
+                !viewer ||
+                !viewerImage ||
+                !viewerTitle ||
+                typeof viewer.showModal !== "function"
+            ) {
+                return;
+            }
+
+            if (
+                event.ctrlKey ||
+                event.metaKey ||
+                event.shiftKey ||
+                event.altKey
+            ) {
+                return;
+            }
+
+            event.preventDefault();
+
+            lastArtwork = link;
+
+            viewerImage.src = link.href;
+
+            viewerImage.alt = image.alt;
+
+            viewerTitle.textContent =
+                image.alt || "Artwork";
+
+            viewer.showModal();
+
+            document.body.style.overflow = "hidden";
+
+        });
+
+    });
+
+    /* Close artwork viewer */
+
+    if (closeViewer && viewer) {
+
+        closeViewer.addEventListener("click", () => {
+
+            viewer.close();
+
+        });
+
+    }
+
+    /* Close by clicking outside the dialog */
+
+    if (viewer) {
+
+        viewer.addEventListener("click", event => {
+
+            if (event.target !== viewer) {
+                return;
+            }
+
+            const bounds =
+                viewer.getBoundingClientRect();
+
+            const outside =
+                event.clientX < bounds.left ||
+                event.clientX > bounds.right ||
+                event.clientY < bounds.top ||
+                event.clientY > bounds.bottom;
+
+            if (outside) {
+                viewer.close();
             }
 
         });
 
+        /* Restore page when viewer closes */
+
+        viewer.addEventListener("close", () => {
+
+            document.body.style.overflow = "";
+
+            if (viewerImage) {
+                viewerImage.removeAttribute("src");
+            }
+
+            if (lastArtwork) {
+
+                lastArtwork.focus({
+                    preventScroll: true
+                });
+
+            }
+
+        });
+
+    }
+
+    /* ==========================================
+       EXPANDABLE STORIES
+       ========================================== */
+
+    const storyDetails =
+        document.querySelectorAll(".story details");
+
+    storyDetails.forEach(details => {
+
+        const summary =
+            details.querySelector("summary");
+
+        if (!summary) {
+            return;
+        }
+
+        details.addEventListener("toggle", () => {
+
+            summary.textContent = details.open
+                ? "Close story"
+                : "Read my story";
+
+        });
+
     });
 
-    // 05. DIRECT LINKS TO INDIVIDUAL STORIES
+    /* ==========================================
+       SUBTLE SCROLL ANIMATIONS
+       ========================================== */
 
-    const linkedStory = document.getElementById(
-        location.hash.slice(1)
+    const stories =
+        document.querySelectorAll(".story");
+
+    const reducedMotion =
+        window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+    if (
+        "IntersectionObserver" in window &&
+        !reducedMotion
+    ) {
+
+        const revealObserver =
+            new IntersectionObserver(entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add(
+                            "reveal"
+                        );
+
+                        revealObserver.unobserve(
+                            entry.target
+                        );
+
+                    }
+
+                });
+
+            }, {
+                threshold: 0.12
+            });
+
+        stories.forEach(story => {
+
+            revealObserver.observe(story);
+
+        });
+
+    }
+
+    /* ==========================================
+       ACTIVE CHAPTER NAVIGATION
+       ========================================== */
+
+    const chapterLinks =
+        document.querySelectorAll(".chapters a");
+
+    const sections =
+        document.querySelectorAll(
+            "#intro, .story, #favorites"
+        );
+
+    function activateChapter(id) {
+
+        chapterLinks.forEach(link => {
+
+            const active =
+                link.hash === "#" + id;
+
+            link.classList.toggle(
+                "active",
+                active
+            );
+
+            if (active) {
+
+                link.setAttribute(
+                    "aria-current",
+                    "location"
+                );
+
+            } else {
+
+                link.removeAttribute(
+                    "aria-current"
+                );
+
+            }
+
+        });
+
+    }
+
+    function updateChapter() {
+
+        const marker =
+            window.innerHeight * 0.35;
+
+        let current = "intro";
+
+        sections.forEach(section => {
+
+            const bounds =
+                section.getBoundingClientRect();
+
+            if (bounds.top <= marker) {
+
+                current = section.id;
+
+            }
+
+        });
+
+        const nearBottom =
+            window.scrollY + window.innerHeight >=
+            document.documentElement.scrollHeight - 30;
+
+        if (nearBottom) {
+            current = "favorites";
+        }
+
+        activateChapter(current);
+
+    }
+
+    let scrollScheduled = false;
+
+    window.addEventListener("scroll", () => {
+
+        if (!scrollScheduled) {
+
+            scrollScheduled = true;
+
+            window.requestAnimationFrame(() => {
+
+                updateChapter();
+
+                scrollScheduled = false;
+
+            });
+
+        }
+
+    }, {
+        passive: true
+    });
+
+    window.addEventListener(
+        "resize",
+        updateChapter
     );
 
-    if (stories.includes(linkedStory)) {
+    chapterLinks.forEach(link => {
 
-        linkedStory.open = true;
+        link.addEventListener("click", () => {
 
-    }
-
-    // 06. SUBTLE MOUSE-RESPONSIVE BACKGROUND
-
-    const supportsMouse = window.matchMedia(
-        '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
-    ).matches;
-
-    if (supportsMouse) {
-
-        page.addEventListener('pointermove', event => {
-
-            if (event.pointerType !== 'mouse') return;
-
-            page.style.setProperty(
-                '--about-x',
-                `${event.clientX}px`
+            activateChapter(
+                link.hash.substring(1)
             );
-
-            page.style.setProperty(
-                '--about-y',
-                `${event.clientY}px`
-            );
-
-            page.classList.add('about-glow');
 
         });
 
-        page.addEventListener('pointerleave', () => {
+    });
 
-            page.classList.remove('about-glow');
+    updateChapter();
 
-        });
-
-    }
-
-    update();
-
-})();
+});

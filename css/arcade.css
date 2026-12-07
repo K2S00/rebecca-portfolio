@@ -1,0 +1,793 @@
+
+/* ==========================================
+   REBECCA.EXE — ARCADE MODE 2.0
+   Optional retro gaming experience
+   ========================================== */
+
+:root {
+    --arcade-pink: #ff43dc;
+    --arcade-purple: #b65cff;
+    --arcade-green: #74fbd5;
+    --arcade-yellow: #ffe66d;
+    --arcade-black: #090911;
+    --arcade-panel: #141421;
+    --arcade-font: "Courier New", monospace;
+}
+
+/* ==========================================
+   NORMAL MODE PROTECTION
+   ========================================== */
+
+html:not(.arcade) .arcade-only {
+    display: none !important;
+}
+
+/* ==========================================
+   ARCADE THEME
+   ========================================== */
+
+html.arcade {
+    --bg: #090911;
+    --surface: #141421;
+    --surface-alt: #1d192c;
+    --text: #f5f1ff;
+    --muted: #b8b4d1;
+    --line: #44315c;
+    --accent: #ff43dc;
+    --accent-text: #74fbd5;
+
+    color-scheme: dark;
+}
+
+html.arcade body {
+    background-color: var(--arcade-black);
+
+    background-image:
+        radial-gradient(
+            ellipse at 15% 20%,
+            rgba(182, 92, 255, .09),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 85% 70%,
+            rgba(116, 251, 213, .05),
+            transparent 40%
+        );
+
+    cursor: crosshair;
+}
+
+/* Arcade mode always uses a dark screen */
+
+html.arcade[data-theme="light"] {
+    --bg: #090911;
+    --surface: #141421;
+    --surface-alt: #1d192c;
+    --text: #f5f1ff;
+    --muted: #b8b4d1;
+    --line: #44315c;
+    --accent: #ff43dc;
+    --accent-text: #74fbd5;
+}
+
+/* ==========================================
+   CUSTOM PIXEL CURSOR
+   ========================================== */
+
+html.arcade a,
+html.arcade button,
+html.arcade summary {
+    cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%2374fbd5' stroke='%23090911' stroke-width='2' d='M3 2V20L8 15L12 22L16 20L12 13H21Z'/%3E%3C/svg%3E") 3 2, pointer;
+}
+
+/* ==========================================
+   CRT MONITOR OVERLAY
+   ========================================== */
+
+html.arcade body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9990;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 3px,
+        rgba(0, 0, 0, .12) 4px
+    );
+
+    opacity: .5;
+}
+
+html.arcade body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9989;
+    pointer-events: none;
+
+    box-shadow:
+        inset 0 0 90px rgba(0, 0, 0, .35),
+        inset 0 0 8px rgba(116, 251, 213, .15);
+}
+
+/* ==========================================
+   PIXEL INTERFACE
+   ========================================== */
+
+html.arcade .site-header {
+    background: #0e0e19;
+    border-bottom: 3px solid var(--arcade-purple);
+    box-shadow: 0 4px 22px #b65cff22;
+}
+
+html.arcade .logo {
+    font-family: var(--arcade-font);
+    font-weight: 900;
+    color: var(--arcade-green);
+    text-shadow: 3px 3px #b65cff;
+}
+
+html.arcade .site-header nav a,
+html.arcade .chapters a,
+html.arcade .kicker,
+html.arcade .about-kicker,
+html.arcade button,
+html.arcade summary,
+html.arcade figcaption,
+html.arcade .jump {
+    font-family: var(--arcade-font);
+    letter-spacing: 1px;
+}
+
+html.arcade .site-header nav a:hover,
+html.arcade .site-header nav a[aria-current="page"] {
+    color: var(--arcade-green);
+    border-color: var(--arcade-green);
+    text-shadow: 0 0 10px #74fbd566;
+}
+
+html.arcade .hero h1,
+html.arcade .story h2,
+html.arcade .about-favorites h3 {
+    font-family: var(--arcade-font);
+    font-weight: 900;
+    letter-spacing: -2px;
+
+    text-shadow:
+        3px 3px #b65cff,
+        0 0 20px #ff43dc22;
+}
+
+html.arcade .hero h1 em {
+    font-family: var(--arcade-font);
+    font-style: normal;
+    letter-spacing: -1px;
+    color: var(--arcade-green);
+    text-shadow: none;
+}
+
+/* ==========================================
+   ARCADE BUTTONS
+   ========================================== */
+
+html.arcade button,
+html.arcade .arcade-button {
+    border: 2px solid var(--arcade-purple);
+    border-radius: 0;
+    background: #171222;
+    color: var(--arcade-green);
+
+    box-shadow: 3px 3px 0 #6b348c;
+
+    font-family: var(--arcade-font);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+
+    padding: 12px 16px;
+
+    transition:
+        transform .1s,
+        box-shadow .1s,
+        background .2s;
+}
+
+html.arcade button:hover,
+html.arcade .arcade-button:hover {
+    background: #302040;
+    border-color: var(--arcade-green);
+    box-shadow: 3px 3px 0 var(--arcade-green);
+}
+
+html.arcade button:active,
+html.arcade .arcade-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+}
+
+html.arcade button:focus-visible {
+    outline: 3px solid var(--arcade-yellow);
+    outline-offset: 5px;
+}
+
+/* ==========================================
+   PLAYER HUD
+   ========================================== */
+
+#arcade-hud {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    padding: 12px 5%;
+
+    background: #090911;
+    border-bottom: 2px solid var(--arcade-green);
+
+    font-family: var(--arcade-font);
+    font-size: 12px;
+    font-weight: bold;
+    color: var(--arcade-green);
+
+    box-shadow: 0 5px 25px #00000066;
+}
+
+.arcade-player {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.arcade-status {
+    color: var(--arcade-green);
+}
+
+.arcade-status::before {
+    content: "■ ";
+    color: var(--arcade-green);
+    text-shadow: 0 0 8px var(--arcade-green);
+}
+
+.arcade-score {
+    color: var(--arcade-yellow);
+    font-variant-numeric: tabular-nums;
+}
+
+.arcade-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+html.arcade #arcade-hud button {
+    font-size: 10px;
+    padding: 8px 12px;
+}
+
+/* ==========================================
+   RETRO STARTUP SEQUENCE
+   ========================================== */
+
+#arcade-boot {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #050509;
+    color: var(--arcade-green);
+
+    padding: 25px;
+    font-family: var(--arcade-font);
+}
+
+.arcade-boot-screen {
+    width: min(100%, 650px);
+    padding: clamp(20px, 5vw, 45px);
+
+    border: 3px solid var(--arcade-green);
+
+    box-shadow:
+        0 0 30px #74fbd533,
+        inset 0 0 30px #74fbd511;
+}
+
+.arcade-boot-title {
+    font-size: clamp(24px, 6vw, 48px);
+    font-weight: 900;
+    line-height: 1.2;
+    margin: 0 0 25px;
+
+    text-shadow: 3px 3px #267c69;
+}
+
+.arcade-boot-lines {
+    font-size: clamp(12px, 3vw, 15px);
+    line-height: 1.9;
+    white-space: pre-wrap;
+    min-height: 150px;
+}
+
+.arcade-loading-track {
+    height: 16px;
+    margin: 20px 0;
+    border: 2px solid var(--arcade-green);
+    padding: 3px;
+}
+
+.arcade-loading-fill {
+    width: 0;
+    height: 100%;
+    background: var(--arcade-green);
+    transition: width .25s linear;
+}
+
+.arcade-boot-screen button {
+    margin-top: 12px;
+}
+
+/* ==========================================
+   ANIMATED ARTWORK FRAMES
+   Original images remain unchanged
+   ========================================== */
+
+html.arcade .art-link {
+    overflow: visible;
+    border: 2px solid var(--arcade-purple);
+
+    box-shadow:
+        4px 4px 0 var(--arcade-pink),
+        0 0 20px #b65cff22;
+}
+
+html.arcade .art-link::before,
+html.arcade .art-link::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    z-index: 2;
+    pointer-events: none;
+}
+
+html.arcade .art-link::before {
+    top: -5px;
+    left: -5px;
+
+    border-top: 4px solid var(--arcade-green);
+    border-left: 4px solid var(--arcade-green);
+}
+
+html.arcade .art-link::after {
+    bottom: -5px;
+    right: -5px;
+
+    border-bottom: 4px solid var(--arcade-green);
+    border-right: 4px solid var(--arcade-green);
+}
+
+html.arcade .art-link:hover {
+    border-color: var(--arcade-green);
+
+    animation: arcade-frame-glow 1.8s ease-in-out infinite;
+}
+
+/* No filters, distortion or cropping */
+
+html.arcade .art-link img,
+html.arcade .art-link:hover img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: none;
+    transform: none;
+}
+
+@keyframes arcade-frame-glow {
+    0%, 100% {
+        box-shadow:
+            4px 4px 0 var(--arcade-pink),
+            0 0 12px #b65cff44;
+    }
+
+    50% {
+        box-shadow:
+            4px 4px 0 var(--arcade-green),
+            0 0 25px #74fbd566;
+    }
+}
+
+html.arcade .zoom {
+    font-family: var(--arcade-font);
+    background: #090911;
+    color: var(--arcade-green);
+    border: 1px solid var(--arcade-green);
+}
+
+/* ==========================================
+   ANIMATED STORY TRANSITIONS
+   ========================================== */
+
+html.arcade .story.arcade-enter {
+    animation: arcade-section-in .5s steps(8, end) both;
+}
+
+@keyframes arcade-section-in {
+    from {
+        opacity: .45;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+html.arcade details[open] .story-body {
+    animation: arcade-story-in .35s steps(6, end);
+}
+
+@keyframes arcade-story-in {
+    from {
+        opacity: .3;
+        transform: translateX(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+html.arcade .chapters a.active,
+html.arcade .chapters a[aria-current="location"] {
+    color: var(--arcade-green);
+    background: #74fbd511;
+    border-left: 3px solid var(--arcade-green);
+    padding-left: 10px;
+}
+
+/* ==========================================
+   POINTS AND NOTIFICATIONS
+   ========================================== */
+
+#arcade-toast {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    z-index: 9995;
+
+    max-width: calc(100vw - 50px);
+    padding: 16px 22px;
+
+    background: #090911;
+    border: 2px solid var(--arcade-yellow);
+    color: var(--arcade-yellow);
+
+    box-shadow: 4px 4px 0 #806f25;
+
+    font-family: var(--arcade-font);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+#arcade-toast.arcade-pop {
+    animation: arcade-toast-in .25s steps(5, end);
+}
+
+@keyframes arcade-toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   SPACE MINI-GAME
+   ========================================== */
+
+#arcade-game,
+#arcade-secret {
+    width: min(92vw, 760px);
+    max-width: 92vw;
+    max-height: 92vh;
+    max-height: 92dvh;
+
+    overflow: auto;
+    padding: clamp(15px, 3vw, 25px);
+
+    background: #090911;
+    color: var(--arcade-green);
+
+    border: 3px solid var(--arcade-purple);
+    border-radius: 0;
+
+    font-family: var(--arcade-font);
+
+    box-shadow:
+        6px 6px 0 var(--arcade-pink),
+        0 0 40px #b65cff44;
+}
+
+#arcade-game::backdrop,
+#arcade-secret::backdrop {
+    background: rgba(0, 0, 0, .9);
+    backdrop-filter: blur(6px);
+}
+
+.arcade-dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.arcade-dialog-header h2 {
+    margin: 0;
+    font-size: clamp(18px, 4vw, 28px);
+    font-weight: 900;
+    color: var(--arcade-green);
+}
+
+.arcade-game-stats {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 10px 0;
+    color: var(--arcade-yellow);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+#arcade-canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+
+    background: #030309;
+    border: 2px solid var(--arcade-green);
+
+    image-rendering: pixelated;
+    touch-action: none;
+}
+
+.arcade-game-instructions {
+    color: #b8b4d1;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.arcade-game-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 15px;
+}
+
+html.arcade .arcade-game-controls button {
+    min-width: 65px;
+    min-height: 48px;
+
+    font-size: 15px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+#arcade-game-status {
+    min-height: 25px;
+    margin-top: 12px;
+    color: var(--arcade-yellow);
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ==========================================
+   SECRET KONAMI CODE
+   ========================================== */
+
+.arcade-secret-title {
+    color: var(--arcade-yellow);
+    font-size: clamp(24px, 6vw, 40px);
+    text-align: center;
+    text-shadow: 3px 3px #6b348c;
+}
+
+.arcade-secret-message {
+    text-align: center;
+    color: var(--arcade-green);
+    line-height: 1.8;
+}
+
+.arcade-code-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+
+    max-width: 250px;
+    margin: 20px auto;
+}
+
+html.arcade .arcade-code-pad button {
+    min-height: 48px;
+    font-size: 18px;
+    touch-action: manipulation;
+}
+
+.arcade-code-pad .code-up {
+    grid-column: 2;
+}
+
+.arcade-code-pad .code-left {
+    grid-column: 1;
+}
+
+.arcade-code-pad .code-down {
+    grid-column: 2;
+}
+
+.arcade-code-pad .code-right {
+    grid-column: 3;
+}
+
+.arcade-code-pad .code-b {
+    grid-column: 1;
+}
+
+.arcade-code-pad .code-a {
+    grid-column: 3;
+}
+
+/* ==========================================
+   SECRET UNLOCKED THEME
+   ========================================== */
+
+html.arcade.arcade-unlocked {
+    --arcade-purple: #ffe66d;
+    --arcade-pink: #ff8c42;
+    --arcade-green: #74fbd5;
+    --accent: #ffe66d;
+    --accent-text: #74fbd5;
+}
+
+html.arcade.arcade-unlocked .logo {
+    color: var(--arcade-yellow);
+    text-shadow: 3px 3px #ff8c42;
+}
+
+/* ==========================================
+   FAVORITE THINGS — RETRO PANELS
+   ========================================== */
+
+html.arcade .about-favorites > div {
+    border-bottom: 2px solid var(--arcade-purple);
+}
+
+html.arcade .about-favorites h4 {
+    font-family: var(--arcade-font);
+    color: var(--arcade-yellow);
+}
+
+/* ==========================================
+   MOBILE / TABLET
+   ========================================== */
+
+@media (max-width: 760px) {
+
+    #arcade-hud {
+        padding: 10px 15px;
+        gap: 10px;
+    }
+
+    .arcade-player {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+    }
+
+    .arcade-actions {
+        width: 100%;
+    }
+
+    html.arcade #arcade-hud button {
+        flex: 1;
+        min-height: 44px;
+        font-size: 10px;
+    }
+
+    html.arcade .hero h1 {
+        font-size: clamp(32px, 8vw, 52px);
+        letter-spacing: -2px;
+    }
+
+    html.arcade .story h2 {
+        font-size: clamp(27px, 7vw, 40px);
+        letter-spacing: -1px;
+    }
+
+    #arcade-toast {
+        right: 12px;
+        bottom: 12px;
+        max-width: calc(100vw - 24px);
+        font-size: 12px;
+    }
+
+    #arcade-game,
+    #arcade-secret {
+        padding: 15px;
+    }
+
+    .arcade-game-controls {
+        gap: 8px;
+    }
+
+    html.arcade .arcade-game-controls button {
+        min-width: 55px;
+    }
+
+    html.arcade body::before {
+        box-shadow: inset 0 0 30px #00000033;
+    }
+}
+
+/* ==========================================
+   TOUCHSCREEN SUPPORT
+   ========================================== */
+
+@media (pointer: coarse) {
+
+    html.arcade body,
+    html.arcade a,
+    html.arcade button,
+    html.arcade summary {
+        cursor: auto;
+    }
+
+}
+
+/* ==========================================
+   ACCESSIBILITY
+   No rapid flashing or screen flickering
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html.arcade *,
+    html.arcade *::before,
+    html.arcade *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    html.arcade body::after {
+        opacity: .2;
+    }
+
+}
