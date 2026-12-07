@@ -1,0 +1,1305 @@
+
+/* =========================================================
+   CONTACT — SOFT ELEGANCE / IN BLOOM
+   Rebecca Dearry, RN
+
+   Fine Art Edition
+   Organic Botanical Growth
+   ========================================================= */
+
+
+/* =========================================================
+   01. COLOR SYSTEM
+   ========================================================= */
+
+.contact-body {
+    --c-paper: #292724;
+    --c-canvas: #f5f2eb;
+    --c-ink: #302d25;
+    --c-muted: #655f55;
+    --c-accent: #62664b;
+    --c-divider: #989d81;
+
+    --c-button: #62664b;
+    --c-button-text: #ffffff;
+    --c-button-hover: #4e533c;
+
+    --c-center: 245, 242, 235;
+
+    --c-serif: Georgia, "Times New Roman", serif;
+    --c-sans: Arial, Helvetica, sans-serif;
+
+    --c-artwork: url("../images/contact-botanical.png");
+}
+
+.contact-body.light-mode {
+    --c-paper: #f5f2eb;
+    --c-canvas: #f5f2eb;
+
+    --c-ink: #302d25;
+    --c-muted: #635f56;
+    --c-accent: #62664b;
+
+    --c-divider: #989d81;
+}
+
+
+/* =========================================================
+   02. PAGE FOUNDATION
+   ========================================================= */
+
+.contact-body .contact-page,
+.contact-page * {
+    box-sizing: border-box;
+}
+
+.contact-body .contact-page {
+    position: relative;
+
+    display: grid;
+
+    width: 100%;
+    max-width: none;
+
+    min-height: calc(100vh - 80px);
+    min-height: calc(100svh - 80px);
+
+    margin: 0;
+    padding: 0;
+
+    background: var(--c-paper);
+
+    color: var(--c-ink);
+
+    font-family: var(--c-serif);
+
+    overflow: hidden;
+    isolation: isolate;
+
+    transition: background-color 500ms ease;
+}
+
+.contact-stage {
+    position: relative;
+
+    display: grid;
+    place-items: center;
+
+    width: 100%;
+
+    min-height: clamp(620px, 53vw, 850px);
+
+    margin: 0;
+    padding: 100px 35px;
+
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.contact-page ::selection {
+    background: var(--c-accent);
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   03. ACCESSIBILITY
+   ========================================================= */
+
+.contact-skip {
+    position: fixed;
+
+    top: 10px;
+    left: 12px;
+
+    z-index: 1000;
+
+    padding: 12px 20px;
+
+    background: #62664b;
+    color: #ffffff;
+
+    font-family: var(--c-sans);
+    font-size: 14px;
+
+    text-decoration: none;
+
+    transform: translateY(-200%);
+}
+
+.contact-skip:focus {
+    transform: translateY(0);
+}
+
+.contact-page a:focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 6px;
+}
+
+
+/* =========================================================
+   04. THE ARTIST'S PAPER
+   ========================================================= */
+
+/*
+   The watercolor retains its natural paper color.
+
+   Dark mode presents the painting inside a warm
+   charcoal gallery environment instead of applying
+   a dark filter to the original artwork.
+*/
+
+.contact-paper {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 0;
+
+    width: min(100%, 1500px);
+
+    margin: auto;
+
+    background: var(--c-canvas);
+
+    pointer-events: none;
+
+    -webkit-mask-image:
+        radial-gradient(
+            ellipse at center,
+            black 52%,
+            black 65%,
+            transparent 100%
+        );
+
+    mask-image:
+        radial-gradient(
+            ellipse at center,
+            black 52%,
+            black 65%,
+            transparent 100%
+        );
+}
+
+.light-mode .contact-paper {
+    -webkit-mask-image: none;
+    mask-image: none;
+}
+
+
+/* =========================================================
+   05. ORIGINAL WATERCOLOR PAINTING
+   ========================================================= */
+
+.contact-artwork {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    width: min(100%, 1500px);
+
+    margin: auto;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    /*
+       Preserve the original pigments.
+       Do not invert or heavily darken the artwork.
+    */
+
+    filter: none;
+
+    opacity: 1;
+
+    -webkit-mask-image:
+        radial-gradient(
+            ellipse at center,
+            black 52%,
+            black 65%,
+            transparent 100%
+        );
+
+    mask-image:
+        radial-gradient(
+            ellipse at center,
+            black 52%,
+            black 65%,
+            transparent 100%
+        );
+}
+
+.light-mode .contact-artwork {
+
+    -webkit-mask-image:
+        radial-gradient(
+            ellipse at center,
+            black 70%,
+            black 86%,
+            transparent 100%
+        );
+
+    mask-image:
+        radial-gradient(
+            ellipse at center,
+            black 70%,
+            black 86%,
+            transparent 100%
+        );
+}
+
+
+/* Shared artwork foundation */
+
+.contact-art-left,
+.contact-art-right,
+.contact-art-bottom,
+.contact-art-wash {
+    position: absolute;
+
+    inset: 0;
+
+    background-image: var(--c-artwork);
+
+    background-repeat: no-repeat;
+
+    background-size: contain;
+
+    background-position: center 42%;
+
+    pointer-events: none;
+}
+
+
+/* Use the complete original painting on desktop. */
+
+.contact-art-left,
+.contact-art-right,
+.contact-art-bottom {
+    display: none;
+}
+
+.contact-art-wash {
+    opacity: 1;
+}
+
+
+/* =========================================================
+   06. GENTLE BOTANICAL STEM GROWTH
+   ========================================================= */
+
+/*
+   The fine stems appear briefly beneath the watercolor.
+
+   Their opacity remains low so they feel like delicate
+   marks within the painting rather than digital outlines.
+*/
+
+.contact-growth {
+    position: absolute;
+
+    top: -4%;
+    left: 0;
+
+    z-index: 1;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: hidden;
+
+    pointer-events: none;
+
+    opacity: 0;
+}
+
+.contact-stems {
+    stroke: #838c70;
+    stroke-width: 1.7;
+}
+
+.contact-stem {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+}
+
+.stem-left-two,
+.stem-right-two {
+    stroke-width: 1.25;
+}
+
+.stem-left-three,
+.stem-right-three {
+    stroke-width: 0.9;
+}
+
+.stem-bottom {
+    display: none;
+}
+
+
+/* =========================================================
+   07. NATURAL CENTRAL PAPER WASH
+   ========================================================= */
+
+/*
+   The painting itself remains visible close to the name.
+
+   A smaller translucent wash protects readability
+   without hiding the surrounding watercolor.
+*/
+
+.contact-center-wash {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 49%,
+
+            rgba(var(--c-center), 0.98) 0%,
+
+            rgba(var(--c-center), 0.91) 13%,
+
+            rgba(var(--c-center), 0.58) 24%,
+
+            rgba(var(--c-center), 0.12) 36%,
+
+            rgba(var(--c-center), 0) 50%
+        );
+}
+
+
+/* =========================================================
+   08. CONTACT TYPOGRAPHY
+   ========================================================= */
+
+.contact-content {
+    position: relative;
+
+    z-index: 4;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 950px;
+
+    margin: 0 auto;
+
+    color: var(--c-ink);
+
+    text-align: center;
+}
+
+.contact-eyebrow {
+    margin: 0 0 28px;
+
+    color: var(--c-accent);
+
+    font-family: var(--c-sans);
+    font-size: 11px;
+    font-weight: 500;
+
+    line-height: 1.5;
+
+    letter-spacing: 6px;
+
+    text-transform: uppercase;
+}
+
+
+/* The name is the central focus of the composition. */
+
+.contact-content .contact-name {
+    position: relative;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0;
+
+    color: var(--c-ink);
+
+    font-family: var(--c-serif);
+
+    font-size: clamp(48px, 6.1vw, 90px);
+
+    font-weight: 400;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.045em;
+
+    text-align: center;
+
+    text-transform: none;
+
+    text-shadow:
+        0 0 15px rgba(var(--c-center), 0.75);
+}
+
+.contact-profession {
+    max-width: 100%;
+
+    margin: 19px 0 0;
+
+    color: var(--c-muted);
+
+    font-family: var(--c-serif);
+
+    font-size: clamp(18px, 2vw, 26px);
+
+    font-weight: 400;
+    font-style: italic;
+
+    line-height: 1.65;
+
+    letter-spacing: 0;
+
+    text-align: center;
+
+    text-shadow:
+        0 0 12px rgba(var(--c-center), 0.8);
+}
+
+
+/* =========================================================
+   09. DELICATE DIVIDER
+   ========================================================= */
+
+.contact-divider {
+    width: 58px;
+    height: 1px;
+
+    margin: 33px auto 35px;
+
+    background: var(--c-divider);
+
+    opacity: 0.85;
+}
+
+
+/* =========================================================
+   10. CONTACT LINKS
+   ========================================================= */
+
+.contact-methods {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+
+    gap: 18px;
+
+    margin: 0;
+    padding: 0;
+
+    font-style: normal;
+}
+
+.contact-methods a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-height: 48px;
+
+    font-weight: 400;
+
+    text-decoration: none;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.contact-link-icon {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 21px;
+    height: 21px;
+}
+
+
+/* =========================================================
+   11. EMAIL
+   ========================================================= */
+
+.contact-methods .contact-email {
+    max-width: 100%;
+
+    min-height: 56px;
+
+    padding: 14px 29px;
+
+    background: var(--c-button);
+
+    color: var(--c-button-text);
+
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    font-family: var(--c-serif);
+
+    font-size: clamp(17px, 1.7vw, 22px);
+
+    line-height: 1.4;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, 0.05);
+
+    transition:
+        background-color 250ms ease,
+        box-shadow 250ms ease,
+        transform 250ms ease;
+}
+
+.contact-email span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+
+    .contact-methods .contact-email:hover {
+        background: var(--c-button-hover);
+
+        color: var(--c-button-text);
+
+        transform: translateY(-2px);
+
+        box-shadow:
+            0 7px 20px rgba(0, 0, 0, 0.09);
+    }
+
+}
+
+.contact-methods .contact-email:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   12. LINKEDIN
+   ========================================================= */
+
+.contact-methods .contact-linkedin {
+    position: relative;
+
+    padding: 8px 12px;
+
+    color: var(--c-accent);
+
+    font-family: var(--c-serif);
+    font-size: 19px;
+
+    line-height: 1.5;
+
+    transition: color 250ms ease;
+}
+
+.contact-linkedin span {
+    position: relative;
+}
+
+.contact-linkedin span::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -3px;
+    left: 0;
+
+    width: 100%;
+    height: 1px;
+
+    background: currentColor;
+
+    transform: scaleX(0);
+    transform-origin: center;
+
+    transition: transform 250ms ease;
+}
+
+.contact-linkedin:focus-visible span::after {
+    transform: scaleX(1);
+}
+
+@media (hover: hover) {
+
+    .contact-methods .contact-linkedin:hover {
+        color: var(--c-ink);
+    }
+
+    .contact-linkedin:hover span::after {
+        transform: scaleX(1);
+    }
+
+}
+
+
+/* =========================================================
+   13. ORGANIC WATERCOLOR REVEAL
+   ========================================================= */
+
+/*
+   This animated custom property controls the soft
+   expanding edge of the watercolor reveal.
+
+   The painting itself is not stretched or enlarged.
+*/
+
+@property --contact-bloom-radius {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 160%;
+}
+
+.contact-motion-ready .contact-art-wash {
+
+    -webkit-mask-image:
+        radial-gradient(
+            ellipse at 50% 39%,
+            black 0%,
+            black max(
+                0%,
+                calc(var(--contact-bloom-radius) - 25%)
+            ),
+            transparent var(--contact-bloom-radius)
+        );
+
+    mask-image:
+        radial-gradient(
+            ellipse at 50% 39%,
+            black 0%,
+            black max(
+                0%,
+                calc(var(--contact-bloom-radius) - 25%)
+            ),
+            transparent var(--contact-bloom-radius)
+        );
+
+    animation:
+        contact-watercolor-bloom
+        3.7s
+        0.3s
+        cubic-bezier(0.2, 0.65, 0.35, 1)
+        both;
+}
+
+
+/* Growing stems emerge before the pigment spreads. */
+
+.contact-motion-ready .contact-growth {
+    animation:
+        contact-stem-visibility
+        4.2s
+        ease
+        both;
+}
+
+.contact-motion-ready .contact-stem {
+    animation:
+        contact-stem-grow
+        2.3s
+        ease-out
+        both;
+}
+
+.contact-motion-ready .stem-left-two {
+    animation-delay: 0.25s;
+}
+
+.contact-motion-ready .stem-left-three {
+    animation-delay: 0.45s;
+}
+
+.contact-motion-ready .stem-right-one {
+    animation-delay: 0.15s;
+}
+
+.contact-motion-ready .stem-right-two {
+    animation-delay: 0.35s;
+}
+
+.contact-motion-ready .stem-right-three {
+    animation-delay: 0.55s;
+}
+
+
+/* =========================================================
+   14. ANIMATION KEYFRAMES
+   ========================================================= */
+
+@keyframes contact-stem-grow {
+
+    from {
+        stroke-dashoffset: 1;
+    }
+
+    to {
+        stroke-dashoffset: 0;
+    }
+
+}
+
+@keyframes contact-stem-visibility {
+
+    0% {
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.36;
+    }
+
+    38% {
+        opacity: 0.45;
+    }
+
+    65% {
+        opacity: 0.15;
+    }
+
+    100% {
+        opacity: 0;
+    }
+
+}
+
+@keyframes contact-watercolor-bloom {
+
+    0% {
+        --contact-bloom-radius: 0%;
+
+        opacity: 0;
+    }
+
+    15% {
+        --contact-bloom-radius: 24%;
+
+        opacity: 0.35;
+    }
+
+    45% {
+        --contact-bloom-radius: 65%;
+
+        opacity: 0.8;
+    }
+
+    75% {
+        --contact-bloom-radius: 115%;
+
+        opacity: 1;
+    }
+
+    100% {
+        --contact-bloom-radius: 160%;
+
+        opacity: 1;
+    }
+
+}
+
+
+/* =========================================================
+   15. TABLET LAYOUT
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    .contact-stage {
+        min-height: 650px;
+
+        padding: 90px 30px;
+    }
+
+    .contact-content .contact-name {
+        font-size: clamp(46px, 7.3vw, 76px);
+    }
+
+    .contact-profession {
+        font-size: clamp(18px, 2.4vw, 24px);
+    }
+
+    .contact-art-wash {
+        background-size: cover;
+    }
+
+    .contact-center-wash {
+        background:
+            radial-gradient(
+                ellipse at 50% 49%,
+
+                rgba(var(--c-center), 0.98) 0%,
+
+                rgba(var(--c-center), 0.9) 20%,
+
+                rgba(var(--c-center), 0.55) 33%,
+
+                rgba(var(--c-center), 0) 62%
+            );
+    }
+
+}
+
+
+/* =========================================================
+   16. MOBILE WATERCOLOR COMPOSITION
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .contact-body .contact-page {
+        min-height: calc(100vh - 70px);
+        min-height: calc(100svh - 70px);
+    }
+
+    .contact-stage {
+        min-height: 660px;
+
+        padding: 155px 24px 170px;
+    }
+
+    .contact-content {
+        max-width: 480px;
+    }
+
+    .contact-eyebrow {
+        margin-bottom: 23px;
+
+        font-size: 10px;
+
+        letter-spacing: 4px;
+    }
+
+    .contact-content .contact-name {
+        font-size: clamp(34px, 9vw, 60px);
+
+        letter-spacing: -0.045em;
+
+        line-height: 1.15;
+    }
+
+    .contact-profession {
+        max-width: 340px;
+
+        margin-top: 15px;
+
+        font-size: 18px;
+
+        line-height: 1.65;
+    }
+
+    .contact-divider {
+        width: 45px;
+
+        margin: 26px auto 29px;
+    }
+
+    .contact-methods {
+        gap: 12px;
+    }
+
+    .contact-methods .contact-email {
+        min-height: 54px;
+
+        padding: 13px 22px;
+
+        font-size: 18px;
+    }
+
+    .contact-methods .contact-linkedin {
+        font-size: 18px;
+    }
+
+    .contact-link-icon {
+        width: 19px;
+        height: 19px;
+    }
+
+
+    /* Preserve the natural watercolor proportions. */
+
+    .contact-art-wash {
+        display: none;
+    }
+
+    .contact-art-bottom {
+        display: none;
+    }
+
+
+    /* Upper-left floral composition */
+
+    .contact-art-left {
+        display: block;
+
+        inset: auto;
+
+        top: 0;
+        left: 0;
+
+        width: 86%;
+        height: 48%;
+
+        opacity: 1;
+
+        background-size: auto 115%;
+        background-position: left top;
+
+        -webkit-mask-image:
+            radial-gradient(
+                ellipse at 8% 12%,
+                black 22%,
+                black 42%,
+                transparent 90%
+            );
+
+        mask-image:
+            radial-gradient(
+                ellipse at 8% 12%,
+                black 22%,
+                black 42%,
+                transparent 90%
+            );
+    }
+
+
+    /* Lower-right floral composition */
+
+    .contact-art-right {
+        display: block;
+
+        inset: auto;
+
+        right: 0;
+        bottom: 0;
+
+        width: 88%;
+        height: 46%;
+
+        opacity: 1;
+
+        background-size: auto 115%;
+        background-position: right bottom;
+
+        -webkit-mask-image:
+            radial-gradient(
+                ellipse at 92% 88%,
+                black 22%,
+                black 42%,
+                transparent 90%
+            );
+
+        mask-image:
+            radial-gradient(
+                ellipse at 92% 88%,
+                black 22%,
+                black 42%,
+                transparent 90%
+            );
+    }
+
+
+    /* Feather the edges into the surrounding gallery. */
+
+    .contact-paper,
+    .contact-artwork {
+
+        -webkit-mask-image:
+            radial-gradient(
+                ellipse at center,
+                black 66%,
+                black 78%,
+                transparent 110%
+            );
+
+        mask-image:
+            radial-gradient(
+                ellipse at center,
+                black 66%,
+                black 78%,
+                transparent 110%
+            );
+    }
+
+
+    /* Soft growth around the name on a narrow screen. */
+
+    .contact-growth {
+        left: -40%;
+
+        width: 180%;
+        max-width: none;
+
+        top: -3%;
+    }
+
+    .contact-stems {
+        stroke-width: 1.4;
+    }
+
+
+    /* Protect the center without hiding all the flowers. */
+
+    .contact-center-wash {
+        background:
+            radial-gradient(
+                ellipse at 50% 49%,
+
+                rgba(var(--c-center), 0.98) 0%,
+
+                rgba(var(--c-center), 0.94) 22%,
+
+                rgba(var(--c-center), 0.7) 37%,
+
+                rgba(var(--c-center), 0.16) 59%,
+
+                rgba(var(--c-center), 0) 80%
+            );
+    }
+
+
+    /* Mobile animation reveals the two painted areas
+       without distorting or scaling the original art. */
+
+    .contact-motion-ready .contact-art-left {
+        animation:
+            contact-upper-bloom
+            3.2s
+            0.35s
+            ease-out
+            both;
+    }
+
+    .contact-motion-ready .contact-art-right {
+        animation:
+            contact-lower-bloom
+            3.2s
+            0.65s
+            ease-out
+            both;
+    }
+
+}
+
+
+/* =========================================================
+   17. MOBILE BLOOM KEYFRAMES
+   ========================================================= */
+
+@keyframes contact-upper-bloom {
+
+    0% {
+        opacity: 0;
+
+        clip-path:
+            ellipse(0% 0% at 95% 95%);
+    }
+
+    40% {
+        opacity: 0.65;
+
+        clip-path:
+            ellipse(70% 65% at 95% 95%);
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            ellipse(160% 160% at 95% 95%);
+    }
+
+}
+
+@keyframes contact-lower-bloom {
+
+    0% {
+        opacity: 0;
+
+        clip-path:
+            ellipse(0% 0% at 5% 5%);
+    }
+
+    40% {
+        opacity: 0.65;
+
+        clip-path:
+            ellipse(70% 65% at 5% 5%);
+    }
+
+    100% {
+        opacity: 1;
+
+        clip-path:
+            ellipse(160% 160% at 5% 5%);
+    }
+
+}
+
+
+/* =========================================================
+   18. SMALL PHONE ADJUSTMENTS
+   ========================================================= */
+
+@media (max-width: 375px) {
+
+    .contact-stage {
+        min-height: 620px;
+
+        padding: 140px 18px 155px;
+    }
+
+    .contact-content .contact-name {
+        font-size: clamp(30px, 9.2vw, 36px);
+    }
+
+    .contact-profession {
+        max-width: 275px;
+
+        font-size: 17px;
+    }
+
+    .contact-methods .contact-email {
+        padding: 12px 17px;
+
+        font-size: 16px;
+    }
+
+    .contact-methods .contact-linkedin {
+        font-size: 17px;
+    }
+
+}
+
+
+/* =========================================================
+   19. SHORT LANDSCAPE SCREENS
+   ========================================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .contact-stage {
+        min-height: 460px;
+
+        padding: 55px 25px;
+    }
+
+    .contact-eyebrow {
+        margin-bottom: 18px;
+    }
+
+    .contact-content .contact-name {
+        font-size: clamp(36px, 6vw, 64px);
+    }
+
+    .contact-profession {
+        margin-top: 12px;
+    }
+
+    .contact-divider {
+        margin-top: 22px;
+        margin-bottom: 24px;
+    }
+
+}
+
+
+/* =========================================================
+   20. REDUCED MOTION ACCESSIBILITY
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .contact-page *,
+    .contact-page *::before,
+    .contact-page *::after {
+        animation: none !important;
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+    }
+
+    .contact-growth {
+        opacity: 0 !important;
+    }
+
+    .contact-art-wash {
+        opacity: 1 !important;
+
+        -webkit-mask-image: none !important;
+        mask-image: none !important;
+    }
+
+    .contact-art-left,
+    .contact-art-right {
+        opacity: 1 !important;
+
+        clip-path: none !important;
+    }
+
+}
+
+
+/* =========================================================
+   21. PRINT
+   ========================================================= */
+
+@media print {
+
+    .contact-body,
+    .contact-body.light-mode {
+        --c-paper: #ffffff;
+        --c-ink: #222222;
+        --c-muted: #444444;
+        --c-accent: #444444;
+
+        --c-button: #ffffff;
+        --c-button-text: #222222;
+    }
+
+    .contact-body > header,
+    .contact-skip,
+    .contact-paper,
+    .contact-artwork,
+    .contact-growth,
+    .contact-center-wash {
+        display: none !important;
+    }
+
+    .contact-body .contact-page {
+        min-height: auto;
+
+        background: #ffffff;
+    }
+
+    .contact-stage {
+        min-height: auto;
+
+        padding: 50px 20px;
+    }
+
+    .contact-methods .contact-email {
+        border: 1px solid #999999;
+
+        box-shadow: none;
+    }
+
+}
