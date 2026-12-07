@@ -1,0 +1,1901 @@
+
+/* =========================================================
+   THE JOURNAL — LIFE OUTSIDE THE LINES
+   Becky Dearry
+   Experimental Editorial Design
+   Personalized Lightning Bolt Edition
+   ========================================================= */
+
+
+/* =========================================================
+   01. JOURNAL COLOR SYSTEM
+   ========================================================= */
+
+.journal-body {
+    --j-paper: #191919;
+    --j-ink: #eeeae1;
+    --j-muted: #aaa8a2;
+    --j-border: #484745;
+    --j-soft: #232323;
+
+    --j-blue: #3155d6;
+    --j-red: #c94a50;
+    --j-yellow: #d8ba55;
+    --j-green: #759b8b;
+    --j-plum: #997b9f;
+
+    --j-display: Arial, Helvetica, sans-serif;
+    --j-serif: Georgia, "Times New Roman", serif;
+    --j-mono: "Courier New", monospace;
+
+    --j-shadow: rgba(0, 0, 0, 0.18);
+}
+
+.journal-body.light-mode {
+    --j-paper: #eeeae1;
+    --j-ink: #151515;
+    --j-muted: #55534e;
+    --j-border: #aaa69d;
+    --j-soft: #e3dfd6;
+
+    --j-blue: #244bc5;
+    --j-red: #b73a40;
+    --j-yellow: #d8ba55;
+    --j-green: #426b5b;
+    --j-plum: #785580;
+
+    --j-shadow: rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   02. PAGE FOUNDATION
+   ========================================================= */
+
+.journal-page,
+.journal-page * {
+    box-sizing: border-box;
+}
+
+.journal-page {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 100vh;
+
+    background: var(--j-paper);
+    color: var(--j-ink);
+
+    font-family: var(--j-display);
+    line-height: 1.65;
+
+    overflow: hidden;
+    overflow: clip;
+}
+
+.journal-page a {
+    color: inherit;
+}
+
+.journal-page ::selection {
+    background: var(--j-blue);
+    color: #ffffff;
+}
+
+.journal-container {
+    position: relative;
+
+    width: min(100%, 1320px);
+    margin: 0 auto;
+
+    padding: 42px clamp(22px, 5vw, 78px) 0;
+}
+
+
+/* Printed-paper grain */
+
+.journal-grain {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+    pointer-events: none;
+    opacity: 0.055;
+
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.8'/%3E%3C/svg%3E");
+
+    background-repeat: repeat;
+    background-size: 180px 180px;
+}
+
+
+/* =========================================================
+   03. ACCESSIBILITY
+   ========================================================= */
+
+.journal-skip {
+    position: fixed;
+
+    top: 8px;
+    left: 12px;
+
+    z-index: 1000;
+
+    padding: 12px 20px;
+
+    background: #244bc5;
+    color: #ffffff;
+
+    transform: translateY(-150%);
+    text-decoration: none;
+}
+
+.journal-skip:focus {
+    transform: translateY(0);
+}
+
+.journal-page a:focus-visible,
+.journal-page button:focus-visible {
+    outline: 3px solid var(--j-blue);
+    outline-offset: 6px;
+}
+
+
+/* =========================================================
+   04. LIGHTNING BOLT DESIGN SYSTEM
+   ========================================================= */
+
+.journal-bolt {
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    overflow: visible;
+
+    vertical-align: middle;
+
+    transition:
+        transform 300ms ease,
+        opacity 300ms ease;
+
+    pointer-events: none;
+}
+
+
+/* Experimental print color treatment */
+
+.journal-bolt-fill {
+    fill: var(--j-blue, #244bc5);
+}
+
+.journal-bolt-offset {
+    stroke: var(--j-red, #b73a40);
+}
+
+
+/* =========================================================
+   05. PUBLICATION MASTHEAD
+   ========================================================= */
+
+.journal-masthead {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+
+    align-items: center;
+
+    gap: 16px;
+
+    padding: 15px 0;
+
+    border-top: 3px solid var(--j-ink);
+    border-bottom: 1px solid var(--j-border);
+
+    font-family: var(--j-mono);
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.3px;
+}
+
+.journal-personal-brand {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+
+    white-space: nowrap;
+}
+
+.journal-brand-bolt {
+    width: 17px;
+    height: 17px;
+
+    color: var(--j-ink);
+
+    transform: rotate(-8deg);
+}
+
+.journal-masthead-center {
+    text-align: center;
+}
+
+.journal-masthead > span:last-child {
+    text-align: right;
+}
+
+@media (hover: hover) {
+
+    .journal-personal-brand:hover .journal-brand-bolt {
+        color: var(--j-red);
+        transform: rotate(8deg) scale(1.12);
+    }
+
+}
+
+
+/* =========================================================
+   06. EDITORIAL COVER
+   ========================================================= */
+
+.journal-cover {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    min-height: 590px;
+
+    padding: 80px 0 105px;
+
+    border-bottom: 3px solid var(--j-ink);
+
+    isolation: isolate;
+}
+
+.journal-cover-content {
+    position: relative;
+
+    z-index: 2;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.journal-edition {
+    display: inline-block;
+
+    margin-bottom: 30px;
+    padding: 6px 10px;
+
+    background: var(--j-ink);
+    color: var(--j-paper);
+
+    font-family: var(--j-mono);
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    transform: rotate(-1deg);
+}
+
+.journal-title {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: fit-content;
+    max-width: 100%;
+
+    margin: 0;
+
+    color: var(--j-ink);
+
+    font-family: var(--j-display);
+    font-size: clamp(80px, 13vw, 172px);
+    font-weight: 900;
+
+    letter-spacing: -0.085em;
+    line-height: 0.8;
+
+    text-transform: uppercase;
+}
+
+.journal-title-first {
+    display: block;
+}
+
+.journal-title-second {
+    display: block;
+
+    margin-top: 12px;
+}
+
+.journal-title-period {
+    color: var(--j-red);
+}
+
+.journal-handwritten {
+    position: relative;
+
+    display: inline-block;
+
+    margin: 44px 0 20px;
+
+    font-family: var(--j-serif);
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 400;
+    font-style: italic;
+
+    line-height: 1.3;
+    letter-spacing: -1.5px;
+
+    transform: rotate(-2deg);
+}
+
+.journal-handwritten::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: -5px;
+    left: 0;
+
+    width: 100%;
+    height: 5px;
+
+    background: var(--j-red);
+
+    border-radius: 70% 35% 50% 40%;
+
+    transform: rotate(-1deg);
+}
+
+.journal-introduction {
+    max-width: 510px;
+
+    margin: 16px 0 0;
+
+    color: var(--j-ink);
+
+    font-family: var(--j-serif);
+    font-size: clamp(17px, 2vw, 22px);
+
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   07. GEOMETRIC COVER ART
+   ========================================================= */
+
+.journal-cover-art {
+    position: absolute;
+    inset: 0;
+
+    z-index: -1;
+
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.journal-blue-circle {
+    position: absolute;
+
+    top: 50px;
+    right: 4%;
+
+    width: clamp(160px, 34vw, 440px);
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: var(--j-blue);
+
+    opacity: 0.94;
+
+    animation: journal-circle-enter 1.1s ease-out both;
+}
+
+.journal-outline-circle {
+    position: absolute;
+
+    top: 30px;
+    right: 0;
+
+    width: clamp(185px, 38vw, 490px);
+    aspect-ratio: 1;
+
+    border: 1px solid var(--j-muted);
+    border-radius: 50%;
+
+    opacity: 0.6;
+}
+
+.journal-red-line {
+    position: absolute;
+
+    top: 50%;
+    right: -90px;
+
+    width: 430px;
+    height: 7px;
+
+    background: var(--j-red);
+
+    transform: rotate(-48deg);
+}
+
+.journal-grid-pattern {
+    position: absolute;
+
+    right: 5%;
+    bottom: 30px;
+
+    width: 180px;
+    height: 125px;
+
+    background-image:
+        linear-gradient(
+            var(--j-border) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            var(--j-border) 1px,
+            transparent 1px
+        );
+
+    background-size: 14px 14px;
+
+    opacity: 0.6;
+}
+
+
+/* Experimental print cover lightning bolt */
+
+.journal-cross {
+    position: absolute;
+
+    top: 22px;
+    right: 35%;
+
+    line-height: 1;
+
+    transform: rotate(12deg);
+}
+
+.journal-cover-bolt {
+    width: 76px;
+    height: 76px;
+
+    opacity: 0.95;
+
+    animation: journal-bolt-enter 850ms ease-out both;
+}
+
+
+/* Secondary classic punk bolt */
+
+.journal-cover-secondary-bolt {
+    position: absolute;
+
+    right: 3%;
+    bottom: 210px;
+
+    width: 32px;
+    height: 32px;
+
+    color: var(--j-ink);
+
+    opacity: 0.55;
+
+    transform: rotate(18deg);
+}
+
+.journal-decoration-number {
+    position: absolute;
+
+    right: 0;
+    bottom: 30px;
+
+    color: transparent;
+
+    font-size: clamp(100px, 20vw, 270px);
+    font-weight: 900;
+
+    letter-spacing: -0.1em;
+    line-height: 1;
+
+    -webkit-text-stroke: 1px var(--j-border);
+
+    opacity: 0.65;
+}
+
+
+/* Stay Curious pop-art sticker */
+
+.journal-sticker {
+    position: absolute;
+
+    z-index: 3;
+
+    right: 5%;
+    bottom: 85px;
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 18px 52px 18px 24px;
+
+    background: var(--j-yellow);
+    color: #151515;
+
+    border: 1px solid #151515;
+
+    box-shadow: 6px 7px 0 var(--j-shadow);
+
+    font-family: var(--j-display);
+    font-size: 18px;
+    font-weight: 900;
+
+    letter-spacing: 1px;
+    line-height: 1.15;
+
+    transform: rotate(-9deg);
+
+    transition: transform 300ms ease;
+}
+
+.journal-sticker strong {
+    font-size: 24px;
+}
+
+.journal-sticker-bolt {
+    position: absolute;
+
+    top: 12px;
+    right: 9px;
+
+    width: 34px;
+    height: 34px;
+
+    transform: rotate(10deg);
+}
+
+@media (hover: hover) {
+
+    .journal-sticker:hover {
+        transform: rotate(2deg) scale(1.06);
+    }
+
+    .journal-sticker:hover .journal-sticker-bolt {
+        transform: rotate(-8deg) scale(1.12);
+    }
+
+}
+
+.journal-cover-caption {
+    position: absolute;
+
+    bottom: 20px;
+    left: 0;
+
+    color: var(--j-muted);
+
+    font-family: var(--j-mono);
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   08. SECTION LABELS
+   ========================================================= */
+
+.journal-section-label {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    color: var(--j-muted);
+
+    font-family: var(--j-mono);
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+}
+
+.journal-section-label > span {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 34px;
+    height: 34px;
+
+    background: var(--j-blue);
+    color: #ffffff;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   09. FROM THE EDITOR
+   ========================================================= */
+
+.journal-editor-note {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+
+    gap: 45px;
+
+    padding: 95px 0;
+
+    border-bottom: 1px solid var(--j-border);
+}
+
+.journal-editor-note .journal-section-label {
+    align-self: start;
+}
+
+.journal-editor-content {
+    max-width: 760px;
+    min-width: 0;
+}
+
+.journal-editor-content h2 {
+    margin: 0 0 30px;
+
+    font-family: var(--j-display);
+    font-size: clamp(38px, 6vw, 75px);
+    font-weight: 900;
+
+    letter-spacing: -0.065em;
+    line-height: 1.05;
+}
+
+.journal-editor-content h2 span {
+    color: var(--j-red);
+}
+
+.journal-editor-content p {
+    margin: 0 0 18px;
+
+    color: var(--j-ink);
+
+    font-family: var(--j-serif);
+    font-size: clamp(17px, 1.8vw, 21px);
+
+    line-height: 1.85;
+}
+
+
+/* Becky's personalized signature */
+
+.journal-editor-signature {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: fit-content;
+
+    margin-top: 30px;
+    padding-bottom: 8px;
+
+    color: var(--j-ink);
+
+    font-family: "Segoe Script",
+                 "Brush Script MT",
+                 cursive;
+
+    font-size: 38px;
+    font-style: italic;
+
+    transform: rotate(-7deg);
+}
+
+.journal-editor-signature::after {
+    content: "";
+
+    position: absolute;
+
+    bottom: 2px;
+    left: 0;
+
+    width: 76%;
+    height: 3px;
+
+    background: var(--j-red);
+
+    border-radius: 50%;
+
+    transform: rotate(-3deg);
+}
+
+.journal-signature-bolt {
+    width: 38px;
+    height: 38px;
+
+    transform: rotate(12deg);
+}
+
+@media (hover: hover) {
+
+    .journal-editor-signature:hover .journal-signature-bolt {
+        transform: rotate(-5deg) scale(1.15);
+    }
+
+}
+
+
+/* =========================================================
+   10. JOURNAL SUBJECTS
+   ========================================================= */
+
+.journal-topics {
+    padding: 85px 0 100px;
+}
+
+.journal-topics > h2 {
+    margin: 25px 0 8px;
+
+    font-family: var(--j-display);
+    font-size: clamp(36px, 6vw, 76px);
+    font-weight: 900;
+
+    letter-spacing: -0.065em;
+    line-height: 1.05;
+}
+
+.journal-topics-intro {
+    margin: 16px 0 45px;
+
+    color: var(--j-muted);
+
+    font-family: var(--j-serif);
+    font-size: 19px;
+
+    line-height: 1.7;
+}
+
+.journal-topic-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 1px;
+
+    background: var(--j-border);
+
+    border: 1px solid var(--j-border);
+}
+
+
+/* =========================================================
+   11. TOPIC CARDS
+   ========================================================= */
+
+.journal-topic {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    min-width: 0;
+    min-height: 280px;
+
+    padding: 28px 24px;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    background: var(--j-paper);
+
+    transition:
+        background-color 300ms ease,
+        color 300ms ease;
+}
+
+.journal-topic-number {
+    position: absolute;
+
+    top: 22px;
+    left: 24px;
+
+    color: var(--j-muted);
+
+    font-family: var(--j-mono);
+    font-size: 13px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.journal-topic-symbol {
+    position: absolute;
+
+    top: 10px;
+    right: 20px;
+
+    z-index: -1;
+
+    color: var(--topic-accent, var(--j-blue));
+
+    font-family: var(--j-display);
+    font-size: 100px;
+    font-weight: 900;
+
+    line-height: 1;
+
+    opacity: 0.85;
+
+    transform: rotate(-8deg);
+
+    transition:
+        transform 350ms ease,
+        opacity 350ms ease;
+}
+
+.journal-topic-bolt {
+    top: 18px;
+    right: 22px;
+}
+
+.journal-topic-bolt .journal-bolt {
+    width: 80px;
+    height: 80px;
+
+    transform: rotate(8deg);
+}
+
+.journal-topic h3 {
+    margin: 65px 0 12px;
+
+    color: var(--j-ink);
+
+    font-family: var(--j-display);
+    font-size: clamp(21px, 2.2vw, 30px);
+    font-weight: 800;
+
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+
+    overflow-wrap: anywhere;
+}
+
+.journal-topic p {
+    margin: 0;
+
+    color: var(--j-muted);
+
+    font-family: var(--j-serif);
+    font-size: 15px;
+
+    line-height: 1.7;
+}
+
+
+/* Individual subject identities */
+
+.topic-health {
+    --topic-accent: var(--j-red);
+}
+
+.topic-technology {
+    --topic-accent: var(--j-blue);
+}
+
+.topic-life {
+    --topic-accent: var(--j-plum);
+}
+
+.topic-art {
+    --topic-accent: var(--j-yellow);
+}
+
+.topic-gaming {
+    --topic-accent: var(--j-blue);
+}
+
+.topic-detroit {
+    --topic-accent: var(--j-red);
+}
+
+.topic-learning {
+    --topic-accent: var(--j-green);
+}
+
+.topic-next {
+    --topic-accent: var(--j-yellow);
+}
+
+
+/* Mouse interaction */
+
+@media (hover: hover) {
+
+    .journal-topic:hover {
+        background: var(--j-soft);
+    }
+
+    .journal-topic:hover .journal-topic-symbol {
+        transform: rotate(5deg) scale(1.15);
+        opacity: 1;
+    }
+
+    .journal-topic:hover .journal-topic-bolt .journal-bolt {
+        transform: rotate(-8deg);
+    }
+
+}
+
+
+/* Mobile touch interaction */
+
+.journal-topic.is-highlighted {
+    background: var(--j-soft);
+}
+
+.journal-topic.is-highlighted .journal-topic-symbol {
+    transform: rotate(5deg) scale(1.12);
+}
+
+.journal-topic.is-highlighted .journal-topic-bolt .journal-bolt {
+    transform: rotate(-8deg);
+}
+
+
+/* =========================================================
+   12. COMING SOON — ISSUE 001
+   ========================================================= */
+
+.journal-coming-soon {
+    position: relative;
+
+    overflow: hidden;
+    isolation: isolate;
+
+    min-height: 500px;
+
+    padding: clamp(32px, 7vw, 85px);
+
+    background: #151515;
+    color: #eeeae1;
+
+    border: 1px solid #555555;
+}
+
+.journal-coming-content {
+    position: relative;
+
+    z-index: 2;
+}
+
+.journal-coming-decoration {
+    position: absolute;
+
+    right: -35px;
+    bottom: -75px;
+
+    z-index: -1;
+
+    color: transparent;
+
+    font-family: var(--j-display);
+    font-size: clamp(250px, 42vw, 580px);
+    font-weight: 900;
+
+    letter-spacing: -0.12em;
+    line-height: 1;
+
+    -webkit-text-stroke: 2px #3d3d3d;
+
+    pointer-events: none;
+}
+
+
+/* Pop-art lightning sticker */
+
+.journal-coming-bolt-wrap {
+    position: absolute;
+
+    top: 40px;
+    right: 40px;
+
+    z-index: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 94px;
+    height: 94px;
+
+    background: #244bc5;
+
+    border: 2px solid #eeeae1;
+    border-radius: 3px;
+
+    box-shadow: 5px 6px 0 rgba(0, 0, 0, 0.4);
+
+    transform: rotate(12deg);
+
+    transition: transform 300ms ease;
+}
+
+.journal-coming-bolt {
+    width: 74px;
+    height: 74px;
+
+    transform: rotate(-10deg);
+}
+
+@media (hover: hover) {
+
+    .journal-coming-bolt-wrap:hover {
+        transform: rotate(4deg) scale(1.06);
+    }
+
+}
+
+.journal-issue-label {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    color: #d8ba55;
+
+    font-family: var(--j-mono);
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+}
+
+.journal-status-dot {
+    flex-shrink: 0;
+
+    width: 8px;
+    height: 8px;
+
+    background: #d8ba55;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px rgba(216, 186, 85, 0.4);
+}
+
+.journal-coming-soon h2 {
+    margin: 35px 0 25px;
+
+    color: #eeeae1;
+
+    font-family: var(--j-display);
+    font-size: clamp(70px, 11vw, 150px);
+    font-weight: 900;
+
+    letter-spacing: -0.08em;
+    line-height: 0.86;
+}
+
+.journal-coming-soon h2 span {
+    color: #c94a50;
+}
+
+.journal-coming-tagline {
+    margin: 30px 0 10px;
+
+    color: #eeeae1;
+
+    font-family: var(--j-serif);
+    font-size: clamp(21px, 3vw, 32px);
+    font-style: italic;
+
+    line-height: 1.5;
+}
+
+.journal-coming-description {
+    max-width: 470px;
+
+    margin: 0;
+
+    color: #c4c1b9;
+
+    font-family: var(--j-serif);
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+.journal-coming-stamp {
+    display: inline-block;
+
+    margin-top: 36px;
+    padding: 9px 15px;
+
+    border: 2px solid #d8ba55;
+
+    color: #d8ba55;
+
+    font-family: var(--j-mono);
+    font-size: 12px;
+    font-weight: 700;
+
+    letter-spacing: 1.5px;
+
+    transform: rotate(-4deg);
+}
+
+
+/* =========================================================
+   13. EXPLORE THE WEBSITE
+   ========================================================= */
+
+.journal-explore {
+    padding: 90px 0;
+}
+
+.journal-explore h2 {
+    margin: 25px 0 40px;
+
+    font-family: var(--j-display);
+    font-size: clamp(35px, 5vw, 65px);
+    font-weight: 900;
+
+    letter-spacing: -0.06em;
+    line-height: 1.1;
+}
+
+.journal-explore-links {
+    border-top: 1px solid var(--j-border);
+}
+
+.journal-explore-links a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    min-height: 70px;
+
+    padding: 17px 5px;
+
+    border-bottom: 1px solid var(--j-border);
+
+    color: var(--j-ink);
+
+    font-size: clamp(18px, 2.5vw, 25px);
+    font-weight: 600;
+
+    text-decoration: none;
+
+    transition:
+        padding 250ms ease,
+        background-color 250ms ease;
+}
+
+.journal-explore-links a span:last-child {
+    color: var(--j-ink);
+
+    font-size: 28px;
+
+    transition: transform 250ms ease;
+}
+
+@media (hover: hover) {
+
+    .journal-explore-links a:hover {
+        padding-left: 15px;
+        padding-right: 15px;
+
+        background: var(--j-soft);
+    }
+
+    .journal-explore-links a:hover span:last-child {
+        transform: translate(3px, -3px);
+    }
+
+}
+
+
+/* =========================================================
+   14. PUBLICATION FOOTER
+   ========================================================= */
+
+.journal-footer {
+    padding: 35px 0 25px;
+
+    border-top: 3px solid var(--j-ink);
+}
+
+.journal-footer-brand {
+    font-family: var(--j-display);
+    font-size: clamp(32px, 7vw, 90px);
+    font-weight: 900;
+
+    letter-spacing: -0.075em;
+    line-height: 1;
+}
+
+.journal-footer-brand span {
+    color: var(--j-red);
+}
+
+.journal-footer > p {
+    margin: 15px 0 35px;
+
+    color: var(--j-muted);
+
+    font-family: var(--j-mono);
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+}
+
+.journal-footer-motto {
+    display: flex;
+    align-items: center;
+
+    gap: 12px;
+
+    flex-wrap: wrap;
+}
+
+.journal-footer-bolt {
+    width: 22px;
+    height: 22px;
+
+    color: var(--j-ink);
+
+    transform: rotate(-12deg);
+}
+
+@media (hover: hover) {
+
+    .journal-footer-motto:hover .journal-footer-bolt {
+        color: var(--j-red);
+        transform: rotate(5deg) scale(1.1);
+    }
+
+}
+
+.journal-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    padding-top: 20px;
+
+    border-top: 1px solid var(--j-border);
+
+    color: var(--j-muted);
+
+    font-family: var(--j-mono);
+    font-size: 11px;
+}
+
+.journal-footer-bottom a {
+    display: inline-flex;
+    align-items: center;
+
+    min-height: 44px;
+
+    text-decoration: none;
+}
+
+.journal-footer-bottom a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   15. EDITORIAL ANIMATIONS
+   ========================================================= */
+
+.journal-reveal {
+    opacity: 1;
+    transform: none;
+}
+
+.journal-motion-ready .journal-reveal {
+    opacity: 0;
+
+    transform: translateY(22px);
+
+    transition:
+        opacity 650ms ease,
+        transform 650ms ease;
+}
+
+.journal-motion-ready .journal-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.journal-motion-ready .journal-cover-content {
+    animation: journal-cover-enter 850ms ease-out both;
+}
+
+@keyframes journal-cover-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes journal-circle-enter {
+
+    from {
+        opacity: 0;
+        transform: scale(0.86);
+    }
+
+    to {
+        opacity: 0.94;
+        transform: scale(1);
+    }
+
+}
+
+@keyframes journal-bolt-enter {
+
+    from {
+        opacity: 0;
+        transform: rotate(-10deg) scale(0.85);
+    }
+
+    to {
+        opacity: 0.95;
+        transform: rotate(0deg) scale(1);
+    }
+
+}
+
+
+/* =========================================================
+   16. TABLET LAYOUT
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    .journal-cover {
+        min-height: 550px;
+    }
+
+    .journal-title {
+        font-size: clamp(75px, 13vw, 135px);
+    }
+
+    .journal-topic-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .journal-topic {
+        min-height: 255px;
+    }
+
+    .journal-editor-note {
+        grid-template-columns: 1fr 2fr;
+
+        gap: 30px;
+    }
+
+    .journal-sticker {
+        right: 3%;
+        bottom: 65px;
+    }
+
+    .journal-cover-bolt {
+        width: 62px;
+        height: 62px;
+    }
+
+    .journal-coming-bolt-wrap {
+        top: 25px;
+        right: 25px;
+
+        width: 76px;
+        height: 76px;
+    }
+
+    .journal-coming-bolt {
+        width: 60px;
+        height: 60px;
+    }
+
+}
+
+
+/* =========================================================
+   17. MOBILE LAYOUT
+   ========================================================= */
+
+@media (max-width: 700px) {
+
+    .journal-container {
+        padding: 24px 22px 0;
+    }
+
+    .journal-masthead {
+        grid-template-columns: 1fr auto;
+
+        gap: 12px;
+
+        font-size: 9px;
+
+        letter-spacing: 0.8px;
+    }
+
+    .journal-masthead-center {
+        display: none;
+    }
+
+    .journal-personal-brand {
+        gap: 5px;
+    }
+
+    .journal-brand-bolt {
+        width: 14px;
+        height: 14px;
+    }
+
+    .journal-cover {
+        min-height: 520px;
+
+        align-items: flex-start;
+
+        padding: 85px 0 140px;
+    }
+
+    .journal-edition {
+        max-width: 100%;
+
+        margin-bottom: 27px;
+        padding: 5px 8px;
+
+        font-size: 9px;
+
+        letter-spacing: 0.7px;
+    }
+
+    .journal-title {
+        font-size: clamp(44px, 15vw, 100px);
+
+        letter-spacing: -0.08em;
+    }
+
+    .journal-title-second {
+        margin-top: 7px;
+    }
+
+    .journal-handwritten {
+        margin-top: 27px;
+        margin-bottom: 16px;
+
+        font-size: clamp(25px, 7vw, 36px);
+    }
+
+    .journal-introduction {
+        max-width: 100%;
+
+        margin-top: 12px;
+
+        font-size: 17px;
+
+        line-height: 1.75;
+    }
+
+    .journal-blue-circle {
+        top: 48px;
+        right: -15px;
+
+        width: 155px;
+    }
+
+    .journal-outline-circle {
+        top: 37px;
+        right: -22px;
+
+        width: 177px;
+    }
+
+    .journal-cross {
+        top: 10px;
+        right: 42%;
+    }
+
+    .journal-cover-bolt {
+        width: 44px;
+        height: 44px;
+    }
+
+    .journal-cover-secondary-bolt {
+        right: 7px;
+        bottom: 115px;
+
+        width: 22px;
+        height: 22px;
+
+        opacity: 0.45;
+    }
+
+    .journal-red-line {
+        top: 110px;
+        right: -100px;
+
+        width: 240px;
+        height: 4px;
+    }
+
+    .journal-grid-pattern {
+        right: 0;
+        bottom: 25px;
+
+        width: 105px;
+        height: 75px;
+
+        background-size: 10px 10px;
+    }
+
+    .journal-decoration-number {
+        right: 0;
+        bottom: 10px;
+
+        font-size: 125px;
+    }
+
+    .journal-sticker {
+        right: 16px;
+        bottom: 55px;
+
+        padding: 10px 40px 10px 14px;
+
+        font-size: 13px;
+    }
+
+    .journal-sticker strong {
+        font-size: 18px;
+    }
+
+    .journal-sticker-bolt {
+        top: 7px;
+        right: 6px;
+
+        width: 27px;
+        height: 27px;
+    }
+
+    .journal-cover-caption {
+        bottom: 13px;
+
+        font-size: 9px;
+
+        letter-spacing: 1px;
+    }
+
+    .journal-editor-note {
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        padding: 55px 0;
+    }
+
+    .journal-editor-content h2 {
+        font-size: clamp(36px, 9vw, 55px);
+
+        margin-bottom: 23px;
+    }
+
+    .journal-editor-content p {
+        font-size: 17px;
+
+        line-height: 1.8;
+    }
+
+    .journal-editor-signature {
+        gap: 9px;
+
+        font-size: 31px;
+    }
+
+    .journal-signature-bolt {
+        width: 30px;
+        height: 30px;
+    }
+
+    .journal-topics {
+        padding: 55px 0 65px;
+    }
+
+    .journal-topics > h2 {
+        font-size: clamp(34px, 9vw, 52px);
+    }
+
+    .journal-topics-intro {
+        margin-bottom: 30px;
+
+        font-size: 17px;
+    }
+
+    .journal-topic-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .journal-topic {
+        min-height: 270px;
+
+        padding: 22px 15px;
+    }
+
+    .journal-topic-number {
+        top: 16px;
+        left: 15px;
+
+        font-size: 11px;
+    }
+
+    .journal-topic-symbol {
+        top: 12px;
+        right: 12px;
+
+        font-size: 60px;
+    }
+
+    .journal-topic-bolt {
+        top: 13px;
+        right: 12px;
+    }
+
+    .journal-topic-bolt .journal-bolt {
+        width: 53px;
+        height: 53px;
+    }
+
+    .journal-topic h3 {
+        margin-top: 52px;
+        margin-bottom: 10px;
+
+        font-size: clamp(18px, 5vw, 24px);
+    }
+
+    .journal-topic p {
+        font-size: 14px;
+
+        line-height: 1.65;
+    }
+
+    .journal-coming-soon {
+        min-height: 460px;
+
+        padding: 85px 25px 38px;
+    }
+
+    .journal-coming-bolt-wrap {
+        top: 17px;
+        right: 19px;
+
+        width: 52px;
+        height: 52px;
+
+        border-width: 1px;
+    }
+
+    .journal-coming-bolt {
+        width: 40px;
+        height: 40px;
+    }
+
+    .journal-issue-label {
+        font-size: 9px;
+
+        letter-spacing: 1px;
+    }
+
+    .journal-coming-soon h2 {
+        font-size: clamp(48px, 14vw, 100px);
+
+        margin-top: 30px;
+    }
+
+    .journal-coming-decoration {
+        right: -15px;
+        bottom: -35px;
+
+        font-size: 270px;
+    }
+
+    .journal-coming-tagline {
+        font-size: 23px;
+    }
+
+    .journal-coming-description {
+        font-size: 16px;
+    }
+
+    .journal-coming-stamp {
+        margin-top: 28px;
+
+        font-size: 10px;
+    }
+
+    .journal-explore {
+        padding: 60px 0;
+    }
+
+    .journal-explore h2 {
+        margin-bottom: 30px;
+
+        font-size: 38px;
+    }
+
+    .journal-explore-links a {
+        min-height: 64px;
+
+        font-size: 18px;
+    }
+
+    .journal-footer-brand {
+        font-size: clamp(30px, 10vw, 60px);
+    }
+
+    .journal-footer > p {
+        margin-bottom: 25px;
+
+        font-size: 10px;
+
+        letter-spacing: 2px;
+    }
+
+    .journal-footer-bolt {
+        width: 18px;
+        height: 18px;
+    }
+
+    .journal-footer-bottom {
+        font-size: 10px;
+    }
+
+}
+
+
+/* =========================================================
+   18. SMALL PHONE ADJUSTMENTS
+   ========================================================= */
+
+@media (max-width: 375px) {
+
+    .journal-container {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .journal-title {
+        font-size: clamp(40px, 14.5vw, 55px);
+    }
+
+    .journal-masthead {
+        gap: 8px;
+
+        font-size: 8px;
+    }
+
+    .journal-topic-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .journal-topic {
+        min-height: 200px;
+
+        padding: 18px 12px;
+    }
+
+    .journal-topic h3 {
+        font-size: 18px;
+    }
+
+    .journal-coming-soon {
+        padding: 85px 18px 30px;
+    }
+
+    .journal-coming-soon h2 {
+        font-size: clamp(46px, 14vw, 54px);
+    }
+
+    .journal-sticker {
+        right: 10px;
+    }
+
+}
+
+
+/* =========================================================
+   19. REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .journal-page *,
+    .journal-page *::before,
+    .journal-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .journal-motion-ready .journal-reveal {
+        opacity: 1;
+        transform: none;
+    }
+
+}
+
+
+/* =========================================================
+   20. PRINT
+   ========================================================= */
+
+@media print {
+
+    .journal-body,
+    .journal-body.light-mode {
+        --j-paper: #ffffff;
+        --j-ink: #151515;
+        --j-muted: #555555;
+    }
+
+    .journal-body > header,
+    .journal-grain,
+    .journal-cover-art,
+    .journal-sticker,
+    .journal-skip,
+    .journal-coming-bolt-wrap {
+        display: none !important;
+    }
+
+    .journal-cover {
+        min-height: auto;
+
+        padding: 30px 0;
+    }
+
+    .journal-topic,
+    .journal-editor-note,
+    .journal-coming-soon {
+        break-inside: avoid;
+    }
+
+    .journal-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+}

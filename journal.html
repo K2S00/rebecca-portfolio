@@ -1,0 +1,637 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>The Journal | Becky Dearry</title>
+
+    <meta name="description" content="Life outside the lines. A collection of thoughts, discoveries, creative experiments and observations by Becky Dearry.">
+
+    <meta name="theme-color" content="#151515">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/journal.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/journal.js" defer></script>
+</head>
+
+<body class="journal-body">
+
+    <a class="journal-skip" href="#journal-main">
+        Skip to content
+    </a>
+
+    <!-- REUSABLE LIGHTNING BOLT ARTWORK -->
+
+    <svg xmlns="http://www.w3.org/2000/svg"
+         width="0"
+         height="0"
+         aria-hidden="true"
+         focusable="false"
+         style="position:absolute;overflow:hidden;">
+
+        <!-- Classic punk lightning bolt -->
+
+        <symbol id="journal-bolt-classic" viewBox="0 0 100 100">
+            <path d="M56 7 L20 56 L46 56 L36 94 L83 39 L55 39 Z"
+                  fill="currentColor"/>
+        </symbol>
+
+        <!-- Experimental print lightning bolt -->
+
+        <symbol id="journal-bolt-print" viewBox="0 0 100 100">
+            <path d="M56 7 L20 56 L46 56 L36 94 L83 39 L55 39 Z"
+                  class="journal-bolt-fill"
+                  fill="#244bc5"/>
+
+            <path d="M61 11 L25 60 L51 60 L41 98 L88 43 L60 43 Z"
+                  class="journal-bolt-offset"
+                  fill="none"
+                  stroke="#b73a40"
+                  stroke-width="2.5"/>
+        </symbol>
+
+        <!-- Pop-art sticker lightning bolt -->
+
+        <symbol id="journal-bolt-sticker" viewBox="0 0 100 100">
+            <path d="M56 7 L20 56 L46 56 L36 94 L83 39 L55 39 Z"
+                  fill="#eeeae1"
+                  stroke="#151515"
+                  stroke-width="4"
+                  stroke-linejoin="round"/>
+        </symbol>
+
+    </svg>
+
+
+    <!-- WEBSITE NAVIGATION -->
+
+    <header>
+
+        <a href="index.html" class="logo">RD / RN</a>
+
+        <button id="menu-toggle"
+                type="button"
+                aria-label="Toggle navigation"
+                aria-controls="main-nav"
+                aria-expanded="false">
+
+            <span class="menu-icon" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+
+        </button>
+
+        <nav id="main-nav" aria-label="Main navigation">
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About Me</a>
+            <a href="vision.html">Vision</a>
+            <a href="projects.html">Projects</a>
+
+            <a href="journal.html"
+               class="active"
+               aria-current="page">Journal</a>
+
+            <a href="resume.html">Résumé</a>
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+        <button id="theme-toggle"
+                type="button"
+                aria-label="Switch color theme">
+            ☀
+        </button>
+
+    </header>
+
+
+    <!-- JOURNAL -->
+
+    <main id="journal-main" class="journal-page">
+
+        <div class="journal-grain" aria-hidden="true"></div>
+
+        <div class="journal-container">
+
+
+            <!-- PUBLICATION MASTHEAD -->
+
+            <div class="journal-masthead">
+
+                <span class="journal-personal-brand">
+
+                    <svg class="journal-bolt journal-brand-bolt"
+                         width="18"
+                         height="18"
+                         viewBox="0 0 100 100"
+                         aria-hidden="true">
+
+                        <use href="#journal-bolt-classic"></use>
+
+                    </svg>
+
+                    BECKY DEARRY
+
+                </span>
+
+                <span class="journal-masthead-center">
+                    AN INDEPENDENT PUBLICATION
+                </span>
+
+                <span>VOL. 01 / 2026</span>
+
+            </div>
+
+
+            <!-- EDITORIAL COVER -->
+
+            <section class="journal-cover"
+                     aria-labelledby="journal-title">
+
+                <div class="journal-cover-art" aria-hidden="true">
+
+                    <div class="journal-blue-circle"></div>
+
+                    <div class="journal-red-line"></div>
+
+                    <div class="journal-grid-pattern"></div>
+
+                    <div class="journal-outline-circle"></div>
+
+                    <div class="journal-cross">
+
+                        <svg class="journal-bolt journal-cover-bolt"
+                             width="76"
+                             height="76"
+                             viewBox="0 0 100 100">
+
+                            <use href="#journal-bolt-print"></use>
+
+                        </svg>
+
+                    </div>
+
+                    <div class="journal-decoration-number">
+                        001
+                    </div>
+
+                    <svg class="journal-bolt journal-cover-secondary-bolt"
+                         width="32"
+                         height="32"
+                         viewBox="0 0 100 100">
+
+                        <use href="#journal-bolt-classic"></use>
+
+                    </svg>
+
+                </div>
+
+                <div class="journal-cover-content">
+
+                    <div class="journal-edition">
+                        NOTES FROM AN INCURABLY CURIOUS MIND
+                    </div>
+
+                    <h1 id="journal-title" class="journal-title">
+
+                        <span class="journal-title-first">THE</span>
+
+                        <span class="journal-title-second">
+                            JOURNAL<span class="journal-title-period">.</span>
+                        </span>
+
+                    </h1>
+
+                    <div class="journal-handwritten">
+                        Life outside the lines.
+                    </div>
+
+                    <p class="journal-introduction">
+                        An ongoing collection of thoughts,
+                        discoveries, experiments and things
+                        I find interesting. Because life rarely
+                        fits neatly into a single category.
+                    </p>
+
+                </div>
+
+                <div class="journal-sticker" aria-hidden="true">
+
+                    <svg class="journal-bolt journal-sticker-bolt"
+                         width="32"
+                         height="32"
+                         viewBox="0 0 100 100">
+
+                        <use href="#journal-bolt-sticker"></use>
+
+                    </svg>
+
+                    <span>STAY</span>
+
+                    <strong>CURIOUS.</strong>
+
+                </div>
+
+                <div class="journal-cover-caption">
+                    THINK. CREATE. QUESTION. REPEAT.
+                </div>
+
+            </section>
+
+
+            <!-- EDITORIAL INTRODUCTION -->
+
+            <section class="journal-editor-note journal-reveal">
+
+                <div class="journal-section-label">
+                    <span>01</span>
+                    FROM THE EDITOR
+                </div>
+
+                <div class="journal-editor-content">
+
+                    <h2>
+                        More than one thing<span>.</span>
+                    </h2>
+
+                    <p>
+                        I am a nurse, a mother, a creator,
+                        a gamer, a lifelong learner and
+                        someone who rarely stops asking
+                        questions.
+                    </p>
+
+                    <p>
+                        This journal is a place for those
+                        different interests to coexist.
+                        Somewhere between professional
+                        curiosity, creative experimentation
+                        and the things that make life interesting.
+                    </p>
+
+                    <p>
+                        Not everything needs to belong
+                        to the same category.
+                    </p>
+
+                    <div class="journal-editor-signature">
+
+                        <span>Becky</span>
+
+                        <svg class="journal-bolt journal-signature-bolt"
+                             width="38"
+                             height="38"
+                             viewBox="0 0 100 100"
+                             aria-hidden="true">
+
+                            <use href="#journal-bolt-print"></use>
+
+                        </svg>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FUTURE JOURNAL SUBJECTS -->
+
+            <section class="journal-topics journal-reveal"
+                     aria-labelledby="journal-topics-title">
+
+                <div class="journal-section-label">
+                    <span>02</span>
+                    THE SUBJECT MATTER
+                </div>
+
+                <h2 id="journal-topics-title">
+                    A little bit of everything.
+                </h2>
+
+                <p class="journal-topics-intro">
+                    An evolving collection of interests,
+                    ideas and conversations.
+                </p>
+
+                <div class="journal-topic-grid">
+
+                    <!-- HEALTHCARE -->
+
+                    <article class="journal-topic topic-health">
+
+                        <span class="journal-topic-number">01</span>
+
+                        <span class="journal-topic-symbol"
+                              aria-hidden="true">+</span>
+
+                        <h3>Healthcare &amp; Humanity</h3>
+
+                        <p>
+                            Nursing, patient advocacy,
+                            accessibility and the human
+                            experience of healthcare.
+                        </p>
+
+                    </article>
+
+
+                    <!-- TECHNOLOGY -->
+
+                    <article class="journal-topic topic-technology">
+
+                        <span class="journal-topic-number">02</span>
+
+                        <span class="journal-topic-symbol"
+                              aria-hidden="true">⌘</span>
+
+                        <h3>Technology &amp; Innovation</h3>
+
+                        <p>
+                            Artificial intelligence, digital
+                            healthcare, building applications
+                            and exploring new possibilities.
+                        </p>
+
+                    </article>
+
+
+                    <!-- MOTHERHOOD -->
+
+                    <article class="journal-topic topic-life">
+
+                        <span class="journal-topic-number">03</span>
+
+                        <span class="journal-topic-symbol"
+                              aria-hidden="true">♥</span>
+
+                        <h3>Life &amp; Motherhood</h3>
+
+                        <p>
+                            Parenting, independence,
+                            different abilities and
+                            learning from everyday life.
+                        </p>
+
+                    </article>
+
+
+                    <!-- CREATIVITY -->
+
+                    <article class="journal-topic topic-art">
+
+                        <span class="journal-topic-number">04</span>
+
+                        <span class="journal-topic-symbol"
+                              aria-hidden="true">✳</span>
+
+                        <h3>Art &amp; Creativity</h3>
+
+                        <p>
+                            Design, photography, poetry,
+                            visual storytelling and the
+                            joy of making things.
+                        </p>
+
+                    </article>
+
+
+                    <!-- GAMING -->
+
+                    <article class="journal-topic topic-gaming">
+
+                        <span class="journal-topic-number">05</span>
+
+                        <span class="journal-topic-symbol"
+                              aria-hidden="true">◆</span>
+
+                        <h3>Gaming &amp; Culture</h3>
+
+                        <p>
+                            Video games, storytelling,
+                            entertainment and the
+                            worlds we love exploring.
+                        </p>
+
+                    </article>
+
+
+                    <!-- DETROIT -->
+
+                    <article class="journal-topic topic-detroit">
+
+                        <span class="journal-topic-number">06</span>
+
+                        <span class="journal-topic-symbol"
+                              aria-hidden="true">✦</span>
+
+                        <h3>Detroit &amp; Beyond</h3>
+
+                        <p>
+                            Sports, music, food,
+                            local culture and discoveries
+                            close to home or far away.
+                        </p>
+
+                    </article>
+
+
+                    <!-- LEARNING -->
+
+                    <article class="journal-topic topic-learning">
+
+                        <span class="journal-topic-number">07</span>
+
+                        <span class="journal-topic-symbol"
+                              aria-hidden="true">?</span>
+
+                        <h3>Lessons &amp; Discoveries</h3>
+
+                        <p>
+                            Professional growth,
+                            unexpected lessons and
+                            things worth learning.
+                        </p>
+
+                    </article>
+
+
+                    <!-- WHAT COMES NEXT -->
+
+                    <article class="journal-topic topic-next">
+
+                        <span class="journal-topic-number">08</span>
+
+                        <span class="journal-topic-symbol
+                                     journal-topic-bolt"
+                              aria-hidden="true">
+
+                            <svg class="journal-bolt"
+                                 width="80"
+                                 height="80"
+                                 viewBox="0 0 100 100">
+
+                                <use href="#journal-bolt-classic"></use>
+
+                            </svg>
+
+                        </span>
+
+                        <h3>Whatever Comes Next</h3>
+
+                        <p>
+                            The ideas that don't quite
+                            fit anywhere else.
+                        </p>
+
+                    </article>
+
+                </div>
+
+            </section>
+
+
+            <!-- COMING SOON -->
+
+            <section class="journal-coming-soon journal-reveal"
+                     aria-labelledby="journal-coming-title">
+
+                <div class="journal-coming-decoration"
+                     aria-hidden="true">
+                    01
+                </div>
+
+                <div class="journal-coming-bolt-wrap"
+                     aria-hidden="true">
+
+                    <svg class="journal-bolt journal-coming-bolt"
+                         width="74"
+                         height="74"
+                         viewBox="0 0 100 100">
+
+                        <use href="#journal-bolt-sticker"></use>
+
+                    </svg>
+
+                </div>
+
+                <div class="journal-coming-content">
+
+                    <div class="journal-issue-label">
+
+                        <span class="journal-status-dot"
+                              aria-hidden="true"></span>
+
+                        ISSUE NO. 001 / IN DEVELOPMENT
+
+                    </div>
+
+                    <h2 id="journal-coming-title">
+                        Coming<br>soon<span>.</span>
+                    </h2>
+
+                    <p class="journal-coming-tagline">
+                        The good stuff is still being written.
+                    </p>
+
+                    <p class="journal-coming-description">
+                        Stories, discoveries, behind-the-scenes
+                        projects and interesting conversations
+                        are on their way.
+                    </p>
+
+                    <span class="journal-coming-stamp">
+                        A WORK IN PROGRESS
+                    </span>
+
+                </div>
+
+            </section>
+
+
+            <!-- EXPLORE THE WEBSITE -->
+
+            <section class="journal-explore journal-reveal">
+
+                <div class="journal-section-label">
+                    <span>03</span>
+                    IN THE MEANTIME
+                </div>
+
+                <h2>There's more to explore.</h2>
+
+                <div class="journal-explore-links">
+
+                    <a href="about.html">
+                        <span>Get to know me</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="vision.html">
+                        <span>Explore my vision</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="resume.html">
+                        <span>Professional experience</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- PUBLICATION FOOTER -->
+
+            <footer class="journal-footer">
+
+                <div class="journal-footer-brand">
+                    THE JOURNAL<span>.</span>
+                </div>
+
+                <p class="journal-footer-motto">
+
+                    CREATED WITH CURIOSITY
+
+                    <svg class="journal-bolt journal-footer-bolt"
+                         width="22"
+                         height="22"
+                         viewBox="0 0 100 100"
+                         aria-hidden="true">
+
+                        <use href="#journal-bolt-classic"></use>
+
+                    </svg>
+
+                </p>
+
+                <div class="journal-footer-bottom">
+
+                    <span>© 2026 Becky Dearry</span>
+
+                    <a href="#journal-main">
+                        Back to top ↑
+                    </a>
+
+                    <span>VOL. 01</span>
+
+                </div>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
+
+
