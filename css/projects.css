@@ -1,0 +1,2187 @@
+
+/* ======================================================
+   REBECCA DEARRY — THE INVENTOR'S MIND
+   Projects & Portfolio
+   ====================================================== */
+
+
+/* ======================================================
+   01. COLOR SYSTEM & PAGE FOUNDATION
+   ====================================================== */
+
+.projects-body {
+    --p-background: #1e1e1b;
+    --p-paper: rgba(35, 34, 30, 0.94);
+    --p-paper-soft: rgba(45, 43, 37, 0.91);
+    --p-paper-solid: #292822;
+
+    --p-ink: #eee7d9;
+    --p-muted: #c0b5a3;
+    --p-faint: #a39885;
+    --p-accent: #c5ae85;
+    --p-accent-dark: #ddc6a1;
+
+    --p-border: rgba(195, 174, 140, 0.29);
+    --p-border-strong: rgba(195, 174, 140, 0.55);
+
+    --p-button-bg: #c5ae85;
+    --p-button-text: #242119;
+
+    --p-shadow: 0 16px 45px rgba(0, 0, 0, 0.22);
+    --p-art-opacity: 0.40;
+    --p-art-filter: saturate(0.65);
+
+    --p-serif: Georgia, "Times New Roman", serif;
+    --p-sans: "Inter", Arial, sans-serif;
+    --p-mono: "Courier New", monospace;
+
+    background: var(--p-background);
+}
+
+
+/* LIGHT MODE — Antique drafting paper */
+
+.projects-body.light-mode {
+    --p-background: #e6dece;
+    --p-paper: rgba(250, 246, 237, 0.94);
+    --p-paper-soft: rgba(243, 236, 222, 0.93);
+    --p-paper-solid: #f5efe3;
+
+    --p-ink: #332e26;
+    --p-muted: #655a4a;
+    --p-faint: #796b57;
+    --p-accent: #846d4c;
+    --p-accent-dark: #665034;
+
+    --p-border: rgba(115, 94, 61, 0.25);
+    --p-border-strong: rgba(115, 94, 61, 0.48);
+
+    --p-button-bg: #514431;
+    --p-button-text: #fffaf1;
+
+    --p-shadow: 0 14px 38px rgba(75, 57, 34, 0.12);
+    --p-art-opacity: 0.86;
+    --p-art-filter: saturate(0.85);
+}
+
+
+.projects-body .p-page,
+.projects-body .p-page *,
+.projects-body .p-lightbox,
+.projects-body .p-lightbox * {
+    box-sizing: border-box;
+}
+
+.projects-body .p-page {
+    position: relative;
+    isolation: isolate;
+
+    display: block;
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+
+    margin: 0;
+    padding: 48px 24px 24px;
+
+    color: var(--p-ink);
+    background: var(--p-background);
+
+    font-family: var(--p-sans);
+    font-size: 16px;
+    line-height: 1.8;
+
+    overflow-wrap: break-word;
+}
+
+.p-page [hidden],
+.p-lightbox [hidden] {
+    display: none !important;
+}
+
+.p-page [id] {
+    scroll-margin-top: 110px;
+}
+
+.p-page a {
+    color: inherit;
+}
+
+.p-page button {
+    font-family: inherit;
+}
+
+
+/* ======================================================
+   02. APPROVED MEDICAL INVENTION BACKGROUND
+   ====================================================== */
+
+.p-artwork {
+    position: fixed;
+    inset: 0;
+
+    z-index: -1;
+
+    background-image: url("../images/projects-inventions.webp.png");
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+
+    opacity: var(--p-art-opacity);
+    filter: var(--p-art-filter);
+
+    pointer-events: none;
+}
+
+.p-artwork::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        180deg,
+        rgba(20, 19, 17, 0.10),
+        rgba(20, 19, 17, 0.23)
+    );
+}
+
+.projects-body.light-mode .p-artwork::after {
+    background: rgba(249, 244, 232, 0.12);
+}
+
+.p-wrap {
+    position: relative;
+
+    width: min(100%, 1180px);
+    margin: 0 auto;
+}
+
+
+/* ======================================================
+   03. ACCESSIBILITY
+   ====================================================== */
+
+.p-skip {
+    position: fixed;
+    left: 16px;
+    top: -100px;
+
+    z-index: 9999;
+
+    padding: 12px 18px;
+
+    background: var(--p-button-bg);
+    color: var(--p-button-text);
+
+    text-decoration: none;
+}
+
+.p-skip:focus {
+    top: 16px;
+}
+
+.p-page a:focus-visible,
+.p-page button:focus-visible,
+.p-page summary:focus-visible,
+.p-lightbox button:focus-visible {
+    outline: 2px solid var(--p-accent);
+    outline-offset: 5px;
+}
+
+
+/* ======================================================
+   04. SHARED TYPOGRAPHY
+   ====================================================== */
+
+.p-page h1,
+.p-page h2,
+.p-page h3,
+.p-page h4 {
+    color: var(--p-ink);
+    font-family: var(--p-serif);
+    font-weight: 400;
+    line-height: 1.18;
+
+    margin: 0;
+
+    letter-spacing: -0.025em;
+}
+
+.p-page p {
+    margin: 0 0 16px;
+}
+
+.p-page p:last-child {
+    margin-bottom: 0;
+}
+
+.p-page em {
+    font-family: var(--p-serif);
+}
+
+.p-page .p-kicker {
+    font-family: var(--p-mono);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.6;
+
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+
+    color: var(--p-accent);
+
+    margin-bottom: 15px;
+}
+
+.p-page .p-small {
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--p-muted);
+}
+
+.p-page .p-handwritten {
+    font-family: "Segoe Script", "Bradley Hand",
+                 Georgia, cursive;
+
+    font-style: italic;
+    font-size: clamp(15px, 1.8vw, 20px);
+
+    color: var(--p-accent);
+    letter-spacing: 0.01em;
+
+    margin-top: 24px;
+}
+
+
+/* ======================================================
+   05. INTRODUCTION & HERO
+   ====================================================== */
+
+.p-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-bottom: 18px;
+
+    padding: 13px 20px;
+
+    background: var(--p-paper);
+    border: 1px solid var(--p-border);
+
+    font-family: var(--p-mono);
+    font-size: 10px;
+    letter-spacing: 0.13em;
+
+    color: var(--p-muted);
+}
+
+.p-hero {
+    position: relative;
+
+    padding: clamp(28px, 6vw, 80px);
+
+    background: var(--p-paper);
+    border: 1px solid var(--p-border);
+
+    box-shadow: var(--p-shadow);
+
+    margin-bottom: 40px;
+}
+
+.p-hero::before,
+.p-hero::after {
+    content: "";
+    position: absolute;
+
+    width: 24px;
+    height: 24px;
+
+    pointer-events: none;
+}
+
+.p-hero::before {
+    top: 10px;
+    left: 10px;
+
+    border-top: 1px solid var(--p-accent);
+    border-left: 1px solid var(--p-accent);
+}
+
+.p-hero::after {
+    right: 10px;
+    bottom: 10px;
+
+    border-right: 1px solid var(--p-accent);
+    border-bottom: 1px solid var(--p-accent);
+}
+
+.p-hero h1 {
+    font-size: clamp(44px, 7.5vw, 98px);
+    line-height: 0.99;
+
+    letter-spacing: -0.055em;
+
+    max-width: 950px;
+    margin: 20px 0 16px;
+}
+
+.p-hero h1 em {
+    color: var(--p-accent);
+    font-weight: 400;
+}
+
+.p-page .p-subtitle {
+    font-family: var(--p-serif);
+    font-style: italic;
+
+    font-size: clamp(21px, 3vw, 31px);
+
+    color: var(--p-muted);
+}
+
+.p-rule {
+    width: 100%;
+    max-width: 180px;
+    height: 1px;
+
+    background: var(--p-accent);
+
+    margin: 28px 0;
+}
+
+.p-hero > p:not(.p-kicker):not(.p-subtitle):not(.p-handwritten) {
+    max-width: 800px;
+    color: var(--p-muted);
+
+    font-size: clamp(15px, 1.3vw, 17px);
+    line-height: 1.9;
+}
+
+.p-hero .p-handwritten {
+    text-align: right;
+    margin: 30px 0 24px;
+}
+
+
+/* ======================================================
+   06. BUTTONS & LINKS
+   ====================================================== */
+
+.p-hero-actions,
+.p-project-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 11px;
+
+    margin-top: 24px;
+}
+
+.p-page .p-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    max-width: 100%;
+
+    padding: 12px 20px;
+
+    border: 1px solid var(--p-button-bg);
+    border-radius: 3px;
+
+    background: var(--p-button-bg);
+    color: var(--p-button-text);
+
+    font-family: var(--p-sans);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    text-decoration: none;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        transform 180ms ease;
+}
+
+.p-page .p-button-outline {
+    background: transparent;
+    border-color: var(--p-border-strong);
+    color: var(--p-ink);
+}
+
+.p-page .p-text-link {
+    color: var(--p-accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+@media (hover: hover) {
+    .p-page .p-button:hover {
+        transform: translateY(-2px);
+    }
+
+    .p-page .p-button-outline:hover {
+        background: var(--p-paper-soft);
+        border-color: var(--p-accent);
+    }
+
+    .p-page .p-text-link:hover {
+        color: var(--p-ink);
+    }
+}
+
+
+/* ======================================================
+   07. THE CREATIVE METHODOLOGY
+   ====================================================== */
+
+.p-method {
+    padding: clamp(24px, 4vw, 44px);
+
+    background: var(--p-paper-soft);
+
+    border: 1px solid var(--p-border);
+
+    margin-bottom: 40px;
+}
+
+.p-method h2 {
+    font-size: clamp(28px, 4vw, 43px);
+    margin-bottom: 30px;
+}
+
+.p-method-steps {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+
+    gap: 14px;
+}
+
+.p-method-step {
+    position: relative;
+
+    padding: 16px 8px;
+
+    text-align: center;
+
+    border-top: 1px solid var(--p-border);
+    border-bottom: 1px solid var(--p-border);
+}
+
+.p-method-step > span {
+    display: grid;
+    place-items: center;
+
+    width: 48px;
+    height: 48px;
+
+    margin: 0 auto 14px;
+
+    border: 1px solid var(--p-accent);
+    border-radius: 50%;
+
+    outline: 1px dashed var(--p-border-strong);
+    outline-offset: 5px;
+
+    color: var(--p-accent);
+
+    font-family: var(--p-mono);
+    font-size: 13px;
+}
+
+.p-method-step h3 {
+    font-size: 19px;
+    margin-bottom: 9px;
+}
+
+.p-method-step p {
+    color: var(--p-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.p-method-step:not(:last-child)::after {
+    content: "→";
+
+    position: absolute;
+    top: 27px;
+    right: -16px;
+
+    color: var(--p-accent);
+    font-size: 17px;
+}
+
+.p-method .p-handwritten {
+    text-align: center;
+}
+
+
+/* ======================================================
+   08. PROJECT INDEX
+   ====================================================== */
+
+.p-index {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    column-gap: 32px;
+
+    padding: clamp(22px, 4vw, 40px);
+
+    background: var(--p-paper);
+    border: 1px solid var(--p-border);
+
+    margin-bottom: 64px;
+}
+
+.p-index h2 {
+    grid-column: 1 / -1;
+}
+
+.p-index a {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+
+    min-height: 48px;
+    padding: 12px 4px;
+
+    border-bottom: 1px solid var(--p-border);
+
+    color: var(--p-ink);
+
+    font-size: 14px;
+    text-decoration: none;
+
+    transition: color 180ms ease;
+}
+
+.p-index a span {
+    color: var(--p-accent);
+
+    font-family: var(--p-mono);
+    font-size: 11px;
+}
+
+@media (hover: hover) {
+    .p-index a:hover {
+        color: var(--p-accent);
+    }
+}
+
+
+/* ======================================================
+   09. COLLECTION HEADINGS
+   ====================================================== */
+
+.p-section-heading {
+    position: relative;
+
+    padding: clamp(25px, 4vw, 46px);
+
+    background: var(--p-paper);
+
+    border-top: 2px solid var(--p-accent);
+    border-bottom: 1px solid var(--p-border);
+
+    margin-top: 64px;
+    margin-bottom: 24px;
+}
+
+.p-section-heading h2 {
+    font-size: clamp(33px, 5vw, 56px);
+    margin-bottom: 14px;
+}
+
+.p-section-heading > p:not(.p-kicker) {
+    color: var(--p-muted);
+}
+
+
+/* ======================================================
+   10. PROJECT CARDS
+   ====================================================== */
+
+.p-project {
+    position: relative;
+
+    padding: clamp(22px, 4vw, 42px);
+
+    margin: 0 0 30px;
+
+    background: var(--p-paper);
+    border: 1px solid var(--p-border);
+
+    box-shadow: var(--p-shadow);
+}
+
+.p-project-topline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px 16px;
+
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid var(--p-border);
+
+    font-family: var(--p-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+
+    color: var(--p-faint);
+}
+
+.p-page .p-category {
+    color: var(--p-accent);
+
+    font-family: var(--p-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+
+    margin-bottom: 10px;
+}
+
+.p-project h2 {
+    font-size: clamp(30px, 4.8vw, 53px);
+    margin-bottom: 8px;
+}
+
+.p-project .p-project-subtitle {
+    color: var(--p-accent);
+
+    font-size: clamp(19px, 2.8vw, 28px);
+    font-style: italic;
+
+    margin-bottom: 12px;
+}
+
+.p-page .p-tagline {
+    color: var(--p-muted);
+
+    font-family: var(--p-serif);
+    font-size: clamp(17px, 2vw, 22px);
+    font-style: italic;
+
+    line-height: 1.6;
+
+    margin: 0 0 12px;
+}
+
+.p-page .p-status {
+    color: var(--p-faint);
+
+    font-family: var(--p-mono);
+    font-size: 11px;
+
+    line-height: 1.6;
+
+    margin-bottom: 24px;
+}
+
+.p-page .p-project-intro {
+    color: var(--p-muted);
+
+    font-size: 15px;
+    line-height: 1.85;
+
+    margin-top: 20px;
+    margin-bottom: 16px;
+}
+
+
+/* FEATURED HEALTHCARE PROJECT */
+
+.p-featured {
+    border-color: var(--p-border-strong);
+    border-top: 3px solid var(--p-accent);
+}
+
+.p-featured h2 {
+    font-size: clamp(37px, 5.5vw, 64px);
+}
+
+
+/* ======================================================
+   11. PROJECT SCREENSHOTS
+   ====================================================== */
+
+.p-project-image {
+    min-width: 0;
+    width: 100%;
+
+    margin: 0;
+}
+
+.p-project-image > a {
+    display: block;
+
+    padding: 7px;
+
+    background: var(--p-paper-soft);
+    border: 1px solid var(--p-border-strong);
+
+    text-decoration: none;
+}
+
+.p-project-image img {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    max-height: 470px;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: var(--p-paper-solid);
+}
+
+.p-image-portrait img {
+    max-height: 500px;
+}
+
+.p-page figcaption {
+    margin-top: 10px;
+
+    color: var(--p-faint);
+
+    font-family: var(--p-mono);
+    font-size: 10px;
+    font-style: italic;
+
+    line-height: 1.6;
+}
+
+@media (hover: hover) {
+    .p-project-image > a:hover {
+        border-color: var(--p-accent);
+    }
+}
+
+
+/* ======================================================
+   12. PROJECT SKILL TAGS
+   ====================================================== */
+
+.p-tags {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: 6px;
+    margin-bottom: 12px;
+}
+
+.p-tags span {
+    display: inline-block;
+
+    padding: 5px 10px;
+
+    color: var(--p-muted);
+
+    border: 1px solid var(--p-border);
+    border-radius: 2px;
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* ======================================================
+   13. DESKTOP PROJECT LAYOUT
+   ====================================================== */
+
+@media (min-width: 900px) {
+
+    .p-project:not(.p-neon):not(.p-featured) {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1.25fr)
+            minmax(0, 0.85fr);
+
+        grid-template-areas:
+            "top top"
+            "category category"
+            "title title"
+            "subtitle subtitle"
+            "tagline tagline"
+            "status status"
+            "image intro"
+            "image tags"
+            "image actions"
+            "demo demo"
+            "notice notice"
+            "case case";
+
+        column-gap: 30px;
+        align-items: start;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .p-project-topline {
+        grid-area: top;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .p-category {
+        grid-area: category;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > h2 {
+        grid-area: title;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .p-project-subtitle {
+        grid-area: subtitle;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .p-tagline {
+        grid-area: tagline;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .p-status {
+        grid-area: status;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .p-project-image {
+        grid-area: image;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .p-project-intro {
+        grid-area: intro;
+        margin-top: 0;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .p-tags {
+        grid-area: tags;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .p-project-actions {
+        grid-area: actions;
+        margin-top: 12px;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .p-demo {
+        grid-area: demo;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .p-notice {
+        grid-area: notice;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .p-case-study {
+        grid-area: case;
+    }
+
+    .p-featured .p-project-image img {
+        max-height: 570px;
+    }
+
+}
+
+
+/* ======================================================
+   14. EXPANDABLE CASE STUDIES
+   ====================================================== */
+
+.p-case-study {
+    width: 100%;
+
+    margin-top: 28px;
+
+    border-top: 1px solid var(--p-border-strong);
+    border-bottom: 1px solid var(--p-border);
+}
+
+.p-case-study > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 18px;
+
+    min-height: 62px;
+    padding: 15px 5px;
+
+    color: var(--p-ink);
+
+    font-family: var(--p-serif);
+    font-size: clamp(17px, 2vw, 21px);
+
+    list-style: none;
+    cursor: pointer;
+}
+
+.p-case-study > summary::-webkit-details-marker {
+    display: none;
+}
+
+.p-case-study > summary::marker {
+    content: "";
+}
+
+.p-expand {
+    position: relative;
+
+    flex: 0 0 31px;
+
+    width: 31px;
+    height: 31px;
+
+    border: 1px solid var(--p-border-strong);
+    border-radius: 50%;
+
+    color: var(--p-accent);
+}
+
+.p-expand::before,
+.p-expand::after {
+    content: "";
+
+    position: absolute;
+    left: 50%;
+    top: 50%;
+
+    width: 12px;
+    height: 1px;
+
+    background: currentColor;
+
+    transform: translate(-50%, -50%);
+}
+
+.p-expand::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    transition: transform 180ms ease;
+}
+
+.p-case-study[open] .p-expand::after {
+    transform: translate(-50%, -50%) rotate(0deg);
+}
+
+.p-case-study[open] > summary {
+    border-bottom: 1px solid var(--p-border);
+}
+
+.p-case-content {
+    max-width: 880px;
+
+    margin: 0 auto;
+    padding: 28px 0 30px;
+
+    color: var(--p-muted);
+
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.p-case-content h3 {
+    color: var(--p-ink);
+
+    font-size: clamp(22px, 2.8vw, 29px);
+
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--p-border);
+
+    margin-top: 34px;
+    margin-bottom: 18px;
+}
+
+.p-case-content h3:first-child {
+    margin-top: 0;
+}
+
+.p-case-content h4 {
+    color: var(--p-accent-dark);
+
+    font-size: 19px;
+
+    margin: 23px 0 10px;
+}
+
+.p-case-content ul,
+.p-concept-details ul {
+    padding-left: 22px;
+    margin: 12px 0 22px;
+}
+
+.p-case-content li,
+.p-concept-details li {
+    margin-bottom: 7px;
+    padding-left: 3px;
+}
+
+.p-case-content li::marker,
+.p-concept-details li::marker {
+    color: var(--p-accent);
+}
+
+.p-case-content blockquote {
+    margin: 28px 0;
+    padding: 16px 22px;
+
+    border-left: 2px solid var(--p-accent);
+
+    background: var(--p-paper-soft);
+
+    color: var(--p-ink);
+
+    font-family: var(--p-serif);
+    font-size: clamp(18px, 2vw, 22px);
+    font-style: italic;
+
+    line-height: 1.7;
+}
+
+
+/* ======================================================
+   15. PROTOTYPE NOTICES
+   ====================================================== */
+
+.p-page .p-notice {
+    margin: 22px 0 0;
+    padding: 12px 15px;
+
+    border-left: 2px solid var(--p-border-strong);
+
+    background: var(--p-paper-soft);
+
+    color: var(--p-muted);
+
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+
+/* ======================================================
+   16. INTERACTIVE APPLICATION DEMONSTRATIONS
+   ====================================================== */
+
+.p-demo {
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 24px;
+    padding: 8px;
+
+    border: 1px solid var(--p-border-strong);
+    background: var(--p-paper-soft);
+}
+
+.p-demo iframe {
+    display: block;
+
+    width: 100%;
+    height: clamp(460px, 72vh, 780px);
+
+    border: 0;
+
+    background: #fff;
+}
+
+.p-demo-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    padding: 8px 10px 14px;
+}
+
+.p-demo-toolbar a {
+    color: var(--p-accent-dark);
+    font-size: 12px;
+}
+
+.p-demo-status,
+.p-demo-message {
+    color: var(--p-muted);
+
+    font-size: 12px;
+    line-height: 1.6;
+
+    padding: 10px;
+}
+
+
+/* ======================================================
+   17. LITTLE COMPANION — EVOLUTION DIAGRAM
+   ====================================================== */
+
+.p-evolution {
+    position: relative;
+
+    margin: 30px 0;
+    padding: clamp(17px, 3vw, 30px);
+
+    border: 1px solid var(--p-border);
+
+    background-color: var(--p-paper-soft);
+
+    background-image:
+        linear-gradient(
+            var(--p-border) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            var(--p-border) 1px,
+            transparent 1px
+        );
+
+    background-size: 32px 32px;
+}
+
+.p-evolution-origin {
+    max-width: 400px;
+
+    margin: 0 auto;
+    padding: 20px;
+
+    border: 1px solid var(--p-border-strong);
+    background: var(--p-paper-solid);
+
+    text-align: center;
+}
+
+.p-evolution span {
+    font-family: var(--p-mono);
+    font-size: 10px;
+
+    color: var(--p-accent);
+
+    letter-spacing: 0.1em;
+}
+
+.p-evolution h4 {
+    color: var(--p-ink);
+    margin: 8px 0;
+}
+
+.p-evolution p {
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.p-evolution-connector {
+    width: 1px;
+    height: 30px;
+
+    margin: 0 auto;
+
+    background: var(--p-accent);
+}
+
+.p-evolution-branches {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+    padding-top: 20px;
+}
+
+.p-evolution-branches::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 25%;
+    right: 25%;
+
+    height: 20px;
+
+    border-top: 1px solid var(--p-accent);
+    border-left: 1px solid var(--p-accent);
+    border-right: 1px solid var(--p-accent);
+}
+
+.p-evolution-branches > div {
+    padding: 17px;
+
+    border: 1px solid var(--p-border-strong);
+    background: var(--p-paper-solid);
+
+    text-align: center;
+}
+
+.p-evolution .p-handwritten {
+    text-align: center;
+    margin-bottom: 0;
+}
+
+
+/* ======================================================
+   18. CROSS-PROJECT OBSERVATIONS
+   ====================================================== */
+
+.p-observation {
+    margin: 25px 0;
+    padding: 22px;
+
+    background: var(--p-paper-soft);
+
+    border: 1px dashed var(--p-border-strong);
+}
+
+.p-observation p {
+    font-family: var(--p-serif);
+    font-size: 17px;
+}
+
+
+/* ======================================================
+   19. NEON MERIDIAN DEVELOPMENT GALLERY
+   ====================================================== */
+
+.p-neon {
+    border-top: 2px solid var(--p-accent);
+}
+
+.p-neon-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin: 25px 0;
+}
+
+.p-neon-gallery figure {
+    margin: 0;
+    min-width: 0;
+}
+
+.p-neon-gallery .p-gallery-wide {
+    grid-column: 1 / -1;
+}
+
+.p-gallery-image {
+    display: block;
+
+    padding: 6px;
+
+    background: var(--p-paper-soft);
+    border: 1px solid var(--p-border-strong);
+
+    cursor: zoom-in;
+}
+
+.p-gallery-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    max-height: 560px;
+
+    object-fit: contain;
+
+    background: #141414;
+}
+
+.p-neon-gallery figure:not(.p-gallery-wide)
+.p-gallery-image img {
+    aspect-ratio: 3 / 4;
+    max-height: 520px;
+}
+
+.p-neon .p-handwritten {
+    text-align: right;
+}
+
+
+/* ======================================================
+   20. FULLSCREEN IMAGE VIEWER
+   ====================================================== */
+
+.p-lightbox {
+    position: fixed;
+
+    width: min(94vw, 1100px);
+    max-width: 94vw;
+    max-height: 94dvh;
+
+    margin: auto;
+    padding: 45px 20px 20px;
+
+    overflow: auto;
+
+    background: #171716;
+    color: #eee7d9;
+
+    border: 1px solid #746a59;
+    border-radius: 4px;
+}
+
+.p-lightbox:not([open]) {
+    display: none;
+}
+
+.p-lightbox::backdrop {
+    background: rgba(0, 0, 0, 0.88);
+}
+
+.p-lightbox img {
+    display: block;
+
+    max-width: 100%;
+    max-height: 76dvh;
+
+    width: auto;
+    height: auto;
+
+    margin: 0 auto;
+
+    object-fit: contain;
+}
+
+.p-lightbox-close {
+    position: absolute;
+    top: 7px;
+    right: 8px;
+
+    display: grid;
+    place-items: center;
+
+    width: 38px;
+    height: 38px;
+
+    background: transparent;
+    color: #eee7d9;
+
+    border: 1px solid #746a59;
+    border-radius: 50%;
+
+    font-size: 25px;
+
+    cursor: pointer;
+}
+
+#p-lightbox-caption {
+    color: #c5b8a3;
+
+    text-align: center;
+    font-size: 13px;
+
+    margin: 15px 0 0;
+}
+
+
+/* ======================================================
+   21. THINGS BOUNCING AROUND IN MY BRAIN
+   ====================================================== */
+
+.p-future {
+    position: relative;
+
+    margin-top: 70px;
+    margin-bottom: 40px;
+
+    padding: clamp(22px, 5vw, 48px);
+
+    background: var(--p-paper);
+    border: 1px solid var(--p-border-strong);
+
+    box-shadow: var(--p-shadow);
+}
+
+.p-future-heading {
+    padding-bottom: 24px;
+    margin-bottom: 26px;
+
+    border-bottom: 1px solid var(--p-border);
+}
+
+.p-future-heading h2 {
+    font-size: clamp(35px, 6vw, 70px);
+    line-height: 1.08;
+
+    margin-bottom: 25px;
+}
+
+.p-future-heading h2 em {
+    color: var(--p-accent);
+}
+
+.p-future-heading > p:not(.p-kicker) {
+    max-width: 760px;
+    color: var(--p-muted);
+}
+
+.p-future-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+.p-concept {
+    position: relative;
+
+    min-width: 0;
+
+    padding: clamp(18px, 3vw, 28px);
+
+    border: 1px solid var(--p-border);
+    background: var(--p-paper-soft);
+}
+
+.p-concept::before {
+    content: "";
+
+    position: absolute;
+    top: 7px;
+    right: 7px;
+
+    width: 17px;
+    height: 17px;
+
+    border-top: 1px solid var(--p-accent);
+    border-right: 1px solid var(--p-accent);
+
+    pointer-events: none;
+}
+
+.p-concept-sketch {
+    position: relative;
+
+    margin-bottom: 20px;
+    padding: 12px;
+
+    color: var(--p-accent);
+
+    background-image:
+        linear-gradient(
+            var(--p-border) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            var(--p-border) 1px,
+            transparent 1px
+        );
+
+    background-size: 24px 24px;
+
+    border: 1px solid var(--p-border);
+}
+
+.p-concept-sketch svg {
+    display: block;
+
+    width: 100%;
+    max-width: 280px;
+
+    height: auto;
+    margin: 0 auto;
+}
+
+.p-concept h3 {
+    font-size: clamp(23px, 3vw, 31px);
+    margin-bottom: 14px;
+}
+
+.p-concept > p:not(.p-kicker):not(.p-concept-status) {
+    color: var(--p-muted);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.p-concept .p-concept-question {
+    font-family: var(--p-serif);
+    font-style: italic;
+    font-size: 17px !important;
+    color: var(--p-accent-dark) !important;
+}
+
+.p-concept-details {
+    margin: 20px 0;
+
+    border-top: 1px solid var(--p-border);
+    border-bottom: 1px solid var(--p-border);
+}
+
+.p-concept-details summary {
+    padding: 12px 0;
+
+    min-height: 44px;
+
+    color: var(--p-ink);
+    font-family: var(--p-serif);
+    font-size: 16px;
+
+    cursor: pointer;
+}
+
+.p-concept-details ul {
+    font-size: 13px;
+    color: var(--p-muted);
+    line-height: 1.7;
+}
+
+.p-page .p-concept-status {
+    font-family: var(--p-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+
+    color: var(--p-faint);
+}
+
+.p-notebook-ending {
+    position: relative;
+
+    text-align: center;
+
+    margin-top: 36px;
+    padding: 30px 12px 15px;
+
+    border-top: 1px solid var(--p-border);
+}
+
+.p-question-mark {
+    display: inline-block;
+
+    font-family: var(--p-serif);
+    font-size: 75px;
+    font-style: italic;
+    line-height: 1;
+
+    color: var(--p-accent);
+
+    opacity: 0.65;
+}
+
+.p-notebook-ending .p-handwritten {
+    margin-top: 10px;
+}
+
+.p-notebook-ending > p:not(.p-handwritten) {
+    color: var(--p-muted);
+    font-size: 14px;
+}
+
+
+/* ======================================================
+   22. CLOSING & SIGNATURE
+   ====================================================== */
+
+.p-closing {
+    padding: clamp(26px, 5vw, 55px);
+
+    background: var(--p-paper);
+    border: 1px solid var(--p-border);
+
+    text-align: center;
+}
+
+.p-closing h2 {
+    font-size: clamp(32px, 4.5vw, 48px);
+    margin-bottom: 20px;
+}
+
+.p-closing > p:not(.p-kicker):not(.p-signature) {
+    color: var(--p-muted);
+
+    max-width: 680px;
+    margin: 0 auto 20px;
+}
+
+.p-closing .p-hero-actions {
+    justify-content: center;
+}
+
+.p-page .p-signature {
+    color: var(--p-accent);
+
+    font-family: "Segoe Script", "Bradley Hand",
+                 Georgia, cursive;
+
+    font-size: clamp(22px, 3vw, 32px);
+    font-style: italic;
+
+    margin: 32px 0 0;
+}
+
+.p-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    margin-top: 25px;
+    padding: 18px 20px;
+
+    background: var(--p-paper);
+    border: 1px solid var(--p-border);
+
+    color: var(--p-faint);
+
+    font-family: var(--p-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+}
+
+.p-footer a {
+    color: var(--p-accent-dark);
+    text-decoration: none;
+}
+
+
+/* ======================================================
+   23. TABLET RESPONSIVENESS
+   ====================================================== */
+
+@media (max-width: 899px) {
+
+    .projects-body .p-page {
+        padding: 34px 20px 20px;
+    }
+
+    .p-method-steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px 14px;
+    }
+
+    .p-method-step:nth-child(3)::after {
+        display: none;
+    }
+
+    .p-project-image img {
+        max-height: 480px;
+    }
+
+    .p-future-grid {
+        gap: 18px;
+    }
+
+}
+
+
+/* ======================================================
+   24. MOBILE & IPHONE RESPONSIVENESS
+   ====================================================== */
+
+@media (max-width: 600px) {
+
+    .projects-body .p-page {
+        width: 100%;
+        max-width: 100%;
+
+        padding: 20px 12px 18px;
+
+        font-size: 15px;
+        line-height: 1.75;
+    }
+
+    .p-wrap {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .p-page [id] {
+        scroll-margin-top: 90px;
+    }
+
+    /* Keep background visible without stretching
+       or interfering with the written content. */
+
+    .p-artwork {
+        background-position: center top;
+        background-size: auto 100vh;
+    }
+
+    .p-topline {
+        display: block;
+        padding: 11px 13px;
+
+        font-size: 9px;
+        line-height: 1.8;
+
+        margin-bottom: 12px;
+    }
+
+    .p-topline span {
+        display: block;
+    }
+
+    .p-hero {
+        padding: 30px 20px 24px;
+        margin-bottom: 24px;
+    }
+
+    .p-hero h1 {
+        font-size: clamp(37px, 10vw, 57px);
+        letter-spacing: -0.045em;
+
+        margin-top: 15px;
+    }
+
+    .p-page .p-subtitle {
+        font-size: 21px;
+    }
+
+    .p-hero > p:not(.p-kicker):not(.p-subtitle):not(.p-handwritten) {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .p-page .p-kicker {
+        font-size: 9px;
+        letter-spacing: 0.11em;
+    }
+
+    .p-rule {
+        margin: 23px 0;
+    }
+
+    .p-hero-actions,
+    .p-project-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 10px;
+
+        margin-top: 20px;
+    }
+
+    .p-page .p-button {
+        width: 100%;
+        min-height: 48px;
+
+        padding: 12px 14px;
+
+        font-size: 13px;
+    }
+
+    /* Methodology */
+
+    .p-method {
+        padding: 22px 15px;
+        margin-bottom: 24px;
+    }
+
+    .p-method h2 {
+        font-size: 29px;
+    }
+
+    .p-method-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px 12px;
+    }
+
+    .p-method-step {
+        padding: 16px 8px;
+    }
+
+    .p-method-step h3 {
+        font-size: 18px;
+    }
+
+    .p-method-step p {
+        font-size: 12px;
+    }
+
+    .p-method-step::after {
+        display: none !important;
+    }
+
+    /* Project index */
+
+    .p-index {
+        grid-template-columns: minmax(0, 1fr);
+
+        padding: 19px 17px;
+
+        margin-bottom: 36px;
+    }
+
+    .p-index a {
+        font-size: 13px;
+    }
+
+    /* Collection headings */
+
+    .p-section-heading {
+        padding: 24px 18px;
+
+        margin-top: 40px;
+        margin-bottom: 18px;
+    }
+
+    .p-section-heading h2 {
+        font-size: 33px;
+    }
+
+    /* Individual projects */
+
+    .p-project {
+        display: block;
+
+        width: 100%;
+        max-width: 100%;
+
+        padding: 20px 17px;
+
+        margin-bottom: 24px;
+    }
+
+    .p-project-topline {
+        font-size: 9px;
+        line-height: 1.6;
+
+        margin-bottom: 16px;
+    }
+
+    .p-page .p-category {
+        font-size: 9px;
+        letter-spacing: 0.09em;
+    }
+
+    .p-project h2 {
+        font-size: clamp(27px, 7.5vw, 38px);
+    }
+
+    .p-featured h2 {
+        font-size: clamp(33px, 9vw, 44px);
+    }
+
+    .p-project .p-project-subtitle {
+        font-size: 22px;
+    }
+
+    .p-page .p-tagline {
+        font-size: 17px;
+    }
+
+    .p-page .p-status {
+        font-size: 10px;
+        margin-bottom: 18px;
+    }
+
+    /* Screenshots stay fully visible. */
+
+    .p-project-image > a,
+    .p-gallery-image {
+        padding: 4px;
+    }
+
+    .p-project-image img {
+        width: 100%;
+        max-height: 400px;
+        height: auto;
+
+        object-fit: contain;
+    }
+
+    .p-page figcaption {
+        font-size: 9px;
+    }
+
+    .p-page .p-project-intro {
+        font-size: 14px;
+        line-height: 1.8;
+
+        margin-top: 17px;
+    }
+
+    .p-tags {
+        gap: 6px;
+    }
+
+    .p-tags span {
+        font-size: 10px;
+        padding: 5px 8px;
+    }
+
+    /* Expandable project studies */
+
+    .p-case-study {
+        margin-top: 22px;
+    }
+
+    .p-case-study > summary {
+        min-height: 60px;
+        font-size: 17px;
+        gap: 10px;
+    }
+
+    .p-case-content {
+        padding: 22px 0;
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .p-case-content h3 {
+        font-size: 23px;
+    }
+
+    .p-case-content h4 {
+        font-size: 19px;
+    }
+
+    .p-case-content blockquote {
+        font-size: 18px;
+        padding: 14px;
+    }
+
+    .p-page .p-notice {
+        font-size: 11px;
+    }
+
+    /* Embedded applications */
+
+    .p-demo {
+        padding: 4px;
+    }
+
+    .p-demo iframe {
+        height: 68vh;
+        min-height: 380px;
+        max-height: 640px;
+    }
+
+    .p-demo-toolbar {
+        align-items: stretch;
+    }
+
+    /* Healthcare evolution diagram */
+
+    .p-evolution {
+        padding: 14px;
+    }
+
+    .p-evolution-branches {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 0;
+    }
+
+    .p-evolution-branches::before {
+        display: none;
+    }
+
+    /* Neon Meridian */
+
+    .p-neon-gallery {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .p-neon-gallery .p-gallery-wide {
+        grid-column: auto;
+    }
+
+    .p-gallery-image img {
+        max-height: 470px;
+    }
+
+    .p-neon-gallery figure:not(.p-gallery-wide)
+    .p-gallery-image img {
+        aspect-ratio: auto;
+        max-height: 490px;
+    }
+
+    .p-lightbox {
+        padding: 45px 10px 15px;
+    }
+
+    /* Future inventions */
+
+    .p-future {
+        padding: 24px 17px;
+
+        margin-top: 42px;
+        margin-bottom: 28px;
+    }
+
+    .p-future-heading h2 {
+        font-size: clamp(31px, 8.4vw, 43px);
+    }
+
+    .p-future-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .p-concept {
+        padding: 18px;
+    }
+
+    .p-concept h3 {
+        font-size: 25px;
+    }
+
+    .p-notebook-ending {
+        margin-top: 26px;
+    }
+
+    /* Closing */
+
+    .p-closing {
+        padding: 26px 18px;
+    }
+
+    .p-closing h2 {
+        font-size: 32px;
+    }
+
+    .p-footer {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 10px;
+
+        font-size: 10px;
+    }
+
+}
+
+
+/* ======================================================
+   25. SMALLER IPHONE SCREENS
+   ====================================================== */
+
+@media (max-width: 375px) {
+
+    .projects-body .p-page {
+        padding-left: 8px;
+        padding-right: 8px;
+    }
+
+    .p-project,
+    .p-future,
+    .p-hero {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .p-hero h1 {
+        font-size: 37px;
+    }
+
+    .p-project h2 {
+        font-size: 28px;
+    }
+
+    .p-project-topline {
+        letter-spacing: 0.06em;
+    }
+
+    .p-method-step h3 {
+        font-size: 16px;
+    }
+
+}
+
+
+/* ======================================================
+   26. REDUCED MOTION ACCESSIBILITY
+   ====================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .p-page *,
+    .p-page *::before,
+    .p-page *::after,
+    .p-lightbox * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* ======================================================
+   27. PRINT-FRIENDLY PORTFOLIO
+   ====================================================== */
+
+@media print {
+
+    .projects-body .p-page {
+        padding: 0;
+        background: white;
+        color: black;
+    }
+
+    .projects-body > header,
+    .p-artwork,
+    .p-skip,
+    .p-hero-actions,
+    .p-project-actions,
+    .p-demo,
+    .p-lightbox,
+    .p-footer {
+        display: none !important;
+    }
+
+    .p-hero,
+    .p-project,
+    .p-method,
+    .p-index,
+    .p-section-heading,
+    .p-future,
+    .p-concept,
+    .p-closing {
+        background: white;
+        color: black;
+
+        box-shadow: none;
+        border: 1px solid #bbb;
+    }
+
+    .p-page h1,
+    .p-page h2,
+    .p-page h3,
+    .p-page h4,
+    .p-page p,
+    .p-page li,
+    .p-page summary {
+        color: #222 !important;
+    }
+
+    .p-project-image,
+    .p-neon-gallery figure {
+        break-inside: avoid;
+    }
+
+}
