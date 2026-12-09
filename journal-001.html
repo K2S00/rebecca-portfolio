@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>More Than One Thing | Rebecca Dearry</title>
+
+    <meta
+        name="description"
+        content="On wearing many hats, questioning everything, and refusing to fit neatly into a single category."
+    >
+
+    <meta property="og:type" content="article">
+
+    <meta
+        property="og:title"
+        content="More Than One Thing — Rebecca Dearry"
+    >
+
+    <meta
+        property="og:description"
+        content="On wearing many hats, questioning everything, and refusing to fit neatly into a single category."
+    >
+
+    <meta
+        property="og:image"
+        content="https://rebecca-portfolio.rdearry.workers.dev/images/journal-001-more-than-one-thing.png"
+    >
+
+    <meta
+        property="og:url"
+        content="https://rebecca-portfolio.rdearry.workers.dev/journal-001.html"
+    >
+
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/journal.css">
+    <link rel="stylesheet" href="css/journal-entry.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/journal.js" defer></script>
+
+    <style>
+        .journal-page {
+            max-width: 1500px;
+            margin: auto;
+            padding-top: 30px;
+        }
+
+        .journal-article-cover {
+            max-width: 1200px;
+            margin: 30px auto 50px;
+        }
+
+        .journal-article-cover img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: auto;
+            object-fit: contain;
+            border: 0;
+        }
+
+        .journal-article-heading {
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+            padding: 45px 0 20px;
+        }
+
+        .journal-article-heading h1 {
+            font-size: clamp(48px, 8vw, 105px);
+        }
+
+        .journal-article-subtitle {
+            margin: 25px auto;
+        }
+
+        .journal-article-byline {
+            justify-content: center;
+        }
+
+        .journal-article-prose {
+            max-width: 800px;
+            font-size: clamp(19px, 1.6vw, 22px);
+            line-height: 1.85;
+        }
+
+        .journal-article-prose h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 4vw, 43px);
+            letter-spacing: -0.035em;
+        }
+
+        .journal-article-prose h2::after {
+            content: "";
+            display: block;
+            width: 45px;
+            height: 3px;
+            margin-top: 15px;
+            background: #d52e64;
+        }
+
+        .journal-article-nav {
+            gap: 15px;
+        }
+
+        .journal-theme-toggle {
+            border: 1px solid var(--j-border);
+            background: transparent;
+            color: var(--j-ink);
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        @media (max-width: 700px) {
+            .journal-page {
+                padding: 20px 18px;
+            }
+
+            .journal-article-heading {
+                padding-top: 30px;
+            }
+
+            .journal-article-heading h1 {
+                font-size: clamp(42px, 11vw, 65px);
+            }
+
+            .journal-article-cover {
+                margin: 25px auto 30px;
+            }
+
+            .journal-article-prose {
+                font-size: 18px;
+                line-height: 1.8;
+            }
+        }
+    </style>
+
+</head>
+
+<body class="journal-body">
+
+    <main class="journal-page" id="article-top">
+
+        <div class="journal-shell">
+
+            <!-- ARTICLE NAVIGATION -->
+
+            <nav
+                class="journal-article-nav"
+                aria-label="Article navigation"
+            >
+
+                <a href="journal.html">
+                    ← Back to The Journal
+                </a>
+
+                <span>
+                    THE JOURNAL / ENTRY 001
+                </span>
+
+                <button
+                    id="journal-theme-toggle"
+                    class="journal-theme-toggle"
+                    type="button"
+                    aria-label="Toggle light and dark mode"
+                >
+                    ◐
+                </button>
+
+            </nav>
+
+            <article class="journal-full-article">
+
+                <!-- HEADLINE -->
+
+                <header class="journal-article-heading">
+
+                    <p class="journal-article-kicker">
+                        NOTES FROM AN INCURABLY CURIOUS MIND
+                    </p>
+
+                    <h1>
+                        More Than One Thing<span>.</span>
+                    </h1>
+
+                    <p class="journal-article-subtitle">
+                        On wearing many hats, questioning everything,
+                        and refusing to fit neatly into a single category.
+                    </p>
+
+                    <div class="journal-article-byline">
+
+                        <span>BY REBECCA DEARRY</span>
+
+                        <time datetime="2026-12">
+                            DECEMBER 2026
+                        </time>
+
+                        <span>ENTRY 001</span>
+
+                        <span>5 MIN READ</span>
+
+                    </div>
+
+                </header>
+
+                <!-- COVER ART -->
+
+                <figure class="journal-article-cover">
+
+                    <img
+                        src="./images/journal-001-more-than-one-thing.png"
+                        alt="More Than One Thing editorial collage featuring Rebecca Dearry, Detroit, nursing, technology, gaming and creativity."
+                        width="1536"
+                        height="1024"
+                        loading="eager"
+                    >
+
+                    <figcaption>
+                        THE JOURNAL · ORIGINAL EDITORIAL COVER · ENTRY 001
+                    </figcaption>
+
+                </figure>
+
+                <!-- ARTICLE CONTENT -->
+
+                <div
+                    class="journal-article-prose"
+                    id="article-content"
+                >
+
+                    <p class="journal-opening-paragraph">
+                        We spend a lot of time asking kids what they
+                        want to be when they grow up. The question
+                        itself has never bothered me—it’s the quiet
+                        assumption that they have to pick just one thing.
+                    </p>
+
+                    <p>
+                        I'm a registered nurse. I'm also a mother,
+                        a gamer, a writer, a Detroit sports fan,
+                        and someone who recently decided that
+                        debugging JavaScript was a perfectly
+                        reasonable way to spend her free time.
+                        My browser history alone looks like four
+                        completely different people are sharing my laptop.
+                    </p>
+
+                    <p>
+                        Somewhere between researching healthcare tech,
+                        experimenting with AI, watching football,
+                        and arguing about Star Wars, I’ve realized
+                        I don't fit neatly into a single category.
+                        And I'm increasingly convinced that's not a problem.
+                    </p>
+
+                    <section>
+
+                        <h2>Please select one.</h2>
+
+                        <p>
+                            We have a real habit of putting people into
+                            tidy boxes. What do you do? What's your
+                            specialty? What's your niche? What's your
+                            personal brand? Even professionally, we're
+                            pushed to shrink ourselves down to a handful
+                            of searchable keywords. I get why it's
+                            practical, but there's something pretty
+                            absurd about trying to summarize decades
+                            of experience, curiosity, and ambition
+                            in a LinkedIn headline.
+                        </p>
+
+                        <p>
+                            I'm proud to be a nurse. I've spent more
+                            than a decade caring for people, navigating
+                            complicated healthcare systems, and building
+                            clinical skills that took years to earn.
+                            But nursing is what I do—it isn't the
+                            entirety of who I am.
+                        </p>
+
+                        <p>
+                            Before nursing, there was poetry. In 2002,
+                            I was part of Detroit's National Poetry
+                            Slam championship team. Spoken-word poetry
+                            taught me to pay attention to rhythm,
+                            emotion, perspective, and the things people
+                            struggle to say out loud. Years later,
+                            those exact instincts turned out to be
+                            surprisingly useful at the bedside.
+                            Listening to someone describe their pain
+                            or fear takes more than knowing which
+                            clinical questions to ask—sometimes it
+                            means noticing what isn't being said.
+                        </p>
+
+                        <p>
+                            The poet and the nurse aren't as unrelated
+                            as they look on paper.
+                        </p>
+
+                    </section>
+
+                    <section>
+
+                        <h2>Healthcare has a listening problem.</h2>
+
+                        <p>
+                            Throughout my nursing career—especially
+                            in chronic care management—I've worked
+                            with patients whose biggest hurdles
+                            couldn't be captured by a diagnosis,
+                            a lab result, or a neatly formatted chart.
+                            People are complicated, and their lives
+                            are complicated. Someone struggling to
+                            manage a chronic illness might also be
+                            dealing with money stress, family demands,
+                            confusing instructions, or a system that
+                            expects them to act as their own care
+                            coordinator across five different offices.
+                        </p>
+
+                        <p>
+                            Yet in healthcare, we still reduce all
+                            of that to a single label:
+                            <em>noncompliant</em>.
+                        </p>
+
+                        <p>
+                            I've often wondered how differently care
+                            would look if we spent more time
+                            understanding why people struggle instead
+                            of just documenting that they do.
+                        </p>
+
+                        <p>
+                            Motherhood has only deepened that perspective.
+                            Raising three boys, two of whom have autism,
+                            has challenged almost every assumption
+                            I had about communication, accessibility,
+                            and what it actually means to design
+                            something for another human being.
+                            Not everyone experiences the world the
+                            same way—so why do we expect the tools
+                            we build to work the exact same way
+                            for everyone?
+                        </p>
+
+                        <p>
+                            Those are the questions that pulled me
+                            toward healthcare technology. Not because
+                            I think tech can fix everything, but
+                            because I know we can build far better
+                            tools when we actually listen to the
+                            people using them.
+                        </p>
+
+                    </section>
+
+                    <section>
+
+                        <h2>Apparently, I make things now.</h2>
+
+                        <p>
+                            Jumping back into software development
+                            has been a humbling experience. There's
+                            something wonderfully disorienting about
+                            being a seasoned professional in one field
+                            and a total beginner in another. I can
+                            read complex clinical situations, juggle
+                            competing emergencies, and catch subtle
+                            shifts in a patient's condition—and then
+                            a single misplaced bracket in my code
+                            will bring my entire evening to a
+                            screeching halt.
+                        </p>
+
+                        <p>
+                            Still, I love making things. I've prototyped
+                            healthcare apps, built games inspired by
+                            my kids, tested AI tools, and coded this
+                            website from scratch. I'm learning that
+                            building something useful doesn't always
+                            start with having all the technical answers.
+                            Often, it starts with noticing a broken
+                            process and being just curious—or stubborn—
+                            enough to ask if there's a better way.
+                            The technical skills come through trial,
+                            error, and occasionally questioning every
+                            life choice that led you to staring at
+                            a screen at two in the morning.
+                        </p>
+
+                    </section>
+
+                    <section>
+
+                        <h2>
+                            Not everything needs a professional purpose.
+                        </h2>
+
+                        <p>
+                            I'm also a gamer. And while I could make
+                            a solid case that gaming sharpens strategy,
+                            communication, and quick problem-solving,
+                            sometimes I just want to play Rainbow Six.
+                        </p>
+
+                        <p>
+                            I love Detroit sports. I love dissecting
+                            movies, falling down weird research rabbit
+                            holes, making art, and getting way too
+                            invested in fictional universes.
+                            Not every hobby needs to become a side
+                            hustle, a transferable skill, or a piece
+                            of personal branding. Some things deserve
+                            to exist simply because they're fun.
+                        </p>
+
+                        <p>
+                            Admittedly, my hobbies do have a habit
+                            of turning into projects anyway.
+                            Curiosity is probably my favorite bad habit.
+                        </p>
+
+                    </section>
+
+                    <section>
+
+                        <h2>The space between disciplines.</h2>
+
+                        <p>
+                            Specialization matters. As a nurse,
+                            I have huge respect for the expertise
+                            that comes from dedicating years to
+                            one craft. At the same time, some of
+                            the most interesting work happens in
+                            the overlap between fields.
+                        </p>
+
+                        <p>
+                            What happens when a clinician starts
+                            writing code? When a gamer thinks about
+                            patient accessibility? When a spoken-word
+                            poet approaches health education, or a
+                            mom builds tools shaped by her kids' needs?
+                            Different backgrounds let you see the same
+                            problem from angles a single specialty
+                            might miss. Innovation doesn't always
+                            require walking away from what you
+                            know—sometimes it just means carrying
+                            what you know somewhere unexpected.
+                        </p>
+
+                        <p>
+                            I'm not trying to pretend I'm an expert
+                            at everything. There is plenty I don't
+                            know, and the more I learn, the longer
+                            that list gets. I just want to stay a student.
+                        </p>
+
+                    </section>
+
+                    <section>
+
+                        <h2>More than one thing.</h2>
+
+                        <p>
+                            This journal won't have a narrow niche.
+                            Some entries will be about healthcare
+                            and tech. Others will be about something
+                            I built, something I learned, or something
+                            that changed how I think. And every now
+                            and then, it might just be Detroit,
+                            gaming, art, science, or a completely
+                            unnecessary deep dive into whatever
+                            caught my eye that week.
+                        </p>
+
+                        <p>
+                            I can't promise predictability. I can
+                            promise I'll stay curious, keep asking
+                            inconvenient questions, and resist the
+                            urge to shrink myself into a single box.
+                        </p>
+
+                        <p>
+                            Maybe we should stop asking people what
+                            they want to be, and start asking what
+                            they're interested in learning, experiencing,
+                            and building. The answer doesn't have
+                            to be singular.
+                        </p>
+
+                        <p class="journal-final-line">
+                            Mine certainly isn't.
+                        </p>
+
+                    </section>
+
+                    <div class="journal-article-signoff">
+
+                        <span>Until next time,</span>
+
+                        <span class="journal-editor-signature">
+                            Rebecca
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <!-- ARTICLE FOOTER -->
+
+                <div class="journal-article-end">
+
+                    <div class="journal-entry-tags">
+
+                        <span>Curiosity</span>
+                        <span>Identity</span>
+                        <span>Healthcare</span>
+                        <span>Technology</span>
+                        <span>Creativity</span>
+                        <span>Personal Editorial</span>
+
+                    </div>
+
+                    <aside class="journal-author-card">
+
+                        <div
+                            class="journal-author-monogram"
+                            aria-hidden="true"
+                        >
+                            RD<span>.</span>
+                        </div>
+
+                        <div class="journal-author-info">
+
+                            <span class="journal-entry-category">
+                                ABOUT THE AUTHOR
+                            </span>
+
+                            <h2>Rebecca Dearry, RN</h2>
+
+                            <p>
+                                Registered nurse, mother, creator,
+                                gamer and incurably curious human.
+                                Exploring the intersection of healthcare,
+                                technology, creativity and everyday life.
+                            </p>
+
+                            <a href="about.html">
+                                Get to know me ↗
+                            </a>
+
+                        </div>
+
+                    </aside>
+
+                    <section class="journal-reader-invitation">
+
+                        <span class="journal-entry-category">
+                            SOMETHING TO THINK ABOUT
+                        </span>
+
+                        <h2>
+                            What makes you more than one thing<span>?</span>
+                        </h2>
+
+                        <p>
+                            What's an interest, hobby, or experience
+                            outside your day job that has unexpectedly
+                            made you better at what you do?
+                        </p>
+
+                    </section>
+
+                    <div class="journal-share-section">
+
+                        <span>SHARE THIS ENTRY</span>
+
+                        <a
+                            href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frebecca-portfolio.rdearry.workers.dev%2Fjournal-001.html"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            LinkedIn ↗
+                        </a>
+
+                        <a href="mailto:?subject=More%20Than%20One%20Thing&amp;body=https%3A%2F%2Frebecca-portfolio.rdearry.workers.dev%2Fjournal-001.html">
+                            Email ↗
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </article>
+
+            <!-- RETURN TO JOURNAL -->
+
+            <section class="journal-return-section">
+
+                <span class="journal-entry-category">
+                    THE JOURNAL
+                </span>
+
+                <h2>
+                    Stay curious<span>.</span>
+                </h2>
+
+                <p>
+                    More thoughts, discoveries, experiments
+                    and things worth questioning.
+                </p>
+
+                <a
+                    href="journal.html"
+                    class="journal-read-button"
+                >
+                    Back to The Journal <span>↗</span>
+                </a>
+
+            </section>
+
+            <footer class="journal-footer">
+
+                <span>
+                    © 2026 REBECCA DEARRY
+                    · THE JOURNAL
+                </span>
+
+                <a href="#article-top">
+                    Return to top ↑
+                </a>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+    <script>
+        (function () {
+            const button = document.getElementById(
+                "journal-theme-toggle"
+            );
+
+            if (!button) return;
+
+            button.addEventListener("click", function () {
+                const light = document.body.classList.toggle(
+                    "light-mode"
+                );
+
+                document.documentElement.setAttribute(
+                    "data-theme",
+                    light ? "light" : "dark"
+                );
+
+                button.setAttribute(
+                    "aria-pressed",
+                    String(light)
+                );
+
+                try {
+                    localStorage.setItem(
+                        "journal-theme",
+                        light ? "light" : "dark"
+                    );
+                } catch (error) {}
+            });
+
+            try {
+                const saved = localStorage.getItem("journal-theme");
+
+                if (saved) {
+                    document.body.classList.toggle(
+                        "light-mode",
+                        saved === "light"
+                    );
+
+                    document.documentElement.setAttribute(
+                        "data-theme",
+                        saved
+                    );
+                }
+            } catch (error) {}
+        })();
+    </script>
+
+</body>
+</html>
