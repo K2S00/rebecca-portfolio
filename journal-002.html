@@ -1,0 +1,653 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>In Defense of Failure | Rebecca Dearry</title>
+
+    <meta name="description" content="On ambition, motherhood, relationships, and the messy process of becoming.">
+    <meta name="author" content="Rebecca Dearry">
+
+    <link rel="canonical" href="https://rebecca-portfolio.rdearry.workers.dev/journal-002.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="In Defense of Failure — Rebecca Dearry">
+    <meta property="og:description" content="On ambition, motherhood, relationships, and the messy process of becoming.">
+    <meta property="og:image" content="https://rebecca-portfolio.rdearry.workers.dev/images/journal/in-defense-of-failure.png">
+    <meta property="og:url" content="https://rebecca-portfolio.rdearry.workers.dev/journal-002.html">
+    <meta property="article:published_time" content="2026-12-10">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/journal.css">
+    <link rel="stylesheet" href="css/journal-entry.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/journal.js" defer></script>
+
+    <style>
+        .journal-page {
+            max-width: 1500px;
+            margin: auto;
+            padding-top: 30px;
+        }
+
+        .journal-article-heading {
+            position: static;
+            display: block;
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+            padding: 45px 0 20px;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .journal-article-heading h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(48px, 8vw, 105px);
+            line-height: 0.98;
+            letter-spacing: -0.055em;
+        }
+
+        .journal-article-heading h1 span {
+            color: var(--j-red, #bd424a);
+        }
+
+        .journal-article-subtitle {
+            margin: 25px auto;
+            max-width: 750px;
+        }
+
+        .journal-article-byline {
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .journal-article-cover {
+            max-width: 850px;
+            margin: 30px auto 50px;
+        }
+
+        .journal-article-cover img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: auto;
+            object-fit: contain;
+            border: 0;
+        }
+
+        .journal-article-prose {
+            max-width: 800px;
+            margin-inline: auto;
+            font-size: clamp(19px, 1.6vw, 22px);
+            line-height: 1.85;
+        }
+
+        .journal-article-prose p {
+            margin-bottom: 1.4em;
+        }
+
+        .journal-article-prose h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 4vw, 43px);
+            letter-spacing: -0.035em;
+            line-height: 1.15;
+        }
+
+        .journal-article-prose h2::after {
+            content: "";
+            display: block;
+            width: 45px;
+            height: 3px;
+            margin-top: 15px;
+            background: var(--j-red, #bd424a);
+        }
+
+        .journal-article-prose section {
+            margin-top: 60px;
+        }
+
+        .journal-article-nav {
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .journal-theme-toggle {
+            border: 1px solid var(--j-border);
+            background: transparent;
+            color: var(--j-ink);
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .failure-pullquote {
+            margin: 45px 0;
+            padding: 15px 0 15px 25px;
+            border-left: 4px solid var(--j-red, #bd424a);
+            font-family: Georgia, serif;
+            font-size: clamp(25px, 4vw, 38px);
+            font-style: italic;
+            line-height: 1.4;
+            letter-spacing: -0.03em;
+        }
+
+        .failure-closing {
+            margin-top: 45px;
+            padding-top: 30px;
+            border-top: 1px solid var(--j-border);
+            font-size: clamp(23px, 3vw, 30px);
+        }
+
+        .entry-endmark {
+            margin: 35px 0;
+            color: var(--j-red, #bd424a);
+            font-size: 40px;
+            text-align: center;
+        }
+
+        .entry-share {
+            max-width: 800px;
+            margin: 55px auto;
+            padding: 30px 0;
+            border-top: 1px solid var(--j-border);
+            border-bottom: 1px solid var(--j-border);
+        }
+
+        .entry-share-label {
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+        }
+
+        .entry-share-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .entry-share-links a,
+        .entry-share-links button {
+            display: inline-block;
+            padding: 12px 18px;
+            border: 1px solid var(--j-border);
+            background: transparent;
+            color: var(--j-ink);
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .entry-share-links a:hover,
+        .entry-share-links button:hover {
+            background: var(--j-ink);
+            color: var(--j-paper);
+        }
+
+        .entry-share-links a:focus-visible,
+        .entry-share-links button:focus-visible {
+            outline: 3px solid var(--j-red, #bd424a);
+            outline-offset: 4px;
+        }
+
+        .previous-entry {
+            display: block;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 25px 0;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .previous-entry span {
+            display: block;
+            margin-bottom: 12px;
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            color: var(--j-muted);
+        }
+
+        .previous-entry strong {
+            font-family: Georgia, serif;
+            font-size: clamp(26px, 4vw, 38px);
+        }
+
+        @media (max-width: 700px) {
+            .journal-page {
+                padding: 20px 18px;
+            }
+
+            .journal-article-heading {
+                padding-top: 30px;
+            }
+
+            .journal-article-heading h1 {
+                font-size: clamp(42px, 11vw, 65px);
+            }
+
+            .journal-article-cover {
+                margin: 25px auto 30px;
+            }
+
+            .journal-article-prose {
+                font-size: 18px;
+                line-height: 1.8;
+            }
+
+            .journal-article-prose section {
+                margin-top: 45px;
+            }
+
+            .failure-pullquote {
+                padding-left: 18px;
+            }
+
+            .entry-share-links a,
+            .entry-share-links button {
+                flex: 1 1 auto;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body class="journal-body">
+
+<main class="journal-page" id="article-top">
+
+    <div class="journal-shell">
+
+        <nav class="journal-article-nav" aria-label="Article navigation">
+
+            <a href="journal.html">
+                ← Back to The Journal
+            </a>
+
+            <span>THE JOURNAL / ENTRY 002</span>
+
+            <button
+                id="journal-theme-toggle"
+                class="journal-theme-toggle"
+                type="button"
+                aria-label="Toggle light and dark mode">
+                ◐
+            </button>
+
+        </nav>
+
+        <article class="journal-full-article">
+
+            <header class="journal-article-heading">
+
+                <p class="journal-article-kicker">
+                    NOTES FROM AN INCURABLY CURIOUS MIND
+                </p>
+
+                <h1>In Defense of <span>Failure</span></h1>
+
+                <p class="journal-article-subtitle">
+                    On ambition, motherhood, relationships, and the messy process of becoming.
+                </p>
+
+                <div class="journal-article-byline">
+                    <span>BY REBECCA DEARRY</span>
+                    <time datetime="2026-12-10">DECEMBER 10, 2026</time>
+                    <span>ENTRY 002</span>
+                    <span>6 MIN READ</span>
+                </div>
+
+            </header>
+
+            <figure class="journal-article-cover">
+
+                <img
+                    src="images/journal/in-defense-of-failure.png"
+                    alt="Four vintage zine covers titled In Defense of Failure, featuring photographs of Rebecca Dearry and her family, distressed paper, black-and-white photography and red typography."
+                    loading="eager"
+                    fetchpriority="high">
+
+                <figcaption>
+                    THE JOURNAL · ORIGINAL EDITORIAL ARTWORK · ENTRY 002
+                </figcaption>
+
+            </figure>
+
+            <div class="journal-article-prose" id="article-content">
+
+                <p class="journal-opening-paragraph">
+                    I’ve become somewhat of an expert in rejection lately.
+                </p>
+
+                <p>
+                    If collecting emails that start with <em>"Thank you for your interest"</em> were a competitive sport, I’d be a solid contender.
+                </p>
+
+                <p>
+                    I’ve applied for roles that were probably a stretch. I’ve chased opportunities well outside my traditional nursing background. Most days, I bounce between wondering if I’m being admirably ambitious or just plain delusional—and honestly, I’m okay entertaining either possibility.
+                </p>
+
+                <p class="failure-pullquote">
+                    I’d rather find the actual edges of what I can do than live inside limits I drew for myself.
+                </p>
+
+                <p>
+                    Somewhere along the way, I started questioning how we treat failure. Why does the word carry so much baggage? We love celebrating someone's finished accomplishments, yet we get deeply uncomfortable talking about the missteps, false starts, and flat-out rejections that came first.
+                </p>
+
+                <p>
+                    Maybe we’re so obsessed with the final product that we’ve forgotten how to respect the process.
+                </p>
+
+                <section>
+
+                    <h2>The Education Nobody Asked For</h2>
+
+                    <p>
+                        My recent career pivot hasn’t exactly gone according to plan.
+                    </p>
+
+                    <p>
+                        It has been one rejection after another. I’d love to tell you I’ve met every single one with unshakable grace and zen-like wisdom, but that would be a lie.
+                    </p>
+
+                    <p>
+                        Rejection stings. It makes you second-guess your intelligence, your track record, and whether you're reading your own potential completely wrong.
+                    </p>
+
+                    <p>
+                        Still, it also made me curious.
+                    </p>
+
+                    <p>
+                        What could I teach myself? What could I build on my own? What would happen if I stopped waiting for a hiring manager to validate my potential and started testing it myself?
+                    </p>
+
+                    <p>
+                        So I started building things.
+                    </p>
+
+                    <p>
+                        I began exploring the overlap between healthcare and technology—learning to code, building prototypes, and forcing myself to think outside the professional box I’ve lived in for over a decade.
+                    </p>
+
+                    <p>
+                        I let myself be a beginner again.
+                    </p>
+
+                    <p>
+                        There is something both humbling and strangely freeing about being seasoned in one field and knowing next to nothing in another. You have to check your ego at the door, take feedback without flinching, and get comfortable asking questions that feel embarrassingly basic.
+                    </p>
+
+                    <p>
+                        If those doors had opened when I first knocked, I’m not sure I ever would have found this side of myself.
+                    </p>
+
+                    <p>
+                        That doesn’t make rejection fun. It just means it isn't a dead end.
+                    </p>
+
+                </section>
+
+                <section>
+
+                    <h2>Motherhood and the Unscripted Life</h2>
+
+                    <p>
+                        Long before my job search started testing me, motherhood was teaching me how to pivot.
+                    </p>
+
+                    <p>
+                        Like most women, I walked into parenting with a quiet mental script of what my life—and my kids’ lives—would look like. I pictured certain milestones, routines, and a predictable path forward.
+                    </p>
+
+                    <p>
+                        Raising children with special needs rewrote that script entirely.
+                    </p>
+
+                    <p>
+                        Diagnoses changed our trajectory. I had to learn different ways to communicate, advocate, teach, and celebrate wins—and to see the world through lenses very different from my own.
+                    </p>
+
+                    <p class="failure-pullquote">
+                        My kids were never the failure. My original expectations were just too narrow.
+                    </p>
+
+                    <p>
+                        I learned that progress doesn't run on a universal clock. Something that looks small from the outside can take monumental effort on the inside.
+                    </p>
+
+                    <p>
+                        I also learned that being a good mom doesn't mean getting every call right.
+                    </p>
+
+                    <p>
+                        There are plenty of moments I wish I could do over. Conversations I’d handle with more patience. Choices I’d make differently with what I know now.
+                    </p>
+
+                    <p>
+                        My kids don't need a mother who stays stuck regretting her mistakes. They need a mother who owns them, apologizes when she’s wrong, learns, and keeps showing up.
+                    </p>
+
+                    <p>
+                        I want them to know their worth has nothing to do with how neatly their lives match someone else’s blueprint. And the only real way to teach them that is to live it myself.
+                    </p>
+
+                </section>
+
+                <section>
+
+                    <h2>The Imperfect Art of Loving</h2>
+
+                    <p>
+                        Relationships have given me a completely different kind of education in getting things wrong.
+                    </p>
+
+                    <p>
+                        I’ve made mistakes. I’ve struggled to say what I actually meant. I’ve held onto things longer than I should have. And I learned the hard way that loving someone and knowing how to build a healthy partnership with them are two very different skills.
+                    </p>
+
+                    <p>
+                        Close relationships force you to look at the parts of yourself you’d rather keep tucked away.
+                    </p>
+
+                    <p>
+                        They bring out your insecurities, your old habits, and the ways past baggage quietly drives present reactions. It takes real honesty to admit when you’ve helped create the very dynamic that hurt you.
+                    </p>
+
+                    <p class="failure-pullquote">
+                        Still, accountability isn't the same thing as self-punishment.
+                    </p>
+
+                    <p>
+                        I can own my part without carrying someone else’s choices. I can spot unhealthy patterns without letting them define me. I can wish I had handled something differently without sentencing myself to replay it forever.
+                    </p>
+
+                    <p>
+                        I’ve also come to believe a relationship doesn't have to last a lifetime to have mattered.
+                    </p>
+
+                    <p>
+                        Sometimes growth means loving someone differently. Sometimes it means drawing a hard boundary. Sometimes it means accepting that the outcome you wanted most isn't the one that lets you become a healthier person.
+                    </p>
+
+                    <p>
+                        I’m still learning how to tell the difference.
+                    </p>
+
+                </section>
+
+                <section>
+
+                    <h2>Redefining Success</h2>
+
+                    <p>
+                        We live in a culture obsessed with receipts.
+                    </p>
+
+                    <p>
+                        Promotions. Salaries. Degrees. Awards. Milestones. Curated photos of lives that look like they’re running right on schedule.
+                    </p>
+
+                    <p>
+                        We rarely see the false starts, hard conversations, or quiet course-corrections sitting underneath those highlight reels—yet we constantly measure our messy, unedited lives against them.
+                    </p>
+
+                    <p>
+                        Maybe success needs a wider lens.
+                    </p>
+
+                    <p>
+                        Maybe success is hitting <em>submit</em> on an application that intimidates you.
+                    </p>
+
+                    <p>
+                        Maybe it’s admitting your parenting approach isn't working and trying another way.
+                    </p>
+
+                    <p>
+                        Maybe it’s apologizing without adding a <em>"but"</em> at the end.
+                    </p>
+
+                    <p>
+                        Maybe it’s taking tough feedback without letting it hollow out your confidence.
+                    </p>
+
+                    <p>
+                        Maybe it’s finding a brand-new obsession at a stage of life when you thought you were supposed to have everything locked down.
+                    </p>
+
+                    <p>
+                        Not every win comes with a congratulatory email, a title, or an audience. Some of the biggest shifts we ever make happen quietly on the inside, where nobody else can measure them.
+                    </p>
+
+                </section>
+
+                <section>
+
+                    <h2>In Defense of Getting It Wrong</h2>
+
+                    <p>
+                        I don’t think failure is noble on its own, and I don’t think every hard season needs to be wrapped up with a neat moral.
+                    </p>
+
+                    <p>
+                        Some things just hurt. Some mistakes leave real fallout. Some disappointments take far longer to shake off than we’d like.
+                    </p>
+
+                    <p>
+                        Failure only teaches us something if we’re willing to look at it squarely—with honesty, curiosity, and enough humility to admit we didn't have all the answers. And enough grace to keep going anyway.
+                    </p>
+
+                    <p>
+                        I have no interest in becoming someone who never fails. That would mean playing life so safe I’d miss everything worth doing.
+                    </p>
+
+                    <div class="failure-closing">
+
+                        <p>
+                            I’d rather be someone willing to try, stumble, adjust, and start again.
+                        </p>
+
+                        <p>
+                            Someone who isn't afraid to change direction.
+                        </p>
+
+                        <p>
+                            Someone who can admit when she’s wrong—and still trust herself to figure out what comes next.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <div class="journal-editor-signature">
+                    Becky <span>ϟ</span>
+                </div>
+
+                <div class="entry-endmark" aria-hidden="true">✦</div>
+
+            </div>
+
+        </article>
+
+        <aside class="entry-share" aria-label="Share this article">
+
+            <p class="entry-share-label">
+                GOOD THINGS ARE WORTH SHARING.
+            </p>
+
+            <div class="entry-share-links">
+
+                <a
+                    href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frebecca-portfolio.rdearry.workers.dev%2Fjournal-002.html"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    LinkedIn ↗
+                </a>
+
+                <a
+                    href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frebecca-portfolio.rdearry.workers.dev%2Fjournal-002.html"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Facebook ↗
+                </a>
+
+                <button type="button" id="copy-article-link">
+                    Copy article link
+                </button>
+
+            </div>
+
+            <p id="share-status" role="status" aria-live="polite"></p>
+
+        </aside>
+
+        <a href="journal-001.html" class="previous-entry">
+            <span>← PREVIOUS ENTRY / 001</span>
+            <strong>More Than One Thing.</strong>
+        </a>
+
+        <footer class="journal-footer">
+            <span>© 2026 REBECCA DEARRY · THE JOURNAL</span>
+            <a href="journal.html">Back to The Journal</a>
+            <a href="#article-top">Return to top ↑</a>
+        </footer>
+
+    </div>
+
+</main>
+
+<script>
+    document.getElementById("copy-article-link")
+        .addEventListener("click", async function () {
+
+            const url = "https://rebecca-portfolio.rdearry.workers.dev/journal-002.html";
+            const status = document.getElementById("share-status");
+
+            try {
+                await navigator.clipboard.writeText(url);
+                status.textContent = "Article link copied!";
+            } catch (error) {
+                status.textContent = "Article link: " + url;
+            }
+
+        });
+</script>
+
+<script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token":"5d217c2c19114db9856373a0dcaa0ede"}'>
+</script>
+
+</body>
+</html>
