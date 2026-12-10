@@ -306,8 +306,6 @@ if (
     !document.querySelector("#resume-actions")
 ) {
 
-    // Create the button container
-
     const resumeActions =
         document.createElement("div");
 
@@ -359,12 +357,212 @@ if (
     });
 
 
-    // Add both buttons to the resume page
+    // ADD BOTH BUTTONS
 
     resumeActions.appendChild(downloadButton);
     resumeActions.appendChild(printButton);
 
     resumeHeading.appendChild(resumeActions);
+
+}
+
+
+// ========================================
+// 08. GLOBAL INTELLECTUAL PROPERTY FOOTER
+// ========================================
+
+function addIntellectualPropertyFooter() {
+
+    if (document.querySelector(".ip-footer")) {
+
+        return;
+
+    }
+
+    const ipFooter =
+        document.createElement("footer");
+
+    ipFooter.className = "ip-footer";
+
+    ipFooter.setAttribute(
+        "aria-label",
+        "Intellectual property notice"
+    );
+
+    ipFooter.innerHTML = `
+
+        <div class="ip-footer-content">
+
+            <a class="ip-footer-title"
+               href="intellectual-property.html">
+
+                Intellectual Property &amp;
+                Independent Development Notice
+
+            </a>
+
+            <p class="ip-footer-description">
+
+                Original projects, designs, software,
+                and product development materials
+                are protected to the extent permitted
+                by applicable intellectual property laws.
+
+            </p>
+
+            <p class="ip-footer-copyright">
+
+                &copy; 2026 Rebecca Dearry.
+                All rights reserved.
+
+            </p>
+
+        </div>
+
+    `;
+
+    document.body.appendChild(ipFooter);
+
+}
+
+
+// ========================================
+// 09. INDIVIDUAL PROJECT OWNERSHIP NOTICES
+// ========================================
+
+function addProjectOwnershipNotices() {
+
+    const projects = document.querySelectorAll(
+        "article.p-project"
+    );
+
+    projects.forEach((project) => {
+
+        // Remove previous ownership notices so
+        // every project has exactly one notice.
+
+        project.querySelectorAll(
+            ".project-ownership"
+        ).forEach((notice) => {
+
+            notice.remove();
+
+        });
+
+
+        // Additional wording for commercial projects.
+
+        const commercialProject =
+            project.id === "little-companion" ||
+            project.id === "pino";
+
+
+        // Create the ownership notice.
+
+        const ownershipNotice =
+            document.createElement("aside");
+
+        ownershipNotice.className =
+            "project-ownership";
+
+        ownershipNotice.setAttribute(
+            "aria-label",
+            "Project ownership and intellectual property"
+        );
+
+        ownershipNotice.innerHTML = `
+
+            <p class="project-ownership-label">
+
+                Independent Development / 2026
+
+            </p>
+
+            <p>
+
+                <strong>Rebecca Dearry, RN</strong><br>
+
+                Independent, AI-assisted development.
+
+            </p>
+
+            <p>
+
+                Rights reserved in original materials
+                to the extent legally held. Public
+                demonstration does not grant a license
+                to protected materials. Third-party
+                rights remain unaffected.
+
+            </p>
+
+            ${commercialProject ? `
+
+                <p>
+
+                    Additional nonpublic technical
+                    specifications, implementation
+                    strategies and product development
+                    materials may be available under
+                    a separate written non-disclosure
+                    and non-use agreement.
+
+                </p>
+
+            ` : ""}
+
+            <p>
+
+                &copy; 2026 Rebecca Dearry.
+                All rights reserved.
+
+            </p>
+
+            <p>
+
+                <a href="intellectual-property.html">
+
+                    Intellectual Property &amp;
+                    Independent Development Notice
+
+                </a>
+
+            </p>
+
+        `;
+
+
+        project.appendChild(ownershipNotice);
+
+    });
+
+}
+
+
+// ========================================
+// 10. INITIALIZE INTELLECTUAL PROPERTY
+// FEATURES
+// ========================================
+
+function initializeIntellectualProperty() {
+
+    addIntellectualPropertyFooter();
+
+    addProjectOwnershipNotices();
+
+}
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeIntellectualProperty,
+        { once: true }
+    );
+
+} else {
+
+    initializeIntellectualProperty();
 
 }
 

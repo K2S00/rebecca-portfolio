@@ -652,7 +652,8 @@
             "image actions"
             "demo demo"
             "notice notice"
-            "case case";
+            "case case"
+            "ownership ownership";
         column-gap: 30px;
         align-items: start;
     }
@@ -722,6 +723,11 @@
     .p-project:not(.p-neon):not(.p-featured)
     > .p-case-study {
         grid-area: case;
+    }
+
+    .p-project:not(.p-neon):not(.p-featured)
+    > .project-ownership {
+        grid-area: ownership;
     }
 
     .p-featured .p-project-image img {
@@ -1953,6 +1959,47 @@ body.projects-body > header button:focus-visible {
 
     body.projects-body > header {
         display: none !important;
+    }
+}
+
+/* 29. PROJECT INTELLECTUAL PROPERTY NOTICES */
+
+.p-project > .project-ownership {
+    margin-top: 20px;
+    padding-top: 12px;
+    border-top: 1px solid var(--p-border);
+    color: var(--p-muted);
+    font-family: var(--p-sans);
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.project-ownership p {
+    margin: 0 0 4px;
+}
+
+.project-ownership-label {
+    font-family: var(--p-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.project-ownership a {
+    color: var(--p-accent-dark);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+@media print {
+    .p-project > .project-ownership {
+        border-top-color: #bbb;
+        color: #333;
+        break-inside: avoid;
+    }
+
+    .project-ownership a {
+        color: inherit;
     }
 }
 
