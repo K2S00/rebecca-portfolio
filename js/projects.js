@@ -1,4 +1,3 @@
-
 /* ======================================================
    REBECCA DEARRY — THE INVENTOR'S MIND
    Projects & Portfolio
@@ -26,6 +25,8 @@
        ================================================== */
 
     const approvedApplications = new Set([
+
+        "https://chronic-care-companion-demo.rdearry.workers.dev/",
 
         "https://health-companion.rdearry.workers.dev/",
 
