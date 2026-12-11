@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -14,6 +14,27 @@
 
     <script defer src="js/main.js"></script>
     <script defer src="js/projects.js"></script>
+    <style>
+        /* Publication log and category navigation — scoped to this page. */
+        .p-release-log { margin: 1.75rem 0 2rem; padding: 1.1rem 1.25rem; border: 1px solid currentColor; border-radius: 10px; text-align: left; }
+        .p-release-log h2 { font-size: 1.1rem; margin: 0 0 .65rem; }
+        .p-release-log .p-release-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .6rem; padding: .7rem 0; border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent); color: inherit; text-decoration: none; }
+        .p-release-log .p-release-row:hover strong, .p-release-log .p-release-row:focus-visible strong { text-decoration: underline; }
+        .p-release-log time, .p-release-log small { display: block; font-size: .78rem; opacity: .78; }
+        .p-release-log strong { display: block; font-size: 1rem; }
+        .p-release-log details { margin-top: .75rem; }
+        .p-release-log summary { cursor: pointer; font-size: .85rem; }
+        .p-release-log .p-release-archive { display: flex; flex-wrap: wrap; gap: .5rem 1rem; padding-top: .6rem; }
+        .p-release-log .p-release-archive a { color: inherit; font-size: .85rem; text-decoration: underline; }
+        .p-category-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 2rem; }
+        .p-category-nav a { color: inherit; border: 1px solid currentColor; border-radius: 999px; padding: .45rem .8rem; font-size: .8rem; text-decoration: none; }
+        .p-category-nav a:hover, .p-category-nav a:focus-visible { text-decoration: underline; }
+        .p-project[id], .p-section-heading[id], #healthcare-technology, #future-inventions { scroll-margin-top: 110px; }
+        .p-project-rights { font-size: .78rem; opacity: .82; margin-top: 1rem; }
+        .p-project-rights a { color: inherit; text-decoration: underline; }
+        @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+        @media (max-width: 600px) { .p-release-log { padding: .85rem; } }
+    </style>
 </head>
 
 <body class="projects-body">
@@ -77,6 +98,24 @@
             <p class="p-subtitle">From curiosity to creation.</p>
 
             <div class="p-rule"></div>
+
+            <!-- Publication log: add future dated entries newest first. -->
+            <section class="p-release-log" id="project-updates" aria-labelledby="release-title">
+                <h2 id="release-title">What's new / Project log</h2>
+                <a class="p-release-row" href="#case-manager-copilot">
+                    <span><time datetime="2026-12-11">December 11, 2026 · New project</time><strong>Case Manager Copilot</strong><small>Intelligent resource discovery and clinical workflow support.</small></span><span aria-hidden="true">↓</span>
+                </a>
+                <a class="p-release-row" href="#chronic-care-companion-2">
+                    <span><time datetime="2026-12-10">December 10, 2026 · New project</time><strong>Chronic Care Companion 2.0</strong><small>Accessible connected care, patient independence and caregiver support.</small></span><span aria-hidden="true">↓</span>
+                </a>
+                <details>
+                    <summary>Earlier investigations / publication dates not recorded</summary>
+                    <div class="p-release-archive">
+                        <a href="#little-companion">Little Companion</a><a href="#clinical-learning">Clinical Learning Studio</a><a href="#pino">PINO</a><a href="#ridley">Ridley's Pranking Game</a><a href="#moonfield">Moonfield Stables</a><a href="#saturday">Saturday Secrets</a><a href="#neon-meridian">Neon Meridian</a>
+                    </div>
+                </details>
+            </section>
+
 
             <p>
                 I have always been fascinated by the relationship
@@ -202,48 +241,25 @@
              PROJECT INDEX
         ============================================== -->
 
+        <nav class="p-category-nav" aria-label="Explore projects by category">
+            <a href="#healthcare-technology">Healthcare &amp; Clinical Innovation</a>
+            <a href="#professional-tools">Professional Tools</a>
+            <a href="#games-simulations">Games &amp; Inclusive Experiences</a>
+            <a href="#development-archive">Development Archive</a>
+            <a href="#future-inventions">Future Investigations</a>
+        </nav>
         <section class="p-index" aria-labelledby="index-title">
-
-            <h2 class="p-kicker" id="index-title">
-                INDEX OF INVESTIGATIONS
-            </h2>
-
-            <a href="#chronic-care-companion-2">
-                <span>08</span> Chronic Care Companion 2.0
-            </a>
-
-            <a href="#little-companion">
-                <span>01</span> Little Companion
-            </a>
-
-            <a href="#clinical-learning">
-                <span>02</span> Clinical Learning Studio
-            </a>
-
-            <a href="#ridley">
-                <span>03</span> Ridley's Pranking Game
-            </a>
-
-            <a href="#pino">
-                <span>04</span> PINO
-            </a>
-
-            <a href="#moonfield">
-                <span>05</span> Moonfield Stables
-            </a>
-
-            <a href="#saturday">
-                <span>06</span> Saturday Secrets
-            </a>
-
-            <a href="#neon-meridian">
-                <span>07</span> Neon Meridian
-            </a>
-
-            <a href="#future-inventions">
-                <span>09</span> Future Investigations
-            </a>
-
+            <h2 class="p-kicker" id="index-title">INDEX OF INVESTIGATIONS</h2>
+            <a href="#chronic-care-companion-2"><span>08</span> Chronic Care Companion 2.0</a>
+            <a href="#case-manager-copilot"><span>09</span> Case Manager Copilot</a>
+            <a href="#little-companion"><span>01</span> Little Companion</a>
+            <a href="#clinical-learning"><span>02</span> Clinical Learning Studio</a>
+            <a href="#pino"><span>04</span> PINO</a>
+            <a href="#ridley"><span>03</span> Ridley's Pranking Game</a>
+            <a href="#moonfield"><span>05</span> Moonfield Stables</a>
+            <a href="#saturday"><span>06</span> Saturday Secrets</a>
+            <a href="#neon-meridian"><span>07</span> Neon Meridian</a>
+            <a href="#future-inventions">Future Investigations</a>
         </section>
 
 
@@ -252,10 +268,11 @@
         ============================================== -->
 
         <section id="working-inventions" class="p-section-heading">
+            <span id="healthcare-technology" aria-hidden="true"></span>
 
-            <p class="p-kicker">COLLECTION I / APPLIED IDEAS</p>
+            <p class="p-kicker">COLLECTION I / HEALTHCARE &amp; CLINICAL INNOVATION</p>
 
-            <h2>The working inventions.</h2>
+            <h2>Healthcare &amp; clinical innovation.</h2>
 
             <p>
                 Ideas that have made their way from imagination
@@ -315,6 +332,114 @@
                     <p>I want to continue exploring accessible and multilingual interfaces, secure connected workflows, interoperability and responsible clinical AI. Ultimately, I want to create technology that makes healthcare easier to navigate, helps nurses focus on meaningful care, and reminds patients and caregivers that they do not have to manage everything alone.</p><p class="p-notice">This independent, AI-assisted prototype uses fictional records, browser-local persistence, functional label recognition and simulated clinical AI. It is not clinically validated, does not provide production authentication or emergency monitoring, and has not established clinical effectiveness or reimbursement eligibility.</p><a class="p-text-link" href="#little-companion">Explore the original experiment ↓</a>
                 </div>
             </details>
+            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
+        </article>
+
+        <!-- PROJECT 09 — CASE MANAGER COPILOT -->
+        <article class="p-project" id="case-manager-copilot">
+            <div class="p-project-topline"><span>PROJECT STUDY / 009</span><span>CLINICAL WORKFLOW INNOVATION</span></div>
+            <p class="p-category">HEALTHCARE TECHNOLOGY / RESOURCE DISCOVERY</p>
+            <h2>Case Manager Copilot</h2>
+            <h3 class="p-project-subtitle">Intelligent Resource Discovery &amp; Clinical Workflow Support</h3>
+            <p class="p-tagline">Finding help shouldn't be this hard.</p>
+            <p class="p-status">Interactive demonstration — proof of concept / potential commercial development</p>
+            <figure class="p-project-image">
+                <a href="https://case-manager-copilot.rdearry.workers.dev/" target="_blank" rel="noopener noreferrer"><img src="images/case-manager-copilot.png" alt="Case Manager Copilot resource discovery interface with insurance and geographic filters, personalized workspace and public resource cards." loading="lazy"></a>
+                <figcaption>FIG. 009 — Resource discovery, professional Rolodex and fictional patient portfolio workflows.</figcaption>
+            </figure>
+            <p class="p-project-intro">Inspired by my experience as a registered nurse and case manager, and as a parent seeking disability resources, Case Manager Copilot explores how intelligent resource discovery and reusable libraries of trusted resources could help clinicians find better services and spend more time caring for patients.</p>
+            <div class="p-tags"><span>Clinical Innovation</span><span>Resource Discovery</span><span>Insurance-First Search</span><span>Workflow Optimization</span><span>Accessibility</span><span>Responsible AI</span></div>
+            <div class="p-project-actions">
+                <a class="p-button" href="https://case-manager-copilot.rdearry.workers.dev/" target="_blank" rel="noopener noreferrer">Launch demonstration ↗</a>
+                <button class="p-button p-button-outline" id="cmc-demo-toggle" type="button" aria-expanded="false" aria-controls="demo-cmc">Interactive demonstration</button>
+            </div>
+            <div class="p-demo" id="demo-cmc" hidden>
+                <p class="p-small">If the embedded demonstration cannot load, use <a class="p-text-link" href="https://case-manager-copilot.rdearry.workers.dev/" target="_blank" rel="noopener noreferrer">Launch demonstration</a> to open it in a new tab.</p>
+                <div id="cmc-demo-frame"></div>
+            </div>
+            <script>
+                (() => {
+                    const button = document.getElementById('cmc-demo-toggle');
+                    const panel = document.getElementById('demo-cmc');
+                    const host = document.getElementById('cmc-demo-frame');
+                    button.addEventListener('click', () => {
+                        const opening = panel.hidden;
+                        panel.hidden = !opening;
+                        button.setAttribute('aria-expanded', String(opening));
+                        button.textContent = opening ? 'Close interactive demonstration' : 'Interactive demonstration';
+                        if (opening && !host.firstElementChild) {
+                            const frame = document.createElement('iframe');
+                            frame.src = 'https://case-manager-copilot.rdearry.workers.dev/';
+                            frame.title = 'Case Manager Copilot interactive demonstration';
+                            frame.style.cssText = 'display:block;width:100%;height: min(75vh, 760px);min-height:360px;border:0;';
+                            host.appendChild(frame);
+                        }
+                    });
+                })();
+            </script>
+            <p class="p-notice">Experimental demonstration only. Use fictional patient information. Not intended for clinical use or the collection of protected health information. Resource availability, insurance participation and eligibility must be independently verified.</p>
+            <details class="p-case-study">
+                <summary><span>Explore the complete case study</span><span class="p-expand" aria-hidden="true"></span></summary>
+                <div class="p-case-content">
+                    <h3>Origin &amp; Inspiration</h3>
+                    <h4>A professional frustration. A personal mission.</h4>
+                    <p>Case Manager Copilot was born from two deeply connected experiences: my career as a registered nurse and case manager, and my personal experience as a mother of a child with a disability.</p>
+                    <p>Throughout my nursing career, I have spent countless hours researching resources, navigating insurance restrictions, identifying community programs and trying to connect patients with appropriate services. I believe research is an essential part of nursing, particularly in case management. However, when locating appropriate resources becomes an exhaustive and time-consuming process, it can limit a nurse's ability to address other important aspects of patient care.</p>
+                    <p>Too often, valuable information is fragmented, outdated or buried deep within the internet. Even the most dedicated case manager can become frustrated by seemingly endless searches. Under the pressures of demanding caseloads and competing clinical responsibilities, there is a risk of settling for the most readily available resource rather than identifying the one that would best meet the patient's needs.</p>
+                    <p>As a parent, I have experienced that same frustration from the other side of the healthcare system. Despite my clinical background and experience navigating healthcare resources, I continue to struggle to find appropriate, trustworthy services for my own child. Knowing that resources may exist but being unable to locate them, determine eligibility or establish whether they can actually meet his needs is exhausting.</p>
+                    <p>If someone with my professional experience struggles to navigate these systems, what does that experience look like for families without a healthcare background? Finding help should not require hours of research, extensive professional knowledge or extraordinary persistence.</p>
+                    <p>Behind every resource search is a person who needs something. Sometimes, there is also an exhausted parent who simply needs someone to help them find it. That is the problem I want to solve.</p>
+                    <h3>The Clinical Opportunity</h3>
+                    <p>Case managers must consider insurance coverage, geographic location, eligibility, affordability, accessibility, transportation and individual needs. Experienced clinicians often develop trusted networks of providers and community programs, but that knowledge can become fragmented across bookmarks, spreadsheets, notes and emails. I wanted to build a workspace that makes this knowledge easier to discover, evaluate and reuse.</p>
+                    <ul><li>Reduce repetitive research and administrative burden.</li><li>Improve the relevance and accuracy of resource recommendations.</li><li>Help families navigate complicated healthcare systems and improve access to disability services.</li><li>Prevent valuable resources from being overlooked.</li><li>Build personalized libraries of trusted, reusable resources.</li></ul>
+                    <blockquote>Nurses should be spending their time evaluating the suitability of resources, not struggling to discover whether those resources exist in the first place.</blockquote>
+                    <h3>Design &amp; Development</h3>
+                    <p>I designed this independent, AI-assisted application around actual case management workflows. The insurance-first search interface incorporates geographic information, resource categories and individual needs, with additional accessibility, language and eligibility filters. The demonstration uses a bundled directory and rule-based conversational functionality rather than live comprehensive internet research.</p>
+                    <h4>Personalized professional Rolodex</h4>
+                    <p>Clinicians can save, pin, mark as trusted, edit and remove resources, record notes and return to their personal libraries. Resources can be reused across separate fictional patient portfolios. A case manager who discovers a reliable transportation provider, accessible rehabilitation facility or community assistance program should not need to rediscover that resource for every patient.</p>
+                    <h4>Patient portfolios &amp; referral management</h4>
+                    <p>Fictional patient portfolios allow clinicians to retain recommended resources, referral status and non-identifying follow-up notes. Portfolio information can populate search filters, supporting a more organized workflow. The demonstration requires explicit confirmation that all portfolio information is fictional and stores data locally.</p>
+                    <h4>Communication &amp; documentation vision</h4>
+                    <p>Future development would explore multilingual patient resource handouts, printable resource packets and reusable documentation templates to reduce repetitive work. These workflows have not been confirmed as available in the deployed version.</p>
+                    <h3>Designing for the Clinician Experience</h3>
+                    <h4>Making the workday feel less monotonous</h4>
+                    <p>Healthcare professionals spend significant portions of their workday interacting with software. I wanted to explore how a clinical workspace could feel less repetitive and impersonal without compromising its professional purpose.</p>
+                    <p>Atmosphere is an optional personalization feature that explores color themes, day and night environments, manually selected weather conditions and weather-responsive visual effects such as rain or snowfall. A clinician working through a lengthy caseload might enjoy the variety of a quiet snowfall, a rainy afternoon or a brighter daytime setting. These choices are intended to make the workspace more enjoyable, not influence clinical decisions.</p>
+                    <p>The public demonstration retains working themes, day and night settings and persistent appearance preferences. Manual weather controls are present, but changing the weather does not currently produce the intended weather-specific visual effects. Live weather is disabled. Future development would review and restore these capabilities with optional, unobtrusive and accessible animation controls.</p>
+                    <p>Not every feature needs to increase productivity. Sometimes, making someone's workday a little more enjoyable is a worthwhile design objective in itself.</p>
+                    <h3>Testing &amp; Evaluation</h3>
+                    <p>Development records reported 32 passing automated tests, successful build verification and a deployment dry run. These automated results have not been independently rerun for this case study.</p>
+                    <p>Postdeployment manual testing on December 11, 2026 evaluated 26 functions in four categories. After a subsequent weather-control retest, 24 functions were confirmed working, one was partially functional and one remained unconfirmed.</p>
+                    <ul><li><strong>Professional Rolodex:</strong> Six functions confirmed, including saving, pinning or favoriting, editing, deleting, persistence after refresh and reuse across portfolios. Manual custom resource creation remains unconfirmed.</li><li><strong>Resource actions:</strong> All five confirmed — adding to portfolios, saving to the Rolodex, marking as trusted, adding notes and visiting external resource sites.</li><li><strong>Patient portfolio management:</strong> All seven confirmed — referral status, follow-up notes, persistence, resource removal, search filter population, multiple portfolio creation and portfolio deletion.</li><li><strong>Appearance and personalization:</strong> Six functions confirmed, including day and night settings, themes, persistence, navigation, mobile use and settings. Manual Atmosphere selection is partially functional because weather-specific effects do not appear.</li></ul>
+                    <p>Additional testing confirmed successful fictional portfolio creation after selecting the required fictional-data checkbox. A clearer explanation of the disabled creation button would improve usability. ZIP code autofill initially appeared functional but was identified as browser autofill. Automatic ZIP lookup is unavailable. A Denver, Colorado test accepted manually entered geographic information and returned national resources, but did not identify localized Colorado services.</p>
+                    <p>These results support selected functional workflows, not formal clinical validation, comprehensive national resource coverage or production security. Clinical effectiveness and insurance eligibility accuracy have not been established.</p>
+                    <h3>Development Architecture &amp; Responsible Deployment</h3>
+                    <p>The publicly accessible version represents a deliberately restricted deployment of a broader development project. The project's documented architecture preserves optional integrations and a separate deployment configuration for future expansion.</p>
+                    <ul><li>Automatic ZIP code lookup.</li><li>National provider lookup through the NPPES registry.</li><li>Workers AI conversational assistance.</li><li>Optional individual accounts and clinician profiles.</li><li>Database-backed resource library and patient portfolio synchronization.</li><li>Live weather-responsive workspace customization.</li></ul>
+                    <p>As an independent developer working without dedicated project funding, I chose to release a restricted demonstration on Cloudflare's free hosting infrastructure rather than immediately invest in a production environment. The original README and deployment settings document additional considerations: third-party usage terms, licensing and attribution, data reliability, configuration requirements and the privacy and security implications of accounts and cloud storage.</p>
+                    <p>The optional account configuration includes database and AI architecture but requires provisioning and further validation. Existing AI assistance is not equivalent to live internet research. Comprehensive localized community resource discovery would require additional data integrations and development.</p>
+                    <p>These limitations are not simply a consequence of hosting costs. I wanted to demonstrate the concept without presenting it as a validated clinical product or enabling the collection of protected health information. The application remains a public demonstration by choice.</p>
+                    <h3>Future Development &amp; Investment Potential</h3>
+                    <p>I believe the application has a foundation worth further investment. With appropriate funding, technical collaboration and regulatory guidance, I could build upon the existing architecture instead of starting again.</p>
+                    <h4>Restore and validate existing integrations</h4>
+                    <p>Review external service agreements, licensing, attribution, reliability, operating costs and hosting requirements. Configure and test the preserved geographic lookup, provider discovery, AI assistance, account, synchronization and live weather capabilities in an appropriate environment. Cloudflare or another hosting solution could be evaluated according to the project's needs.</p>
+                    <h4>Expand resource intelligence and clinical productivity</h4>
+                    <p>Develop authorized live community and disability resource search integrations, source attribution, verification dates, duplicate handling and insurance-related filtering. AI should organize evidence-backed results, not invent resources or independently determine eligibility. Extend documentation support, multilingual handouts and resource packets, with clinician review.</p>
+                    <h4>Build persistent professional profiles</h4>
+                    <p>Secure individual accounts could allow clinicians to maintain trusted resource libraries that grow alongside their experience. Shared organizational libraries could preserve institutional knowledge, support new case managers and facilitate interdisciplinary collaboration.</p>
+                    <h4>Develop a secure clinical prototype</h4>
+                    <p>My objective would be a working clinical prototype designed to meet applicable HIPAA requirements. This would require formal risk assessment, secure authentication and permissions, encryption, audit logging, appropriate vendor agreements including business associate agreements where required, independent security testing, data retention policies and ongoing compliance processes. No actual patient information should be introduced before these requirements have been addressed.</p>
+                    <h4>Validate and explore commercialization</h4>
+                    <p>Conduct controlled testing with practicing case managers and interdisciplinary teams. Evaluate research time, accuracy, overlooked resources, documentation efficiency, resource reuse, accessibility and clinician experience. Explore enterprise licensing, electronic health record integration, nationwide localized coverage and partnerships with healthcare technology companies.</p>
+                    <h3>Professional Reflection</h3>
+                    <p>This project reflects the direction I want to pursue professionally: translating firsthand clinical challenges into practical, responsible technology. It has strengthened my understanding of development constraints, software testing, deployment architecture, sustainable product development and the distinction between functional and production-ready software.</p>
+                    <p>I would consider pursuing this project as a commercially viable product with the right investment or collaborators. Its purpose is grounded in a problem I have encountered throughout my nursing career and continue to experience as a parent.</p>
+                    <blockquote>Technology should not replace the relationships, experience or judgment that make an exceptional case manager. It should give them more time to use those qualities.</blockquote>
+                    <p>For the patients and families who depend on those professionals, it should make finding help a little less difficult.</p>
+                    <p class="p-notice">This independent, AI-assisted proof of concept uses fictional patient portfolios, browser-local persistence and a restricted resource directory. It is not approved for clinical use. HIPAA compliance, clinical effectiveness, production security and comprehensive nationwide resource accuracy have not been established.</p>
+                </div>
+            </details>
+            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
         </article>
 
         <!-- =============================================
@@ -585,6 +710,7 @@
 
             </details>
 
+            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
         </article>
 
 
@@ -800,238 +926,15 @@
 
             </details>
 
+            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
         </article>
 
 
-        <!-- =============================================
-             PROJECT 03 — RIDLEY'S PRANKING GAME
-        ============================================== -->
-
-        <article class="p-project" id="ridley">
-
-            <div class="p-project-topline">
-                <span>PROJECT STUDY / 003</span>
-                <span>INCLUSIVE TECHNOLOGY</span>
-            </div>
-
-            <p class="p-category">
-                ACCESSIBILITY / PERSONALIZED INTERACTIVE EXPERIENCES
-            </p>
-
-            <h2>Ridley's Pranking Game</h2>
-
-            <p class="p-tagline">
-                Exploring the intersection of accessibility,
-                imagination, emotional connection and
-                personalized technology.
-            </p>
-
-            <p class="p-status">
-                Functional prototype — active development
-            </p>
-
-            <figure class="p-project-image">
-
-                <a href="https://odd-bonus-1863.rdearry.workers.dev/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img src="images/ridleys-pranking-game.webp.png"
-                         alt="Ridley's Pranking Game showing a personalized character, colorful 3D garden, companion bird and accessible controls."
-                         loading="lazy">
-
-                </a>
-
-                <figcaption>
-                    FIG. 003 — An individualized interactive environment.
-                </figcaption>
-
-            </figure>
-
-            <p class="p-project-intro">
-                A personalized gaming experience inspired by
-                my son's interests, personality and individual
-                abilities, exploring how technology can support
-                independence, accessibility and meaningful
-                emotional connection.
-            </p>
-
-            <div class="p-tags">
-                <span>Human-Centered Design</span>
-                <span>Accessibility</span>
-                <span>3D Experimentation</span>
-                <span>Personalization</span>
-            </div>
-
-            <div class="p-project-actions">
-
-                <a class="p-button"
-                   href="https://odd-bonus-1863.rdearry.workers.dev/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Launch game ↗
-                </a>
-
-                <button class="p-button p-button-outline p-demo-button"
-                        type="button"
-                        hidden
-                        aria-expanded="false"
-                        aria-controls="demo-ridley"
-                        data-url="https://odd-bonus-1863.rdearry.workers.dev/">
-                    Interactive demonstration
-                </button>
-
-            </div>
-
-            <div class="p-demo" id="demo-ridley" hidden></div>
-
-            <details class="p-case-study">
-
-                <summary>
-                    <span>Explore the complete case study</span>
-                    <span class="p-expand" aria-hidden="true"></span>
-                </summary>
-
-                <div class="p-case-content">
-
-                    <h3>Origin &amp; Inspiration</h3>
-
-                    <p>
-                        As a mother of children with autism,
-                        I wanted to create a digital experience
-                        that celebrated my son's individuality
-                        rather than expecting him to adapt to
-                        conventional gaming environments.
-                    </p>
-
-                    <p>
-                        Ridley's Pranking Game incorporates his
-                        favorite activities, his mischievous sense
-                        of humor and familiar family experiences.
-                        From racing go-karts with his brothers
-                        to virtually pranking family members,
-                        the game is designed around the things
-                        that bring him joy.
-                    </p>
-
-                    <p>
-                        Perhaps its most meaningful feature is the
-                        inclusion of Buddy, his beloved dog who
-                        passed away. By incorporating Buddy into
-                        the virtual environment, I wanted to create
-                        another way for Ridley to revisit cherished
-                        memories.
-                    </p>
-
-                    <p>
-                        The game also explores a simulated social
-                        media experience, allowing him to enjoy
-                        the excitement of content creation and
-                        gaining followers without participating
-                        in public social media.
-                    </p>
-
-                    <p>
-                        And, admittedly, I hoped that giving him
-                        a virtual environment in which to prank
-                        his mother might reduce the frequency of
-                        his real-world pranks.
-                    </p>
-
-                    <h3>Design &amp; Accessibility</h3>
-
-                    <p>
-                        The project incorporates individualized
-                        design principles, including:
-                    </p>
-
-                    <ul>
-                        <li>Intuitive touchscreen controls and tablet accessibility.</li>
-                        <li>Reduced reliance on written instructions.</li>
-                        <li>Familiar characters, environments and sensory experiences.</li>
-                        <li>Forgiving gameplay and positive reinforcement.</li>
-                        <li>Opportunities for independent exploration and decision-making.</li>
-                        <li>Personalized difficulty and activities.</li>
-                        <li>Private, simulated social media experiences.</li>
-                    </ul>
-
-                    <p>
-                        Accessibility is treated as a foundational
-                        design consideration rather than an
-                        accommodation introduced afterward.
-                    </p>
-
-                    <h3>Development &amp; Discovery</h3>
-
-                    <p>
-                        Developing an interactive 3D environment
-                        has presented numerous technical challenges,
-                        including character design, camera movement,
-                        environmental interactions, touchscreen
-                        controls, racing mechanics and device
-                        performance.
-                    </p>
-
-                    <p>
-                        Through AI-assisted development, iterative
-                        testing and direct observation of Ridley's
-                        experiences, I have learned to break
-                        complex problems into manageable components
-                        and refine the application around the needs
-                        of its intended user.
-                    </p>
-
-                    <p>
-                        The project has strengthened my interest
-                        in inclusive technology and demonstrated
-                        how digital experiences can extend beyond
-                        entertainment to become deeply personal
-                        and meaningful.
-                    </p>
-
-                    <h3>Future Development</h3>
-
-                    <p>
-                        My immediate objective is to continue
-                        expanding the game according to Ridley's
-                        interests and feedback.
-                    </p>
-
-                    <p>
-                        Longer-term possibilities include customizable
-                        sensory settings, expanded environments,
-                        more sophisticated character interactions
-                        and a platform that could allow other
-                        families to create affordable, individualized
-                        gaming experiences for their children.
-                    </p>
-
-                    <p>
-                        I would welcome opportunities to explore
-                        these possibilities alongside parents,
-                        caregivers, developers and accessibility
-                        specialists.
-                    </p>
-
-                    <blockquote>
-                        As long as Ridley enjoys playing this game,
-                        I will continue building the features
-                        he asks for.
-                    </blockquote>
-
-                    <p class="p-notice">
-                        An individually designed recreational
-                        prototype. Features remain under development.
-                        This project is not a clinically validated
-                        therapeutic intervention.
-                    </p>
-
-                </div>
-
-            </details>
-
-        </article>
-
+        <section class="p-section-heading" id="professional-tools">
+            <p class="p-kicker">COLLECTION II / DIGITAL PRODUCTIVITY</p>
+            <h2>Professional tools.</h2>
+            <p>Practical digital experiences for everyday professional challenges.</p>
+        </section>
 
         <!-- =============================================
              PROJECT 04 — PINO
@@ -1284,7 +1187,247 @@
 
             </details>
 
+            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
         </article>
+
+        <section class="p-section-heading" id="games-simulations">
+            <p class="p-kicker">COLLECTION III / PLAY &amp; EXPLORATION</p>
+            <h2>Games &amp; inclusive experiences.</h2>
+            <p>Personalized technology, creative experiments and interactive simulations.</p>
+        </section>
+
+        <!-- =============================================
+             PROJECT 03 — RIDLEY'S PRANKING GAME
+        ============================================== -->
+
+        <article class="p-project" id="ridley">
+
+            <div class="p-project-topline">
+                <span>PROJECT STUDY / 003</span>
+                <span>INCLUSIVE TECHNOLOGY</span>
+            </div>
+
+            <p class="p-category">
+                ACCESSIBILITY / PERSONALIZED INTERACTIVE EXPERIENCES
+            </p>
+
+            <h2>Ridley's Pranking Game</h2>
+
+            <p class="p-tagline">
+                Exploring the intersection of accessibility,
+                imagination, emotional connection and
+                personalized technology.
+            </p>
+
+            <p class="p-status">
+                Functional prototype — active development
+            </p>
+
+            <figure class="p-project-image">
+
+                <a href="https://odd-bonus-1863.rdearry.workers.dev/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <img src="images/ridleys-pranking-game.webp.png"
+                         alt="Ridley's Pranking Game showing a personalized character, colorful 3D garden, companion bird and accessible controls."
+                         loading="lazy">
+
+                </a>
+
+                <figcaption>
+                    FIG. 003 — An individualized interactive environment.
+                </figcaption>
+
+            </figure>
+
+            <p class="p-project-intro">
+                A personalized gaming experience inspired by
+                my son's interests, personality and individual
+                abilities, exploring how technology can support
+                independence, accessibility and meaningful
+                emotional connection.
+            </p>
+
+            <div class="p-tags">
+                <span>Human-Centered Design</span>
+                <span>Accessibility</span>
+                <span>3D Experimentation</span>
+                <span>Personalization</span>
+            </div>
+
+            <div class="p-project-actions">
+
+                <a class="p-button"
+                   href="https://odd-bonus-1863.rdearry.workers.dev/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Launch game ↗
+                </a>
+
+                <button class="p-button p-button-outline p-demo-button"
+                        type="button"
+                        hidden
+                        aria-expanded="false"
+                        aria-controls="demo-ridley"
+                        data-url="https://odd-bonus-1863.rdearry.workers.dev/">
+                    Interactive demonstration
+                </button>
+
+            </div>
+
+            <div class="p-demo" id="demo-ridley" hidden></div>
+
+            <details class="p-case-study">
+
+                <summary>
+                    <span>Explore the complete case study</span>
+                    <span class="p-expand" aria-hidden="true"></span>
+                </summary>
+
+                <div class="p-case-content">
+
+                    <h3>Origin &amp; Inspiration</h3>
+
+                    <p>
+                        As a mother of children with autism,
+                        I wanted to create a digital experience
+                        that celebrated my son's individuality
+                        rather than expecting him to adapt to
+                        conventional gaming environments.
+                    </p>
+
+                    <p>
+                        Ridley's Pranking Game incorporates his
+                        favorite activities, his mischievous sense
+                        of humor and familiar family experiences.
+                        From racing go-karts with his brothers
+                        to virtually pranking family members,
+                        the game is designed around the things
+                        that bring him joy.
+                    </p>
+
+                    <p>
+                        Perhaps its most meaningful feature is the
+                        inclusion of Buddy, his beloved dog who
+                        passed away. By incorporating Buddy into
+                        the virtual environment, I wanted to create
+                        another way for Ridley to revisit cherished
+                        memories.
+                    </p>
+
+                    <p>
+                        The game also explores a simulated social
+                        media experience, allowing him to enjoy
+                        the excitement of content creation and
+                        gaining followers without participating
+                        in public social media.
+                    </p>
+
+                    <p>
+                        And, admittedly, I hoped that giving him
+                        a virtual environment in which to prank
+                        his mother might reduce the frequency of
+                        his real-world pranks.
+                    </p>
+
+                    <h3>Design &amp; Accessibility</h3>
+
+                    <p>
+                        The project incorporates individualized
+                        design principles, including:
+                    </p>
+
+                    <ul>
+                        <li>Intuitive touchscreen controls and tablet accessibility.</li>
+                        <li>Reduced reliance on written instructions.</li>
+                        <li>Familiar characters, environments and sensory experiences.</li>
+                        <li>Forgiving gameplay and positive reinforcement.</li>
+                        <li>Opportunities for independent exploration and decision-making.</li>
+                        <li>Personalized difficulty and activities.</li>
+                        <li>Private, simulated social media experiences.</li>
+                    </ul>
+
+                    <p>
+                        Accessibility is treated as a foundational
+                        design consideration rather than an
+                        accommodation introduced afterward.
+                    </p>
+
+                    <h3>Development &amp; Discovery</h3>
+
+                    <p>
+                        Developing an interactive 3D environment
+                        has presented numerous technical challenges,
+                        including character design, camera movement,
+                        environmental interactions, touchscreen
+                        controls, racing mechanics and device
+                        performance.
+                    </p>
+
+                    <p>
+                        Through AI-assisted development, iterative
+                        testing and direct observation of Ridley's
+                        experiences, I have learned to break
+                        complex problems into manageable components
+                        and refine the application around the needs
+                        of its intended user.
+                    </p>
+
+                    <p>
+                        The project has strengthened my interest
+                        in inclusive technology and demonstrated
+                        how digital experiences can extend beyond
+                        entertainment to become deeply personal
+                        and meaningful.
+                    </p>
+
+                    <h3>Future Development</h3>
+
+                    <p>
+                        My immediate objective is to continue
+                        expanding the game according to Ridley's
+                        interests and feedback.
+                    </p>
+
+                    <p>
+                        Longer-term possibilities include customizable
+                        sensory settings, expanded environments,
+                        more sophisticated character interactions
+                        and a platform that could allow other
+                        families to create affordable, individualized
+                        gaming experiences for their children.
+                    </p>
+
+                    <p>
+                        I would welcome opportunities to explore
+                        these possibilities alongside parents,
+                        caregivers, developers and accessibility
+                        specialists.
+                    </p>
+
+                    <blockquote>
+                        As long as Ridley enjoys playing this game,
+                        I will continue building the features
+                        he asks for.
+                    </blockquote>
+
+                    <p class="p-notice">
+                        An individually designed recreational
+                        prototype. Features remain under development.
+                        This project is not a clinically validated
+                        therapeutic intervention.
+                    </p>
+
+                </div>
+
+            </details>
+
+            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
+        </article>
+
+
+
 
 
         <!-- =============================================
@@ -1523,6 +1666,7 @@
 
             </details>
 
+            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
         </article>
 
 
@@ -1695,6 +1839,7 @@
 
             </details>
 
+            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
         </article>
 
 
@@ -1705,7 +1850,7 @@
         <section class="p-section-heading" id="development-archive">
 
             <p class="p-kicker">
-                COLLECTION II / THE DEVELOPMENT ARCHIVE
+                COLLECTION IV / THE DEVELOPMENT ARCHIVE
             </p>
 
             <h2>In the process of becoming.</h2>
@@ -1985,6 +2130,7 @@
                 demonstration is not currently available.
             </p>
 
+            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
         </article>
 
 
@@ -1999,7 +2145,7 @@
             <div class="p-future-heading">
 
                 <p class="p-kicker">
-                    COLLECTION III / NOTES FOR FUTURE INVESTIGATION
+                    COLLECTION V / NOTES FOR FUTURE INVESTIGATION
                 </p>
 
                 <h2 id="future-title">
@@ -2287,6 +2433,7 @@
                 Rebecca Dearry, RN / The Inventor's Mind
             </span>
 
+            <a href="intellectual-property.html">Intellectual property</a>
             <a href="#projects-main">Return to top ↑</a>
 
         </footer>
