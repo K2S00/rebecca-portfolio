@@ -1,0 +1,717 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Not Everything Needs to Be Gamified | Rebecca Dearry</title>
+
+    <meta name="description" content="On healthcare technology, meaningful patient engagement, and knowing when less is more.">
+    <meta name="author" content="Rebecca Dearry, RN">
+
+    <link rel="canonical" href="https://rebecca-portfolio.rdearry.workers.dev/journal-003.html">
+
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Not Everything Needs to Be Gamified — Rebecca Dearry, RN">
+    <meta property="og:description" content="On healthcare technology, meaningful patient engagement, and knowing when less is more.">
+    <meta property="og:image" content="https://rebecca-portfolio.rdearry.workers.dev/images/journal/not-everything-needs-to-be-gamified.png">
+    <meta property="og:url" content="https://rebecca-portfolio.rdearry.workers.dev/journal-003.html">
+    <meta property="article:published_time" content="2026-12-11">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/journal.css">
+    <link rel="stylesheet" href="css/journal-entry.css">
+
+    <script src="js/main.js" defer></script>
+    <script src="js/journal.js" defer></script>
+
+    <style>
+        .journal-page {
+            max-width: 1500px;
+            margin: auto;
+            padding-top: 30px;
+        }
+
+        .journal-article-heading {
+            position: static;
+            display: block;
+            max-width: 1000px;
+            margin: auto;
+            text-align: center;
+            padding: 45px 0 20px;
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .journal-article-heading h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(48px, 8vw, 100px);
+            line-height: 0.98;
+            letter-spacing: -0.055em;
+            overflow-wrap: break-word;
+        }
+
+        .journal-article-heading h1 span {
+            color: #d12270;
+        }
+
+        .journal-article-subtitle {
+            margin: 25px auto;
+            max-width: 750px;
+        }
+
+        .journal-article-byline {
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .journal-article-cover {
+            max-width: 850px;
+            margin: 30px auto 50px;
+        }
+
+        .journal-article-cover img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: auto;
+            object-fit: contain;
+            border: 0;
+        }
+
+        .journal-article-prose {
+            max-width: 800px;
+            margin-inline: auto;
+            font-size: clamp(19px, 1.6vw, 22px);
+            line-height: 1.85;
+        }
+
+        .journal-article-prose p {
+            margin-bottom: 1.4em;
+        }
+
+        .journal-article-prose h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(30px, 4vw, 43px);
+            letter-spacing: -0.035em;
+            line-height: 1.15;
+        }
+
+        .journal-article-prose h2::after {
+            content: "";
+            display: block;
+            width: 45px;
+            height: 3px;
+            margin-top: 15px;
+            background: #d12270;
+        }
+
+        .journal-article-prose section {
+            margin-top: 60px;
+        }
+
+        .journal-article-nav {
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .journal-theme-toggle {
+            border: 1px solid var(--j-border);
+            background: transparent;
+            color: var(--j-ink);
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .gamified-pullquote {
+            margin: 45px 0;
+            padding: 15px 0 15px 25px;
+            border-left: 4px solid #d12270;
+            font-family: Georgia, serif;
+            font-size: clamp(25px, 4vw, 38px);
+            font-style: italic;
+            line-height: 1.4;
+            letter-spacing: -0.03em;
+        }
+
+        .gamified-pullquote p:last-child {
+            margin-bottom: 0;
+        }
+
+        .gamified-rhythm {
+            margin: 30px 0;
+            padding: 10px 0 10px 25px;
+            border-left: 2px solid #d12270;
+        }
+
+        .gamified-rhythm p {
+            margin-bottom: 8px;
+        }
+
+        .gamified-rhythm p:last-child {
+            margin-bottom: 0;
+        }
+
+        .gamified-questions {
+            margin: 35px 0;
+            padding: 25px 30px;
+            border: 1px solid var(--j-border);
+            background: rgba(128, 128, 128, 0.05);
+        }
+
+        .gamified-questions p {
+            position: relative;
+            padding-left: 25px;
+            margin-bottom: 14px;
+        }
+
+        .gamified-questions p::before {
+            content: "□";
+            position: absolute;
+            left: 0;
+            color: #d12270;
+            font-weight: bold;
+        }
+
+        .gamified-questions p:last-child {
+            margin-bottom: 0;
+        }
+
+        .gamified-closing {
+            margin-top: 45px;
+            padding: 30px 0 15px;
+            border-top: 1px solid var(--j-border);
+            font-size: clamp(23px, 3vw, 32px);
+            line-height: 1.5;
+        }
+
+        .gamified-closing p:last-child {
+            font-weight: bold;
+        }
+
+        .gamified-signature {
+            margin: 40px 0;
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-size: 25px;
+            line-height: 1.6;
+        }
+
+        .gamified-signature span {
+            color: #d12270;
+        }
+
+        .entry-endmark {
+            margin: 35px 0;
+            color: #d12270;
+            font-size: 40px;
+            text-align: center;
+        }
+
+        .entry-share {
+            max-width: 800px;
+            margin: 55px auto;
+            padding: 30px 0;
+            border-top: 1px solid var(--j-border);
+            border-bottom: 1px solid var(--j-border);
+        }
+
+        .entry-share-label {
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 0.12em;
+        }
+
+        .entry-share-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .entry-share-links a,
+        .entry-share-links button {
+            display: inline-block;
+            padding: 12px 18px;
+            border: 1px solid var(--j-border);
+            background: transparent;
+            color: var(--j-ink);
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .entry-share-links a:hover,
+        .entry-share-links button:hover {
+            background: var(--j-ink);
+            color: var(--j-paper);
+        }
+
+        .entry-share-links a:focus-visible,
+        .entry-share-links button:focus-visible {
+            outline: 3px solid #d12270;
+            outline-offset: 4px;
+        }
+
+        #share-status {
+            font-size: 13px;
+            overflow-wrap: anywhere;
+        }
+
+        .previous-entry {
+            display: block;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 25px 0;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .previous-entry span {
+            display: block;
+            margin-bottom: 12px;
+            font-family: "Courier New", monospace;
+            font-size: 12px;
+            letter-spacing: 0.1em;
+            color: var(--j-muted);
+        }
+
+        .previous-entry strong {
+            font-family: Georgia, serif;
+            font-size: clamp(26px, 4vw, 38px);
+        }
+
+        @media (max-width: 700px) {
+            .journal-page {
+                padding: 20px 18px;
+            }
+
+            .journal-article-heading {
+                padding-top: 30px;
+            }
+
+            .journal-article-heading h1 {
+                font-size: clamp(38px, 10vw, 65px);
+            }
+
+            .journal-article-cover {
+                margin: 25px auto 30px;
+            }
+
+            .journal-article-prose {
+                font-size: 18px;
+                line-height: 1.8;
+            }
+
+            .journal-article-prose section {
+                margin-top: 45px;
+            }
+
+            .gamified-pullquote {
+                padding-left: 18px;
+            }
+
+            .gamified-questions {
+                padding: 20px 16px;
+            }
+
+            .entry-share-links a,
+            .entry-share-links button {
+                flex: 1 1 auto;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body class="journal-body">
+
+<main class="journal-page" id="article-top">
+
+    <div class="journal-shell">
+
+        <nav class="journal-article-nav" aria-label="Article navigation">
+
+            <a href="journal.html">
+                ← Back to The Journal
+            </a>
+
+            <span>THE JOURNAL / ENTRY 003</span>
+
+            <button
+                id="journal-theme-toggle"
+                class="journal-theme-toggle"
+                type="button"
+                aria-label="Toggle light and dark mode">
+                ◐
+            </button>
+
+        </nav>
+
+        <article class="journal-full-article">
+
+            <header class="journal-article-heading">
+
+                <p class="journal-article-kicker">
+                    NOTES FROM AN INCURABLY CURIOUS MIND
+                </p>
+
+                <h1>
+                    Not Everything Needs to Be <span>Gamified</span>
+                </h1>
+
+                <p class="journal-article-subtitle">
+                    On healthcare technology, meaningful patient engagement,
+                    and knowing when less is more.
+                </p>
+
+                <div class="journal-article-byline">
+                    <span>BY REBECCA DEARRY, RN</span>
+                    <time datetime="2026-12-11">DECEMBER 11, 2026</time>
+                    <span>ENTRY 003</span>
+                    <span>7 MIN READ</span>
+                </div>
+
+            </header>
+
+            <figure class="journal-article-cover">
+
+                <img
+                    src="images/journal/not-everything-needs-to-be-gamified.png"
+                    alt="Punk-rock zine artwork featuring Rebecca Dearry gaming, with bright blue eyes, pink and black typography, retro arcade imagery, medical illustrations and handwritten notes about accessibility, simplicity and human connection."
+                    loading="eager"
+                    fetchpriority="high">
+
+                <figcaption>
+                    THE JOURNAL · ORIGINAL EDITORIAL ARTWORK · ENTRY 003
+                </figcaption>
+
+            </figure>
+
+            <div class="journal-article-prose" id="article-content">
+
+                <p class="journal-opening-paragraph">
+                    The first person I tried to motivate through gamification was myself.
+                </p>
+
+                <p>
+                    I've loved gaming for a long time. During heavy stretches of life, games have been one of my biggest stress relievers—a space where I could step away from real-world pressure, focus on a clear objective, unlock an achievement, or watch a progress bar fill up. Even a small task feels different when it's part of a larger quest.
+                </p>
+
+                <p>
+                    At the time, I was deep in caregiver burnout. Somewhere between being a nurse, a mom, and a caregiver, taking care of myself had fallen straight off the list. Since gaming already helped me decompress, I thought: <em>Why not build a little game to encourage my own self-care?</em> Something that made looking after myself feel less like another chore—and quietly reminded me that I was worth taking care of, too.
+                </p>
+
+                <p>
+                    That personal self-care game eventually sparked a bigger question: could those same mechanics work for chronic care management? Could we make managing a chronic illness feel less heavy? Could small achievements help patients feel a genuine sense of momentum?
+                </p>
+
+                <p>It was an idea I loved.</p>
+
+                <p>
+                    And eventually, it was an idea I had to talk myself out of.
+                </p>
+
+                <section>
+
+                    <h2>A Clever Idea Isn't Always a Useful One</h2>
+
+                    <p>
+                        One of the more humbling lessons of learning to build software is realizing how fast you can fall in love with your own ideas.
+                    </p>
+
+                    <p>
+                        I like games. I understand progression loops. I find checklists and milestones motivating. Naturally, I was excited to build those mechanics into a healthcare app.
+                    </p>
+
+                    <p>
+                        Then I stopped and remembered who I was actually building for.
+                    </p>
+
+                    <p>Not everyone's brain works like mine.</p>
+
+                    <p>
+                        Someone adjusting to a brand-new chronic diagnosis doesn't necessarily want an achievement tree. An older adult who already feels uneasy around smartphones doesn't need another interface to decode. And a patient who is already exhausted just trying to get through the day has zero interest in turning their blood pressure cuff into a video game.
+                    </p>
+
+                    <p>Honestly, who could blame them?</p>
+
+                    <p>
+                        I realized I was designing around things <em>I</em> enjoyed instead of starting with what my patients actually needed. My clinical instincts were trying to tell me something my creative excitement had temporarily drowned out.
+                    </p>
+
+                    <p class="gamified-pullquote">
+                        <strong>Engaging technology and useful technology are not the same thing.</strong>
+                    </p>
+
+                    <p>
+                        Most of the time, what a patient needs isn't a badge or a streak. It's clarity. Fewer things to remember. An easier way to reach their care team without jumping through hoops.
+                    </p>
+
+                    <p>Not another objective to clear before bedtime.</p>
+
+                </section>
+
+                <section>
+
+                    <h2>When Nursing Starts to Feel Like Telemarketing</h2>
+
+                    <p>
+                        When I worked in chronic care management and remote patient monitoring, my biggest daily puzzle was making every interaction actually count.
+                    </p>
+
+                    <p>
+                        I never wanted to just check a box on a monthly call. I wanted that conversation to matter.
+                    </p>
+
+                    <p>
+                        Still, there were days when I felt a whole lot more like a telemarketer than a nurse.
+                    </p>
+
+                    <p>
+                        Some of my clinically stable patients were understandably annoyed by recurring phone calls. They were taking their medications, feeling fine, and living their lives. Getting interrupted for another routine check-in asking the exact same questions wasn't helpful—it was just one more thing on their plate.
+                    </p>
+
+                    <p>I got it.</p>
+
+                    <p>
+                        At the same time, I knew that somewhere else on my caseload was a patient who desperately needed more of my time. Someone confused by a new medication list. Someone whose symptoms were quietly trending in the wrong direction. Someone dealing with money stress, isolation, or barriers to getting care.
+                    </p>
+
+                    <p>
+                        I wanted the flexibility to give those patients my full attention.
+                    </p>
+
+                    <p>
+                        I also wanted my patients to know there was a real human being on the other end of the line who genuinely cared about them. I sent birthday cards. I sent sympathy cards. Every now and then, I sent flowers to patients going through a particularly rough stretch.
+                    </p>
+
+                    <p>
+                        Those gestures didn't satisfy an engagement metric or check off a clinical task. They were just about human connection.
+                    </p>
+
+                    <p>
+                        If a stable patient would rather tap through a quick digital check-in than sit through a routine phone call, we should let them—when it's clinically safe to do so. Good technology should help nurses spot subtle shifts in health, flag who needs real outreach, and free up time for meaningful conversations instead of repetitive ones.
+                    </p>
+
+                    <div class="gamified-pullquote">
+                        <p>Maybe we don't need <em>more</em> patient touchpoints.</p>
+                        <p>Maybe we just need to make them matter.</p>
+                    </div>
+
+                </section>
+
+                <section>
+
+                    <h2>The Person Behind the Patient</h2>
+
+                    <p>
+                        We talk endlessly in healthcare about patient-centered care, yet we rarely talk enough about the person quietly holding everything together behind the patient.
+                    </p>
+
+                    <p>The adult daughter juggling specialist appointments.</p>
+
+                    <p>The spouse sorting pill organizers at the kitchen table.</p>
+
+                    <p>
+                        The family member chasing down prescription refills, tracking symptoms, messaging doctors, and still trying to hold down a job and a life of their own.
+                    </p>
+
+                    <p>Caregiving is full of invisible work.</p>
+
+                    <p>
+                        As both a nurse and a caregiver, I know that weight from both sides. Part of a chronic care nurse's job is helping take some of that load off a family's shoulders.
+                    </p>
+
+                    <p>
+                        So when we build new healthcare tools, we have to be careful we aren't accidentally handing caregivers <em>more</em> homework.
+                    </p>
+
+                    <div class="gamified-rhythm">
+                        <p>Another dashboard.</p>
+                        <p>Another password.</p>
+                        <p>Another notification.</p>
+                        <p>Another thing to remember at 10:00 p.m.</p>
+                    </div>
+
+                    <p>
+                        If a caregiver has to spend extra time and mental energy managing an app that was supposed to help them, we missed the point. I want to build tools that organize messy information, simplify communication, support patient independence, and shrink the mental checklist caregivers carry around all day.
+                    </p>
+
+                    <p class="gamified-pullquote">
+                        Good healthcare technology should give people some of their lives back.
+                    </p>
+
+                </section>
+
+                <section>
+
+                    <h2>Innovation Through Subtraction</h2>
+
+                    <p>
+                        The longer I spend prototyping healthcare tools, the more obsessed I've become with simplicity and accessibility.
+                    </p>
+
+                    <p>
+                        Not because complex tech bores me—quite the opposite. I just don't think a patient should have to become a tech expert to benefit from it.
+                    </p>
+
+                    <p>
+                        Healthcare software should meet people where they are across different ages, abilities, energy levels, and comfort with technology. It should help someone understand their health without overwhelming them. It should make them feel supported, not surveilled. And it should adapt to the human being using it—not the other way around.
+                    </p>
+
+                    <p>
+                        Moving my chronic care work away from gamification and toward those priorities meant letting go of features I was genuinely excited about.
+                    </p>
+
+                    <p>
+                        It also taught me something I wish we talked about more in tech: sometimes progress means adding a capability, and sometimes it means cutting one.
+                    </p>
+
+                    <p>
+                        I don't want to measure a healthcare app's success by daily active logins, streak counts, or how many minutes someone spends staring at a screen. I'd rather ask different questions:
+                    </p>
+
+                    <div class="gamified-questions">
+                        <p>Does it make managing their health feel lighter?</p>
+                        <p>Does it help them actually understand what's going on in their body?</p>
+                        <p>Does it take pressure off their caregiver?</p>
+                        <p>Does it help a nurse catch a problem early?</p>
+                        <p>Does it make room for real human connection?</p>
+                    </div>
+
+                    <p>Those are the metrics worth building toward.</p>
+
+                </section>
+
+                <section>
+
+                    <h2>There Is Still a Place for Play</h2>
+
+                    <p>
+                        None of this means I've lost my enthusiasm for gamification.
+                    </p>
+
+                    <p>
+                        I still love the psychology of games, motivation, and play—I've just become more thoughtful about where and how those principles actually belong.
+                    </p>
+
+                    <p>
+                        I'm still learning how to build software. My applications are exploratory prototypes, and I'm sure plenty of my ideas will keep evolving as I go.
+                    </p>
+
+                    <p>
+                        Still, a prototype doesn't have to become a finished product to teach you something valuable. Sometimes its greatest contribution is helping you realize you were asking the wrong question.
+                    </p>
+
+                    <p>
+                        I started by asking how I could make healthcare more engaging through technology.
+                    </p>
+
+                    <p>
+                        Now, I'm far more interested in how technology can make healthcare lighter, more accessible, and more human.
+                    </p>
+
+                    <div class="gamified-closing">
+
+                        <p>
+                            I don't want to build technology that people spend more time using.
+                        </p>
+
+                        <p>
+                            I want to build technology that gives them more time to live.
+                        </p>
+
+                    </div>
+
+                </section>
+
+                <div class="gamified-signature">
+                    Until next time,<br>
+                    Rebecca <span aria-hidden="true">ϟ</span>
+                </div>
+
+                <div class="entry-endmark" aria-hidden="true">✦</div>
+
+            </div>
+
+        </article>
+
+        <aside class="entry-share" aria-label="Share this article">
+
+            <p class="entry-share-label">
+                GOOD THINGS ARE WORTH SHARING.
+            </p>
+
+            <div class="entry-share-links">
+
+                <a
+                    href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frebecca-portfolio.rdearry.workers.dev%2Fjournal-003.html"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    LinkedIn ↗
+                </a>
+
+                <a
+                    href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frebecca-portfolio.rdearry.workers.dev%2Fjournal-003.html"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Facebook ↗
+                </a>
+
+                <button type="button" id="copy-article-link">
+                    Copy article link
+                </button>
+
+            </div>
+
+            <p id="share-status" role="status" aria-live="polite"></p>
+
+        </aside>
+
+        <a href="journal-002.html" class="previous-entry">
+            <span>← PREVIOUS ENTRY / 002</span>
+            <strong>In Defense of Failure.</strong>
+        </a>
+
+        <footer class="journal-footer">
+            <span>© 2026 REBECCA DEARRY · THE JOURNAL</span>
+            <a href="journal.html">Back to The Journal</a>
+            <a href="#article-top">Return to top ↑</a>
+        </footer>
+
+    </div>
+
+</main>
+
+<script>
+    document.getElementById("copy-article-link")
+        .addEventListener("click", async function () {
+
+            const url = "https://rebecca-portfolio.rdearry.workers.dev/journal-003.html";
+            const status = document.getElementById("share-status");
+
+            try {
+                await navigator.clipboard.writeText(url);
+                status.textContent = "Article link copied!";
+            } catch (error) {
+                status.textContent = "Article link: " + url;
+            }
+
+        });
+</script>
+
+<script
+    type="module"
+    src="https://static.cloudflareinsights.com/beacon.min.js"
+    data-cf-beacon='{"token":"5d217c2c19114db9856373a0dcaa0ede"}'>
+</script>
+
+</body>
+</html>

@@ -17,17 +17,15 @@
 
     <style>
 
-        /* =========================================
-           FEATURED JOURNAL ENTRY
-           ========================================= */
+        /* FEATURED JOURNAL ENTRY */
 
-        .journal-feature-image.failure-feature-image {
-            background: #e7dfd1;
+        .journal-feature-image.full-feature-image {
+            background: #181818;
             aspect-ratio: auto;
             min-height: 0;
         }
 
-        .journal-feature-image.failure-feature-image img {
+        .journal-feature-image.full-feature-image img {
             display: block;
             width: 100%;
             height: auto;
@@ -45,9 +43,7 @@
             color: var(--j-red, #bd424a);
         }
 
-        /* =========================================
-           THE COLLECTION — VISUAL ARCHIVE
-           ========================================= */
+        /* VISUAL ARCHIVE */
 
         .journal-archive-grid {
             display: grid;
@@ -78,9 +74,7 @@
                 box-shadow 0.35s ease;
         }
 
-        /* =========================================
-           ORIGINAL JOURNAL ARTWORK
-           ========================================= */
+        /* ORIGINAL JOURNAL ARTWORK */
 
         .journal-archive-artwork {
             position: relative;
@@ -129,9 +123,7 @@
             letter-spacing: 0.1em;
         }
 
-        /* =========================================
-           ARCHIVE CARD CONTENT
-           ========================================= */
+        /* ARCHIVE CARD CONTENT */
 
         .journal-archive-card-content {
             display: flex;
@@ -186,6 +178,7 @@
             letter-spacing: -0.045em;
             line-height: 1.1;
             color: inherit;
+            overflow-wrap: break-word;
         }
 
         .archive-card-title span {
@@ -202,9 +195,7 @@
             opacity: 0.9;
         }
 
-        /* =========================================
-           ARCHIVE CARD FOOTER
-           ========================================= */
+        /* ARCHIVE CARD FOOTER */
 
         .archive-card-footer {
             display: flex;
@@ -241,9 +232,7 @@
                 background 0.3s ease;
         }
 
-        /* =========================================
-           INTERACTIVE EFFECTS
-           ========================================= */
+        /* INTERACTIVE EFFECTS */
 
         @media (hover: hover) and (pointer: fine) {
 
@@ -272,9 +261,7 @@
             outline-offset: 5px;
         }
 
-        /* =========================================
-           TABLET
-           ========================================= */
+        /* TABLET */
 
         @media (max-width: 1050px) {
 
@@ -289,9 +276,7 @@
 
         }
 
-        /* =========================================
-           MOBILE
-           ========================================= */
+        /* MOBILE */
 
         @media (max-width: 650px) {
 
@@ -334,9 +319,7 @@
 
         }
 
-        /* =========================================
-           ACCESSIBILITY
-           ========================================= */
+        /* ACCESSIBILITY */
 
         @media (prefers-reduced-motion: reduce) {
 
@@ -355,9 +338,7 @@
 
 <body class="journal-body">
 
-    <!-- =========================================
-         MAIN WEBSITE NAVIGATION
-         ========================================= -->
+    <!-- MAIN WEBSITE NAVIGATION -->
 
     <header>
 
@@ -386,11 +367,8 @@
         <nav id="main-nav" aria-label="Main navigation">
 
             <a href="index.html">Home</a>
-
             <a href="about.html">About</a>
-
             <a href="vision.html">Vision</a>
-
             <a href="projects.html">Projects</a>
 
             <a href="journal.html"
@@ -400,7 +378,6 @@
             </a>
 
             <a href="resume.html">Résumé</a>
-
             <a href="contact.html">Contact</a>
 
         </nav>
@@ -409,9 +386,7 @@
                 type="button"
                 aria-label="Switch to light mode"
                 title="Switch to light mode">
-
             ☀
-
         </button>
 
     </header>
@@ -420,40 +395,29 @@
 
         <div class="journal-shell">
 
-            <!-- =================================
-                 PUBLICATION MASTHEAD
-                 ================================= -->
+            <!-- PUBLICATION MASTHEAD -->
 
             <div class="zine-masthead">
 
                 <span>ϟ BECKY DEARRY</span>
-
                 <span>AN INDEPENDENT PUBLICATION</span>
-
                 <span>VOL. 01 / 2026</span>
 
             </div>
 
-            <!-- =================================
-                 ORIGINAL JOURNAL COVER
-                 ================================= -->
+            <!-- ORIGINAL JOURNAL COVER -->
 
             <section class="journal-cover">
 
                 <div class="zine-cover-art" aria-hidden="true">
 
                     <div class="zine-circle-outline"></div>
-
                     <div class="zine-blue-circle"></div>
-
                     <div class="zine-red-slash"></div>
-
                     <div class="zine-issue-number">001</div>
-
                     <div class="zine-grid"></div>
 
-                    <svg class="zine-bolt"
-                         viewBox="0 0 70 90">
+                    <svg class="zine-bolt" viewBox="0 0 70 90">
 
                         <path
                             d="M46 3 L5 48 L30 51 L15 86 L65 35 L39 31 Z"
@@ -474,13 +438,9 @@
                     <div class="zine-small-bolt">ϟ</div>
 
                     <div class="zine-sticker">
-
                         <span>STAY</span>
-
                         <strong>CURIOUS.</strong>
-
                         <i>ϟ</i>
-
                     </div>
 
                 </div>
@@ -488,56 +448,41 @@
                 <div class="journal-cover-content">
 
                     <p class="journal-cover-kicker">
-
                         NOTES FROM AN INCURABLY CURIOUS MIND
-
                     </p>
 
                     <h1 class="journal-cover-title">
-
                         THE<br>
                         JOURNAL<span>.</span>
-
                     </h1>
 
                     <p class="journal-cover-subtitle">
-
                         Life outside the lines.
-
                     </p>
 
                     <p class="journal-cover-description">
-
                         An ongoing collection of thoughts,
                         discoveries, experiments and things I find
                         interesting. Because life rarely fits
                         neatly into a single category.
-
                     </p>
 
                     <p class="journal-cover-footer">
-
                         THINK. CREATE. QUESTION. REPEAT.
-
                     </p>
 
                 </div>
 
             </section>
 
-            <!-- =================================
-                 01. LATEST JOURNAL ENTRY
-                 ================================= -->
+            <!-- 01. LATEST JOURNAL ENTRY -->
 
             <section class="journal-featured journal-reveal"
                      id="latest-entry">
 
                 <div class="journal-section-label">
-
                     <span class="zine-section-number">01</span>
-
                     THE LATEST ENTRY
-
                 </div>
 
                 <div class="journal-featured-heading">
@@ -545,29 +490,24 @@
                     <h2>Fresh off the press<span>.</span></h2>
 
                     <span class="journal-entry-index">
-
-                        VOL. 01 / ENTRY 002
-
+                        VOL. 01 / ENTRY 003
                     </span>
 
                 </div>
 
                 <article class="journal-feature-card">
 
-                    <a class="journal-feature-image failure-feature-image"
-                       href="journal-002.html"
-                       aria-label="Read In Defense of Failure">
+                    <a class="journal-feature-image full-feature-image"
+                       href="journal-003.html"
+                       aria-label="Read Not Everything Needs to Be Gamified">
 
                         <img
-                            src="images/journal/in-defense-of-failure.png"
-                            alt="In Defense of Failure — four vintage editorial zine covers featuring Rebecca Dearry and her family."
-                            loading="lazy"
-                        >
+                            src="images/journal/not-everything-needs-to-be-gamified.png"
+                            alt="Not Everything Needs to Be Gamified — pink and black punk-zine artwork featuring Rebecca gaming alongside healthcare and caregiving imagery."
+                            loading="lazy">
 
                         <span class="zine-image-label">
-
-                            ENTRY 002
-
+                            ENTRY 003
                         </span>
 
                     </a>
@@ -575,74 +515,53 @@
                     <div class="journal-feature-content">
 
                         <span class="journal-newest-marker">
-
                             ✦ NEW JOURNAL ENTRY
-
                         </span>
 
                         <p class="journal-entry-meta">
-
-                            DECEMBER 10, 2026 · 6 MIN READ
-
+                            DECEMBER 11, 2026 · 7 MIN READ
                         </p>
 
                         <p class="journal-entry-category">
-
-                            PERSONAL EDITORIAL
-
+                            HEALTHCARE &amp; TECHNOLOGY
                         </p>
 
                         <h3>
-
-                            <a href="journal-002.html">
-
-                                In Defense of Failure<span>.</span>
-
+                            <a href="journal-003.html">
+                                Not Everything Needs to Be Gamified<span>.</span>
                             </a>
-
                         </h3>
 
                         <p class="journal-feature-subtitle">
-
-                            On ambition, motherhood, relationships,
-                            and the messy process of becoming.
-
+                            On healthcare technology, meaningful patient engagement,
+                            and knowing when less is more.
                         </p>
 
                         <p class="journal-feature-excerpt">
-
-                            I’ve become somewhat of an expert in rejection
-                            lately. If collecting emails that start with
-                            "Thank you for your interest" were a competitive
-                            sport, I’d be a solid contender.
-
+                            The first person I tried to motivate through gamification was myself.
+                            I've loved gaming for a long time. During heavy stretches of life,
+                            games have been one of my biggest stress relievers—a space where
+                            I could step away from real-world pressure.
                         </p>
 
                         <p class="journal-feature-author">
-
-                            BY REBECCA DEARRY
-
+                            BY REBECCA DEARRY, RN
                         </p>
 
                         <a class="journal-read-button"
-                           href="journal-002.html">
+                           href="journal-003.html">
 
                             Read the full entry <span>↗</span>
 
                         </a>
 
                         <div class="journal-entry-tags">
-
-                            <span>Motherhood</span>
-
-                            <span>Ambition</span>
-
-                            <span>Relationships</span>
-
-                            <span>Resilience</span>
-
-                            <span>Personal Growth</span>
-
+                            <span>Healthcare Technology</span>
+                            <span>Gamification</span>
+                            <span>Accessibility</span>
+                            <span>Caregiving</span>
+                            <span>Patient Engagement</span>
+                            <span>Human-Centered Design</span>
                         </div>
 
                     </div>
@@ -651,62 +570,44 @@
 
             </section>
 
-            <!-- =================================
-                 02. THE VISUAL JOURNAL ARCHIVE
-
-                 All entries retain their artwork.
-                 Newest entries always appear first.
-                 Entry numbers are permanent.
-                 ================================= -->
+            <!-- 02. THE VISUAL JOURNAL ARCHIVE -->
+            <!-- Newest entries first. Entry numbers are permanent. -->
 
             <section class="journal-archive journal-reveal">
 
                 <div class="journal-section-label">
-
                     <span class="zine-section-number">02</span>
-
                     THE ARCHIVE
-
                 </div>
 
                 <h2>The collection<span>.</span></h2>
 
                 <p class="zine-section-description">
-
                     Every entry tells a different story.
                     An ongoing collection of thoughts,
                     discoveries and things worth exploring.
-
                 </p>
 
                 <div class="journal-archive-grid">
 
-                    <!-- =========================
-                         ENTRY 002
-                         IN DEFENSE OF FAILURE
-                         ========================= -->
+                    <!-- ENTRY 003 -->
 
                     <a class="journal-archive-card"
-                       href="journal-002.html">
+                       href="journal-003.html">
 
                         <div class="journal-archive-artwork">
 
                             <img
-                                src="images/journal/in-defense-of-failure.png"
-                                alt="In Defense of Failure — original four-panel editorial artwork featuring vintage photographs, distressed paper and red typography."
-                                loading="lazy"
-                            >
+                                src="images/journal/not-everything-needs-to-be-gamified.png"
+                                alt="Not Everything Needs to Be Gamified — original pink and black punk-zine cover artwork."
+                                loading="lazy">
 
                             <span class="archive-cover-label">
-
-                                ENTRY 002
-
+                                ENTRY 003
                             </span>
 
                             <span class="archive-latest-label">
-
                                 LATEST
-
                             </span>
 
                         </div>
@@ -716,59 +617,41 @@
                             <div class="archive-card-topline">
 
                                 <span class="archive-card-number">
-
-                                    002
-
+                                    003
                                 </span>
 
                                 <div class="archive-card-meta">
-
-                                    <time datetime="2026-12-10">
-
-                                        DECEMBER 10, 2026
-
+                                    <time datetime="2026-12-11">
+                                        DECEMBER 11, 2026
                                     </time>
-
                                     <br>
-
-                                    6 MIN READ
-
+                                    7 MIN READ
                                 </div>
 
                             </div>
 
                             <p class="archive-card-category">
-
-                                Personal Editorial
-
+                                Healthcare &amp; Technology
                             </p>
 
                             <h3 class="archive-card-title">
-
-                                In Defense of Failure<span>.</span>
-
+                                Not Everything Needs to Be Gamified<span>.</span>
                             </h3>
 
                             <p class="archive-card-description">
-
-                                On ambition, motherhood, relationships,
-                                and the messy process of becoming.
-
+                                On healthcare technology, meaningful patient
+                                engagement, and knowing when less is more.
                             </p>
 
                             <div class="archive-card-footer">
 
                                 <span class="archive-read-label">
-
                                     READ THE ENTRY
-
                                 </span>
 
                                 <span class="archive-card-arrow"
                                       aria-hidden="true">
-
                                     ↗
-
                                 </span>
 
                             </div>
@@ -777,10 +660,76 @@
 
                     </a>
 
-                    <!-- =========================
-                         ENTRY 001
-                         MORE THAN ONE THING
-                         ========================= -->
+                    <!-- ENTRY 002 -->
+
+                    <a class="journal-archive-card"
+                       href="journal-002.html">
+
+                        <div class="journal-archive-artwork">
+
+                            <img
+                                src="images/journal/in-defense-of-failure.png"
+                                alt="In Defense of Failure — original vintage editorial artwork."
+                                loading="lazy">
+
+                            <span class="archive-cover-label">
+                                ENTRY 002
+                            </span>
+
+                        </div>
+
+                        <div class="journal-archive-card-content">
+
+                            <div class="archive-card-topline">
+
+                                <span class="archive-card-number">
+                                    002
+                                </span>
+
+                                <div class="archive-card-meta">
+
+                                    <time datetime="2026-12-10">
+                                        DECEMBER 10, 2026
+                                    </time>
+
+                                    <br>
+                                    6 MIN READ
+
+                                </div>
+
+                            </div>
+
+                            <p class="archive-card-category">
+                                Personal Editorial
+                            </p>
+
+                            <h3 class="archive-card-title">
+                                In Defense of Failure<span>.</span>
+                            </h3>
+
+                            <p class="archive-card-description">
+                                On ambition, motherhood, relationships,
+                                and the messy process of becoming.
+                            </p>
+
+                            <div class="archive-card-footer">
+
+                                <span class="archive-read-label">
+                                    READ THE ENTRY
+                                </span>
+
+                                <span class="archive-card-arrow"
+                                      aria-hidden="true">
+                                    ↗
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </a>
+
+                    <!-- ENTRY 001 -->
 
                     <a class="journal-archive-card"
                        href="journal-001.html">
@@ -790,13 +739,10 @@
                             <img
                                 src="images/journal-001-more-than-one-thing.png"
                                 alt="More Than One Thing — original artwork for Journal Entry 001."
-                                loading="lazy"
-                            >
+                                loading="lazy">
 
                             <span class="archive-cover-label">
-
                                 ENTRY 001
-
                             </span>
 
                         </div>
@@ -806,55 +752,39 @@
                             <div class="archive-card-topline">
 
                                 <span class="archive-card-number">
-
                                     001
-
                                 </span>
 
                                 <div class="archive-card-meta">
-
                                     DECEMBER 2026
-
                                     <br>
-
                                     THE FIRST ENTRY
-
                                 </div>
 
                             </div>
 
                             <p class="archive-card-category">
-
                                 Personal Editorial
-
                             </p>
 
                             <h3 class="archive-card-title">
-
                                 More Than One Thing<span>.</span>
-
                             </h3>
 
                             <p class="archive-card-description">
-
                                 On curiosity, identity, creativity
                                 and living life outside the lines.
-
                             </p>
 
                             <div class="archive-card-footer">
 
                                 <span class="archive-read-label">
-
                                     READ THE ENTRY
-
                                 </span>
 
                                 <span class="archive-card-arrow"
                                       aria-hidden="true">
-
                                     ↗
-
                                 </span>
 
                             </div>
@@ -866,281 +796,185 @@
                 </div>
 
                 <p class="journal-archive-note">
-
                     The collection continues to grow.
                     More stories, more questions, more discoveries.
                     Always a work in progress.
-
                 </p>
 
             </section>
 
-            <!-- =================================
-                 03. FROM THE EDITOR
-                 ================================= -->
+            <!-- 03. FROM THE EDITOR -->
 
             <section class="journal-editor journal-reveal">
 
                 <div class="journal-section-label">
-
                     <span class="zine-section-number">03</span>
-
                     FROM THE EDITOR
-
                 </div>
 
                 <div class="journal-editorial-intro">
 
                     <h2>
-
                         More than one<br>
                         thing<span>.</span>
-
                     </h2>
 
                     <p>
-
                         I am a nurse, a mother, a creator,
                         a gamer, a lifelong learner and someone
                         who rarely stops asking questions.
-
                     </p>
 
                     <p>
-
                         This journal is a place for those
                         different interests to coexist.
                         Somewhere between professional curiosity,
                         creative experimentation and the things
                         that make life interesting.
-
                     </p>
 
                     <p>
-
                         No narrow niche. No perfectly curated
                         identity. Just an ongoing exploration
                         of the things that make me think,
                         question, create and learn.
-
                     </p>
 
                     <div class="journal-editor-signature">
-
                         Becky <span>ϟ</span>
-
                     </div>
 
                 </div>
 
             </section>
 
-            <!-- =================================
-                 04. THE SUBJECT MATTER
-                 ================================= -->
+            <!-- 04. THE SUBJECT MATTER -->
 
             <section class="journal-topics journal-reveal">
 
                 <div class="journal-section-label">
-
                     <span class="zine-section-number">04</span>
-
                     THE SUBJECT MATTER
-
                 </div>
 
                 <h2>A little bit of everything<span>.</span></h2>
 
                 <p class="zine-section-description">
-
                     An evolving collection of interests,
                     ideas and conversations.
-
                 </p>
 
                 <div class="journal-topic-grid">
 
-                    <!-- HEALTHCARE -->
-
                     <article class="journal-topic">
 
                         <span class="journal-topic-number">01</span>
-
-                        <span class="zine-topic-symbol symbol-red">
-
-                            ✚
-
-                        </span>
+                        <span class="zine-topic-symbol symbol-red">✚</span>
 
                         <h3>Healthcare &amp; Humanity</h3>
 
                         <p>
-
                             Nursing, patient advocacy, accessibility
                             and the human experience of healthcare.
-
                         </p>
 
                     </article>
-
-                    <!-- TECHNOLOGY -->
 
                     <article class="journal-topic">
 
                         <span class="journal-topic-number">02</span>
-
-                        <span class="zine-topic-symbol symbol-blue">
-
-                            ⌘
-
-                        </span>
+                        <span class="zine-topic-symbol symbol-blue">⌘</span>
 
                         <h3>Technology &amp; Innovation</h3>
 
                         <p>
-
                             Artificial intelligence, digital healthcare,
                             building applications and exploring
                             new possibilities.
-
                         </p>
 
                     </article>
-
-                    <!-- MOTHERHOOD -->
 
                     <article class="journal-topic">
 
                         <span class="journal-topic-number">03</span>
-
-                        <span class="zine-topic-symbol symbol-purple">
-
-                            ♥
-
-                        </span>
+                        <span class="zine-topic-symbol symbol-purple">♥</span>
 
                         <h3>Life &amp; Motherhood</h3>
 
                         <p>
-
                             Parenting, independence, different abilities
                             and learning from everyday life.
-
                         </p>
 
                     </article>
-
-                    <!-- ART -->
 
                     <article class="journal-topic">
 
                         <span class="journal-topic-number">04</span>
-
-                        <span class="zine-topic-symbol symbol-yellow">
-
-                            ✳
-
-                        </span>
+                        <span class="zine-topic-symbol symbol-yellow">✳</span>
 
                         <h3>Art &amp; Creativity</h3>
 
                         <p>
-
                             Design, photography, poetry, visual
                             storytelling and the joy of making things.
-
                         </p>
 
                     </article>
-
-                    <!-- GAMING -->
 
                     <article class="journal-topic">
 
                         <span class="journal-topic-number">05</span>
-
-                        <span class="zine-topic-symbol symbol-blue">
-
-                            ◆
-
-                        </span>
+                        <span class="zine-topic-symbol symbol-blue">◆</span>
 
                         <h3>Gaming &amp; Culture</h3>
 
                         <p>
-
                             Video games, storytelling, entertainment
                             and the worlds we love exploring.
-
                         </p>
 
                     </article>
-
-                    <!-- DETROIT -->
 
                     <article class="journal-topic">
 
                         <span class="journal-topic-number">06</span>
-
-                        <span class="zine-topic-symbol symbol-red">
-
-                            ✦
-
-                        </span>
+                        <span class="zine-topic-symbol symbol-red">✦</span>
 
                         <h3>Detroit &amp; Beyond</h3>
 
                         <p>
-
                             Sports, music, food, local culture and
                             discoveries close to home or far away.
-
                         </p>
 
                     </article>
-
-                    <!-- LESSONS -->
 
                     <article class="journal-topic">
 
                         <span class="journal-topic-number">07</span>
-
-                        <span class="zine-topic-symbol symbol-green">
-
-                            ?
-
-                        </span>
+                        <span class="zine-topic-symbol symbol-green">?</span>
 
                         <h3>Lessons &amp; Discoveries</h3>
 
                         <p>
-
                             Professional growth, unexpected lessons
                             and things worth learning.
-
                         </p>
 
                     </article>
 
-                    <!-- THE UNEXPECTED -->
-
                     <article class="journal-topic">
 
                         <span class="journal-topic-number">08</span>
-
-                        <span class="zine-topic-symbol symbol-yellow">
-
-                            ϟ
-
-                        </span>
+                        <span class="zine-topic-symbol symbol-yellow">ϟ</span>
 
                         <h3>Whatever Comes Next</h3>
 
                         <p>
-
                             The ideas that don't quite fit
                             anywhere else.
-
                         </p>
 
                     </article>
@@ -1149,22 +983,16 @@
 
             </section>
 
-            <!-- =================================
-                 JOURNAL FOOTER
-                 ================================= -->
+            <!-- JOURNAL FOOTER -->
 
             <footer class="journal-footer">
 
                 <span>
-
                     © 2026 REBECCA DEARRY · THE JOURNAL
-
                 </span>
 
                 <a href="#journal-main">
-
                     Return to top ↑
-
                 </a>
 
             </footer>
@@ -1173,9 +1001,7 @@
 
     </main>
 
-    <!-- =========================================
-         CLOUDFLARE WEB ANALYTICS
-         ========================================= -->
+    <!-- CLOUDFLARE WEB ANALYTICS -->
 
     <script
         type="module"
