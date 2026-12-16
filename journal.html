@@ -1,4 +1,4 @@
-
+﻿
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>The Journal | Rebecca Dearry</title>
-
     <meta name="description" content="Notes from an incurably curious mind. Life outside the lines.">
 
     <link rel="stylesheet" href="css/style.css">
@@ -16,9 +15,6 @@
     <script src="js/journal.js" defer></script>
 
     <style>
-
-        /* FEATURED JOURNAL ENTRY */
-
         .journal-feature-image.full-feature-image {
             background: #181818;
             aspect-ratio: auto;
@@ -29,6 +25,7 @@
             display: block;
             width: 100%;
             height: auto;
+            max-height: 1000px;
             aspect-ratio: auto;
             object-fit: contain;
         }
@@ -39,22 +36,16 @@
             font-family: "Courier New", monospace;
             font-size: 11px;
             font-weight: bold;
-            letter-spacing: 0.12em;
-            color: var(--j-red, #bd424a);
+            letter-spacing: .12em;
+            color: #e83c82;
         }
-
-        /* VISUAL ARCHIVE */
 
         .journal-archive-grid {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 28px;
             margin-top: 40px;
             margin-bottom: 35px;
-        }
-
-        .journal-archive-grid:has(> .journal-archive-card:nth-child(2):last-child) {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .journal-archive-card {
@@ -65,16 +56,13 @@
             overflow: hidden;
             isolation: isolate;
             color: inherit;
-            background: rgba(128, 128, 128, 0.045);
-            border: 1px solid var(--j-border, #777777);
+            background: rgba(128,128,128,.045);
+            border: 1px solid var(--j-border, #777);
             text-decoration: none !important;
-            transition:
-                transform 0.35s ease,
-                border-color 0.35s ease,
-                box-shadow 0.35s ease;
+            transition: transform .35s ease,
+                        border-color .35s ease,
+                        box-shadow .35s ease;
         }
-
-        /* ORIGINAL JOURNAL ARTWORK */
 
         .journal-archive-artwork {
             position: relative;
@@ -82,7 +70,7 @@
             aspect-ratio: 1 / 1;
             overflow: hidden;
             background: #d8cfc1;
-            border-bottom: 1px solid var(--j-border, #777777);
+            border-bottom: 1px solid var(--j-border, #777);
         }
 
         .journal-archive-artwork img {
@@ -91,7 +79,7 @@
             height: 100%;
             object-fit: contain;
             object-position: center;
-            transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.3, 1);
+            transition: transform .65s ease;
         }
 
         .archive-cover-label {
@@ -101,12 +89,10 @@
             z-index: 2;
             padding: 9px 13px;
             background: #3153bf;
-            color: #ffffff;
-            font-family: "Courier New", monospace;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.22);
+            color: #fff;
+            font: 700 11px "Courier New", monospace;
+            letter-spacing: .12em;
+            box-shadow: 3px 3px 0 rgba(0,0,0,.22);
         }
 
         .archive-latest-label {
@@ -115,15 +101,11 @@
             right: 16px;
             z-index: 2;
             padding: 9px 12px;
-            background: #bd424a;
-            color: #ffffff;
-            font-family: "Courier New", monospace;
-            font-size: 10px;
-            font-weight: bold;
-            letter-spacing: 0.1em;
+            background: #ef3d85;
+            color: #161616;
+            font: 700 10px "Courier New", monospace;
+            letter-spacing: .1em;
         }
-
-        /* ARCHIVE CARD CONTENT */
 
         .journal-archive-card-content {
             display: flex;
@@ -142,31 +124,22 @@
 
         .archive-card-number {
             color: var(--j-blue, #4967d0);
-            font-family: Arial, sans-serif;
-            font-size: clamp(38px, 5vw, 58px);
-            font-weight: 900;
-            line-height: 1;
-            letter-spacing: -0.065em;
+            font: 900 clamp(38px, 5vw, 58px)/1 Arial, sans-serif;
+            letter-spacing: -.065em;
         }
 
         .archive-card-meta {
             text-align: right;
-            font-family: "Courier New", monospace;
-            font-size: 10px;
-            line-height: 1.7;
-            font-weight: 600;
-            letter-spacing: 0.06em;
-            color: inherit;
-            opacity: 0.8;
+            font: 600 10px/1.7 "Courier New", monospace;
+            letter-spacing: .06em;
+            opacity: .8;
         }
 
         .archive-card-category {
             margin: 0 0 12px;
             color: var(--j-red, #bd424a);
-            font-family: "Courier New", monospace;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
+            font: 700 11px "Courier New", monospace;
+            letter-spacing: .12em;
             text-transform: uppercase;
         }
 
@@ -175,7 +148,7 @@
             font-family: inherit;
             font-size: clamp(25px, 3vw, 40px);
             font-weight: 800;
-            letter-spacing: -0.045em;
+            letter-spacing: -.045em;
             line-height: 1.1;
             color: inherit;
             overflow-wrap: break-word;
@@ -187,15 +160,10 @@
 
         .archive-card-description {
             margin: 0 0 26px;
-            font-family: Georgia, serif;
-            font-size: 17px;
-            font-style: italic;
-            line-height: 1.65;
+            font: italic 17px/1.65 Georgia, serif;
             color: inherit;
-            opacity: 0.9;
+            opacity: .9;
         }
-
-        /* ARCHIVE CARD FOOTER */
 
         .archive-card-footer {
             display: flex;
@@ -204,15 +172,12 @@
             gap: 15px;
             margin-top: auto;
             padding-top: 19px;
-            border-top: 1px solid var(--j-border, #777777);
+            border-top: 1px solid var(--j-border, #777);
         }
 
         .archive-read-label {
-            font-family: "Courier New", monospace;
-            font-size: 11px;
-            font-weight: bold;
-            letter-spacing: 0.1em;
-            color: inherit;
+            font: 700 11px "Courier New", monospace;
+            letter-spacing: .1em;
         }
 
         .archive-card-arrow {
@@ -226,20 +191,26 @@
             border: 1px solid currentColor;
             font-size: 23px;
             line-height: 1;
-            transition:
-                transform 0.3s ease,
-                color 0.3s ease,
-                background 0.3s ease;
+            transition: transform .3s ease,
+                        color .3s ease,
+                        background .3s ease;
         }
 
-        /* INTERACTIVE EFFECTS */
+        .journal-archive-card.entry-004 .archive-card-number,
+        .journal-archive-card.entry-004 .archive-card-title span {
+            color: #e83c82;
+        }
+
+        .journal-archive-card.entry-004 .archive-cover-label {
+            background: #f3d449;
+            color: #171717;
+        }
 
         @media (hover: hover) and (pointer: fine) {
-
             .journal-archive-card:hover {
                 transform: translateY(-6px);
-                border-color: #bd424a;
-                box-shadow: 0 16px 35px rgba(0, 0, 0, 0.17);
+                border-color: #e83c82;
+                box-shadow: 0 16px 35px rgba(0,0,0,.17);
                 color: inherit;
             }
 
@@ -248,12 +219,11 @@
             }
 
             .journal-archive-card:hover .archive-card-arrow {
-                background: #bd424a;
-                border-color: #bd424a;
-                color: #ffffff;
-                transform: translate(2px, -2px);
+                background: #e83c82;
+                border-color: #e83c82;
+                color: #fff;
+                transform: translate(2px,-2px);
             }
-
         }
 
         .journal-archive-card:focus-visible {
@@ -261,27 +231,18 @@
             outline-offset: 5px;
         }
 
-        /* TABLET */
-
         @media (max-width: 1050px) {
-
             .journal-archive-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
                 gap: 22px;
             }
 
             .journal-archive-card-content {
                 padding: 22px;
             }
-
         }
 
-        /* MOBILE */
-
         @media (max-width: 650px) {
-
-            .journal-archive-grid,
-            .journal-archive-grid:has(> .journal-archive-card:nth-child(2):last-child) {
+            .journal-archive-grid {
                 grid-template-columns: minmax(0, 1fr);
                 gap: 28px;
                 margin-top: 28px;
@@ -289,10 +250,6 @@
 
             .journal-archive-card-content {
                 padding: 22px 20px;
-            }
-
-            .journal-archive-artwork {
-                aspect-ratio: 1 / 1;
             }
 
             .archive-card-number {
@@ -316,38 +273,26 @@
                 top: 12px;
                 right: 12px;
             }
-
         }
 
-        /* ACCESSIBILITY */
-
         @media (prefers-reduced-motion: reduce) {
-
             .journal-archive-card,
             .journal-archive-artwork img,
             .archive-card-arrow {
                 transition: none !important;
                 transform: none !important;
             }
-
         }
-
     </style>
-
 </head>
 
 <body class="journal-body">
 
-    <!-- MAIN WEBSITE NAVIGATION -->
-
     <header>
-
         <a class="logo"
            href="index.html"
-           aria-label="Rebecca Dearry, RN — Home">
-
+           aria-label="Rebecca Dearry, RN - Home">
             Rebecca Dearry <span>/ RN</span>
-
         </a>
 
         <button id="menu-toggle"
@@ -355,62 +300,45 @@
                 aria-controls="main-nav"
                 aria-expanded="false"
                 aria-label="Open navigation">
-
             <span class="menu-icon" aria-hidden="true">
                 <span></span>
                 <span></span>
                 <span></span>
             </span>
-
         </button>
 
         <nav id="main-nav" aria-label="Main navigation">
-
             <a href="index.html">Home</a>
             <a href="about.html">About</a>
             <a href="vision.html">Vision</a>
             <a href="projects.html">Projects</a>
-
-            <a href="journal.html"
-               class="active"
-               aria-current="page">
-                Journal
-            </a>
-
+            <a href="journal.html" class="active" aria-current="page">Journal</a>
             <a href="resume.html">Résumé</a>
             <a href="contact.html">Contact</a>
-
         </nav>
 
         <button id="theme-toggle"
                 type="button"
-                aria-label="Switch to light mode"
-                title="Switch to light mode">
+                aria-label="Switch theme"
+                title="Switch theme">
             ☀
         </button>
-
     </header>
 
     <main class="journal-page" id="journal-main">
-
         <div class="journal-shell">
 
-            <!-- PUBLICATION MASTHEAD -->
-
             <div class="zine-masthead">
-
-                <span>ϟ BECKY DEARRY</span>
+                <span>&#x03DF; BECKY DEARRY</span>
                 <span>AN INDEPENDENT PUBLICATION</span>
                 <span>VOL. 01 / 2026</span>
-
             </div>
 
-            <!-- ORIGINAL JOURNAL COVER -->
+            <!-- JOURNAL COVER -->
 
             <section class="journal-cover">
 
                 <div class="zine-cover-art" aria-hidden="true">
-
                     <div class="zine-circle-outline"></div>
                     <div class="zine-blue-circle"></div>
                     <div class="zine-red-slash"></div>
@@ -418,42 +346,32 @@
                     <div class="zine-grid"></div>
 
                     <svg class="zine-bolt" viewBox="0 0 70 90">
-
-                        <path
-                            d="M46 3 L5 48 L30 51 L15 86 L65 35 L39 31 Z"
-                            fill="#3153bf"
-                            stroke="#bd424a"
-                            stroke-width="3"
-                        />
-
-                        <path
-                            d="M49 1 L42 29 L67 33"
-                            fill="none"
-                            stroke="#e8e5db"
-                            stroke-width="2"
-                        />
-
+                        <path d="M46 3 L5 48 L30 51 L15 86 L65 35 L39 31 Z"
+                              fill="#3153bf"
+                              stroke="#bd424a"
+                              stroke-width="3"/>
+                        <path d="M49 1 L42 29 L67 33"
+                              fill="none"
+                              stroke="#e8e5db"
+                              stroke-width="2"/>
                     </svg>
 
-                    <div class="zine-small-bolt">ϟ</div>
+                    <div class="zine-small-bolt">&#x03DF;</div>
 
                     <div class="zine-sticker">
                         <span>STAY</span>
                         <strong>CURIOUS.</strong>
-                        <i>ϟ</i>
+                        <i>&#x03DF;</i>
                     </div>
-
                 </div>
 
                 <div class="journal-cover-content">
-
                     <p class="journal-cover-kicker">
                         NOTES FROM AN INCURABLY CURIOUS MIND
                     </p>
 
                     <h1 class="journal-cover-title">
-                        THE<br>
-                        JOURNAL<span>.</span>
+                        THE<br>JOURNAL<span>.</span>
                     </h1>
 
                     <p class="journal-cover-subtitle">
@@ -461,24 +379,20 @@
                     </p>
 
                     <p class="journal-cover-description">
-                        An ongoing collection of thoughts,
-                        discoveries, experiments and things I find
-                        interesting. Because life rarely fits
-                        neatly into a single category.
+                        An ongoing collection of thoughts, discoveries,
+                        experiments and things I find interesting.
+                        Because life rarely fits neatly into a single category.
                     </p>
 
                     <p class="journal-cover-footer">
                         THINK. CREATE. QUESTION. REPEAT.
                     </p>
-
                 </div>
-
             </section>
 
-            <!-- 01. LATEST JOURNAL ENTRY -->
+            <!-- LATEST ENTRY -->
 
-            <section class="journal-featured journal-reveal"
-                     id="latest-entry">
+            <section class="journal-featured journal-reveal" id="latest-entry">
 
                 <div class="journal-section-label">
                     <span class="zine-section-number">01</span>
@@ -486,92 +400,81 @@
                 </div>
 
                 <div class="journal-featured-heading">
-
                     <h2>Fresh off the press<span>.</span></h2>
-
                     <span class="journal-entry-index">
-                        VOL. 01 / ENTRY 003
+                        VOL. 01 / ENTRY 004
                     </span>
-
                 </div>
 
                 <article class="journal-feature-card">
 
                     <a class="journal-feature-image full-feature-image"
-                       href="journal-003.html"
-                       aria-label="Read Not Everything Needs to Be Gamified">
+                       href="journal-004.html"
+                       aria-label="Read Treat Yo' Self: Remember What You're Working For">
 
                         <img
-                            src="images/journal/not-everything-needs-to-be-gamified.png"
-                            alt="Not Everything Needs to Be Gamified — pink and black punk-zine artwork featuring Rebecca gaming alongside healthcare and caregiving imagery."
-                            loading="lazy">
+                            src="images/treat-yo-self-life-outside-the-laptop.png"
+                            alt="Treat Yo' Self - Entry 004 punk-zine collage featuring Detroit sports, restaurant photographs and memories."
+                            fetchpriority="high"
+                            decoding="async">
 
-                        <span class="zine-image-label">
-                            ENTRY 003
-                        </span>
-
+                        <span class="zine-image-label">ENTRY 004</span>
                     </a>
 
                     <div class="journal-feature-content">
 
                         <span class="journal-newest-marker">
-                            ✦ NEW JOURNAL ENTRY
+                            &#x2726; NEW JOURNAL ENTRY
                         </span>
 
                         <p class="journal-entry-meta">
-                            DECEMBER 11, 2026 · 7 MIN READ
+                            DECEMBER 16, 2026 &middot; 6 MIN READ
                         </p>
 
                         <p class="journal-entry-category">
-                            HEALTHCARE &amp; TECHNOLOGY
+                            PERSONAL EDITORIAL
                         </p>
 
                         <h3>
-                            <a href="journal-003.html">
-                                Not Everything Needs to Be Gamified<span>.</span>
+                            <a href="journal-004.html">
+                                Treat Yo' Self: Remember What You're Working For<span>.</span>
                             </a>
                         </h3>
 
                         <p class="journal-feature-subtitle">
-                            On healthcare technology, meaningful patient engagement,
-                            and knowing when less is more.
+                            On ambition, work ethic, burnout, and making
+                            room for the life you're building.
                         </p>
 
                         <p class="journal-feature-excerpt">
-                            The first person I tried to motivate through gamification was myself.
-                            I've loved gaming for a long time. During heavy stretches of life,
-                            games have been one of my biggest stress relievers—a space where
-                            I could step away from real-world pressure.
+                            Somewhere between being ambitious, having
+                            responsibilities, building projects, raising
+                            a family, and trying to keep up with everyday
+                            life, it's surprisingly easy to forget that
+                            we're supposed to enjoy ourselves along the way.
                         </p>
 
                         <p class="journal-feature-author">
                             BY REBECCA DEARRY, RN
                         </p>
 
-                        <a class="journal-read-button"
-                           href="journal-003.html">
-
-                            Read the full entry <span>↗</span>
-
+                        <a class="journal-read-button" href="journal-004.html">
+                            Read the full entry <span>&rarr;</span>
                         </a>
 
                         <div class="journal-entry-tags">
-                            <span>Healthcare Technology</span>
-                            <span>Gamification</span>
-                            <span>Accessibility</span>
-                            <span>Caregiving</span>
-                            <span>Patient Engagement</span>
-                            <span>Human-Centered Design</span>
+                            <span>Work Ethic</span>
+                            <span>Burnout</span>
+                            <span>Work-Life Balance</span>
+                            <span>Detroit</span>
+                            <span>Personal Editorial</span>
                         </div>
 
                     </div>
-
                 </article>
-
             </section>
 
-            <!-- 02. THE VISUAL JOURNAL ARCHIVE -->
-            <!-- Newest entries first. Entry numbers are permanent. -->
+            <!-- JOURNAL ARCHIVE -->
 
             <section class="journal-archive journal-reveal">
 
@@ -584,50 +487,81 @@
 
                 <p class="zine-section-description">
                     Every entry tells a different story.
-                    An ongoing collection of thoughts,
-                    discoveries and things worth exploring.
+                    An ongoing collection of thoughts, discoveries
+                    and things worth exploring.
                 </p>
 
                 <div class="journal-archive-grid">
 
-                    <!-- ENTRY 003 -->
+                    <!-- ENTRY 004 -->
 
-                    <a class="journal-archive-card"
-                       href="journal-003.html">
+                    <a class="journal-archive-card entry-004"
+                       href="journal-004.html">
 
                         <div class="journal-archive-artwork">
 
                             <img
-                                src="images/journal/not-everything-needs-to-be-gamified.png"
-                                alt="Not Everything Needs to Be Gamified — original pink and black punk-zine cover artwork."
-                                loading="lazy">
+                                src="images/treat-yo-self-life-outside-the-laptop.png"
+                                alt="Treat Yo' Self - original Entry 004 cover artwork."
+                                loading="lazy"
+                                decoding="async">
 
-                            <span class="archive-cover-label">
-                                ENTRY 003
-                            </span>
-
-                            <span class="archive-latest-label">
-                                LATEST
-                            </span>
-
+                            <span class="archive-cover-label">ENTRY 004</span>
+                            <span class="archive-latest-label">LATEST</span>
                         </div>
 
                         <div class="journal-archive-card-content">
 
                             <div class="archive-card-topline">
-
-                                <span class="archive-card-number">
-                                    003
-                                </span>
-
+                                <span class="archive-card-number">004</span>
                                 <div class="archive-card-meta">
-                                    <time datetime="2026-12-11">
-                                        DECEMBER 11, 2026
-                                    </time>
-                                    <br>
-                                    7 MIN READ
+                                    <time datetime="2026-12-16">DECEMBER 16, 2026</time>
+                                    <br>6 MIN READ
                                 </div>
+                            </div>
 
+                            <p class="archive-card-category">
+                                Personal Editorial
+                            </p>
+
+                            <h3 class="archive-card-title">
+                                Treat Yo' Self: Remember What You're Working For<span>.</span>
+                            </h3>
+
+                            <p class="archive-card-description">
+                                On ambition, work ethic, burnout, and
+                                making room for the life you're building.
+                            </p>
+
+                            <div class="archive-card-footer">
+                                <span class="archive-read-label">READ THE ENTRY</span>
+                                <span class="archive-card-arrow" aria-hidden="true">&rarr;</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <!-- ENTRY 003 -->
+
+                    <a class="journal-archive-card" href="journal-003.html">
+
+                        <div class="journal-archive-artwork">
+
+                            <img
+                                src="images/journal/not-everything-needs-to-be-gamified.png"
+                                alt="Not Everything Needs to Be Gamified - original Entry 003 artwork."
+                                loading="lazy">
+
+                            <span class="archive-cover-label">ENTRY 003</span>
+                        </div>
+
+                        <div class="journal-archive-card-content">
+
+                            <div class="archive-card-topline">
+                                <span class="archive-card-number">003</span>
+                                <div class="archive-card-meta">
+                                    <time datetime="2026-12-11">DECEMBER 11, 2026</time>
+                                    <br>7 MIN READ
+                                </div>
                             </div>
 
                             <p class="archive-card-category">
@@ -644,59 +578,34 @@
                             </p>
 
                             <div class="archive-card-footer">
-
-                                <span class="archive-read-label">
-                                    READ THE ENTRY
-                                </span>
-
-                                <span class="archive-card-arrow"
-                                      aria-hidden="true">
-                                    ↗
-                                </span>
-
+                                <span class="archive-read-label">READ THE ENTRY</span>
+                                <span class="archive-card-arrow" aria-hidden="true">&rarr;</span>
                             </div>
-
                         </div>
-
                     </a>
 
                     <!-- ENTRY 002 -->
 
-                    <a class="journal-archive-card"
-                       href="journal-002.html">
+                    <a class="journal-archive-card" href="journal-002.html">
 
                         <div class="journal-archive-artwork">
 
                             <img
                                 src="images/journal/in-defense-of-failure.png"
-                                alt="In Defense of Failure — original vintage editorial artwork."
+                                alt="In Defense of Failure - original Entry 002 artwork."
                                 loading="lazy">
 
-                            <span class="archive-cover-label">
-                                ENTRY 002
-                            </span>
-
+                            <span class="archive-cover-label">ENTRY 002</span>
                         </div>
 
                         <div class="journal-archive-card-content">
 
                             <div class="archive-card-topline">
-
-                                <span class="archive-card-number">
-                                    002
-                                </span>
-
+                                <span class="archive-card-number">002</span>
                                 <div class="archive-card-meta">
-
-                                    <time datetime="2026-12-10">
-                                        DECEMBER 10, 2026
-                                    </time>
-
-                                    <br>
-                                    6 MIN READ
-
+                                    <time datetime="2026-12-10">DECEMBER 10, 2026</time>
+                                    <br>6 MIN READ
                                 </div>
-
                             </div>
 
                             <p class="archive-card-category">
@@ -713,54 +622,34 @@
                             </p>
 
                             <div class="archive-card-footer">
-
-                                <span class="archive-read-label">
-                                    READ THE ENTRY
-                                </span>
-
-                                <span class="archive-card-arrow"
-                                      aria-hidden="true">
-                                    ↗
-                                </span>
-
+                                <span class="archive-read-label">READ THE ENTRY</span>
+                                <span class="archive-card-arrow" aria-hidden="true">&rarr;</span>
                             </div>
-
                         </div>
-
                     </a>
 
                     <!-- ENTRY 001 -->
 
-                    <a class="journal-archive-card"
-                       href="journal-001.html">
+                    <a class="journal-archive-card" href="journal-001.html">
 
                         <div class="journal-archive-artwork">
 
                             <img
                                 src="images/journal-001-more-than-one-thing.png"
-                                alt="More Than One Thing — original artwork for Journal Entry 001."
+                                alt="More Than One Thing - original Entry 001 artwork."
                                 loading="lazy">
 
-                            <span class="archive-cover-label">
-                                ENTRY 001
-                            </span>
-
+                            <span class="archive-cover-label">ENTRY 001</span>
                         </div>
 
                         <div class="journal-archive-card-content">
 
                             <div class="archive-card-topline">
-
-                                <span class="archive-card-number">
-                                    001
-                                </span>
-
+                                <span class="archive-card-number">001</span>
                                 <div class="archive-card-meta">
                                     DECEMBER 2026
-                                    <br>
-                                    THE FIRST ENTRY
+                                    <br>THE FIRST ENTRY
                                 </div>
-
                             </div>
 
                             <p class="archive-card-category">
@@ -777,20 +666,10 @@
                             </p>
 
                             <div class="archive-card-footer">
-
-                                <span class="archive-read-label">
-                                    READ THE ENTRY
-                                </span>
-
-                                <span class="archive-card-arrow"
-                                      aria-hidden="true">
-                                    ↗
-                                </span>
-
+                                <span class="archive-read-label">READ THE ENTRY</span>
+                                <span class="archive-card-arrow" aria-hidden="true">&rarr;</span>
                             </div>
-
                         </div>
-
                     </a>
 
                 </div>
@@ -803,7 +682,7 @@
 
             </section>
 
-            <!-- 03. FROM THE EDITOR -->
+            <!-- FROM THE EDITOR -->
 
             <section class="journal-editor journal-reveal">
 
@@ -814,41 +693,34 @@
 
                 <div class="journal-editorial-intro">
 
-                    <h2>
-                        More than one<br>
-                        thing<span>.</span>
-                    </h2>
+                    <h2>More than one<br>thing<span>.</span></h2>
 
                     <p>
-                        I am a nurse, a mother, a creator,
-                        a gamer, a lifelong learner and someone
-                        who rarely stops asking questions.
+                        I am a nurse, a mother, a creator, a gamer,
+                        a lifelong learner and someone who rarely
+                        stops asking questions.
                     </p>
 
                     <p>
-                        This journal is a place for those
-                        different interests to coexist.
-                        Somewhere between professional curiosity,
-                        creative experimentation and the things
-                        that make life interesting.
+                        This journal is a place for those different
+                        interests to coexist. Somewhere between
+                        professional curiosity, creative experimentation
+                        and the things that make life interesting.
                     </p>
 
                     <p>
-                        No narrow niche. No perfectly curated
-                        identity. Just an ongoing exploration
-                        of the things that make me think,
-                        question, create and learn.
+                        No narrow niche. No perfectly curated identity.
+                        Just an ongoing exploration of the things
+                        that make me think, question, create and learn.
                     </p>
 
                     <div class="journal-editor-signature">
-                        Becky <span>ϟ</span>
+                        Becky <span>&#x03DF;</span>
                     </div>
-
                 </div>
-
             </section>
 
-            <!-- 04. THE SUBJECT MATTER -->
+            <!-- SUBJECT MATTER -->
 
             <section class="journal-topics journal-reveal">
 
@@ -860,153 +732,104 @@
                 <h2>A little bit of everything<span>.</span></h2>
 
                 <p class="zine-section-description">
-                    An evolving collection of interests,
-                    ideas and conversations.
+                    An evolving collection of interests, ideas and conversations.
                 </p>
 
                 <div class="journal-topic-grid">
 
                     <article class="journal-topic">
-
                         <span class="journal-topic-number">01</span>
                         <span class="zine-topic-symbol symbol-red">✚</span>
-
                         <h3>Healthcare &amp; Humanity</h3>
-
                         <p>
                             Nursing, patient advocacy, accessibility
                             and the human experience of healthcare.
                         </p>
-
                     </article>
 
                     <article class="journal-topic">
-
                         <span class="journal-topic-number">02</span>
                         <span class="zine-topic-symbol symbol-blue">⌘</span>
-
                         <h3>Technology &amp; Innovation</h3>
-
                         <p>
                             Artificial intelligence, digital healthcare,
-                            building applications and exploring
-                            new possibilities.
+                            building applications and exploring new possibilities.
                         </p>
-
                     </article>
 
                     <article class="journal-topic">
-
                         <span class="journal-topic-number">03</span>
                         <span class="zine-topic-symbol symbol-purple">♥</span>
-
                         <h3>Life &amp; Motherhood</h3>
-
                         <p>
                             Parenting, independence, different abilities
                             and learning from everyday life.
                         </p>
-
                     </article>
 
                     <article class="journal-topic">
-
                         <span class="journal-topic-number">04</span>
                         <span class="zine-topic-symbol symbol-yellow">✳</span>
-
                         <h3>Art &amp; Creativity</h3>
-
                         <p>
-                            Design, photography, poetry, visual
-                            storytelling and the joy of making things.
+                            Design, photography, poetry, visual storytelling
+                            and the joy of making things.
                         </p>
-
                     </article>
 
                     <article class="journal-topic">
-
                         <span class="journal-topic-number">05</span>
                         <span class="zine-topic-symbol symbol-blue">◆</span>
-
                         <h3>Gaming &amp; Culture</h3>
-
                         <p>
                             Video games, storytelling, entertainment
                             and the worlds we love exploring.
                         </p>
-
                     </article>
 
                     <article class="journal-topic">
-
                         <span class="journal-topic-number">06</span>
                         <span class="zine-topic-symbol symbol-red">✦</span>
-
                         <h3>Detroit &amp; Beyond</h3>
-
                         <p>
                             Sports, music, food, local culture and
                             discoveries close to home or far away.
                         </p>
-
                     </article>
 
                     <article class="journal-topic">
-
                         <span class="journal-topic-number">07</span>
                         <span class="zine-topic-symbol symbol-green">?</span>
-
                         <h3>Lessons &amp; Discoveries</h3>
-
                         <p>
                             Professional growth, unexpected lessons
                             and things worth learning.
                         </p>
-
                     </article>
 
                     <article class="journal-topic">
-
                         <span class="journal-topic-number">08</span>
-                        <span class="zine-topic-symbol symbol-yellow">ϟ</span>
-
+                        <span class="zine-topic-symbol symbol-yellow">&#x03DF;</span>
                         <h3>Whatever Comes Next</h3>
-
                         <p>
-                            The ideas that don't quite fit
-                            anywhere else.
+                            The ideas that don't quite fit anywhere else.
                         </p>
-
                     </article>
 
                 </div>
-
             </section>
 
-            <!-- JOURNAL FOOTER -->
-
             <footer class="journal-footer">
-
-                <span>
-                    © 2026 REBECCA DEARRY · THE JOURNAL
-                </span>
-
-                <a href="#journal-main">
-                    Return to top ↑
-                </a>
-
+                <span>&copy; 2026 REBECCA DEARRY - THE JOURNAL</span>
+                <a href="#journal-main">Return to top &uarr;</a>
             </footer>
 
         </div>
-
     </main>
 
-    <!-- CLOUDFLARE WEB ANALYTICS -->
-
-    <script
-        type="module"
-        src="https://static.cloudflareinsights.com/beacon.min.js"
-        data-cf-beacon='{"token":"5d217c2c19114db9856373a0dcaa0ede"}'>
+    <script type="module"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token":"5d217c2c19114db9856373a0dcaa0ede"}'>
     </script>
 
 </body>
