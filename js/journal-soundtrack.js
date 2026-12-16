@@ -51,7 +51,7 @@
     /* IDENTIFY THE CURRENT ENTRY */
 
     const match = window.location.pathname.match(
-        /journal-(\d+)\.html$/i
+        /journal-(\d+)(?:\.html)?\/?$/i
     );
 
     if (!match) return;
