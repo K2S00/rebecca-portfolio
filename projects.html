@@ -1,4 +1,6 @@
-!DOCTYPE html>
+Becky <rdearry@gmail.com>	Tue, Dec 15, 2026 at 11:44 PM
+To: rdearry@gmail.com
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -34,6 +36,15 @@
         .p-project-rights a { color: inherit; text-decoration: underline; }
         @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
         @media (max-width: 600px) { .p-release-log { padding: .85rem; } }
+        .p-workspace-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0; }
+        .p-workspace-grid > div { border: 1px solid color-mix(in srgb, currentColor 22%, transparent); border-radius: 9px; padding: .9rem 1rem; }
+        .p-workspace-grid strong { display: block; margin-bottom: .25rem; }
+        .p-workspace-grid p { margin: 0; font-size: .9rem; }
+        .p-workspace-destinations { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0 1rem; }
+        .p-workspace-destinations span { border: 1px solid color-mix(in srgb, currentColor 24%, transparent); border-radius: 999px; padding: .35rem .7rem; font-size: .82rem; }
+        .p-development-note { margin: 1rem 0; padding: 1rem 1.1rem; border-left: 3px solid currentColor; background: color-mix(in srgb, currentColor 5%, transparent); }
+        @media (max-width: 600px) { .p-workspace-grid { grid-template-columns: 1fr; } }
+
     </style>
 </head>
 
@@ -102,6 +113,12 @@
             <!-- Publication log: add future dated entries newest first. -->
             <section class="p-release-log" id="project-updates" aria-labelledby="release-title">
                 <h2 id="release-title">What's new / Project log</h2>
+                <a class="p-release-row" href="#juniper">
+                    <span><time datetime="2026-12-15">December 15, 2026 · New career workspace</time><strong>Juniper / CLEO</strong><small>A more complete, personalized career-management workspace, evolved from PINO.</small></span><span aria-hidden="true">↓</span>
+                </a>
+                <a class="p-release-row" href="#moonfield">
+                    <span><time datetime="2026-12-15">December 15, 2026 · Interface update</time><strong>Moonfield Stables</strong><small>Navigation, department dashboards and a clearer banking experience.</small></span><span aria-hidden="true">↓</span>
+                </a>
                 <a class="p-release-row" href="#case-manager-copilot">
                     <span><time datetime="2026-12-11">December 11, 2026 · New project</time><strong>Case Manager Copilot</strong><small>Intelligent resource discovery and clinical workflow support.</small></span><span aria-hidden="true">↓</span>
                 </a>
@@ -250,6 +267,7 @@
         </nav>
         <section class="p-index" aria-labelledby="index-title">
             <h2 class="p-kicker" id="index-title">INDEX OF INVESTIGATIONS</h2>
+            <a href="#juniper"><span>10</span> Juniper / CLEO</a>
             <a href="#chronic-care-companion-2"><span>08</span> Chronic Care Companion 2.0</a>
             <a href="#case-manager-copilot"><span>09</span> Case Manager Copilot</a>
             <a href="#little-companion"><span>01</span> Little Companion</a>
@@ -937,6 +955,139 @@
         </section>
 
         <!-- =============================================
+             PROJECT 10 — JUNIPER / CLEO
+        ============================================== -->
+        <article class="p-project p-featured" id="juniper">
+            <div class="p-project-topline"><span>PROJECT STUDY / 010</span><span>ACTIVE CAREER WORKSPACE</span></div>
+            <p class="p-category">CAREER TECHNOLOGY / PERSONALIZED WORKFLOW</p>
+            <h2>Juniper</h2>
+            <h3 class="p-project-subtitle">CLEO — Career Linkage &amp; Engagement Organizer</h3>
+            <p class="p-tagline">A little progress. Meaningful connections. Your career journey, organized at your pace.</p>
+            <p class="p-status">Active development — primary career-management workspace</p>
+
+            <figure class="p-project-image">
+                <a href="https://juniper-cleo.pages.dev/" target="_blank" rel="noopener noreferrer">
+                    <img src="images/juniper-cleo.png" alt="Juniper career workspace home screen showing CLEO Quick Entry, profile progress, workspace navigation and quick-access actions." loading="lazy">
+                </a>
+                <figcaption>FIG. 010 — Juniper's career workspace, featuring CLEO's guided Quick Entry and profile experience.</figcaption>
+            </figure>
+
+            <p class="p-project-intro">Juniper is the next evolution of my original career-management concept. It brings professional relationships, company research, applications and outreach into one personalized workspace, while giving users room to build a profile and organize their career journey at their own pace.</p>
+
+            <div class="p-tags">
+                <span>Career Management</span><span>Personalization</span><span>Workflow Design</span><span>Local-First Data</span><span>Accessibility</span><span>Iterative Development</span>
+            </div>
+
+            <div class="p-project-actions">
+                <a class="p-button" href="https://juniper-cleo.pages.dev/" target="_blank" rel="noopener noreferrer">Launch Juniper ↗</a>
+                <a class="p-button p-button-outline" href="https://github.com/K2S00/Juniper-CLEO" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
+                <button class="p-button p-button-outline" id="juniper-demo-toggle" type="button" aria-expanded="false" aria-controls="demo-juniper">Interactive demonstration</button>
+            </div>
+            <div class="p-demo" id="demo-juniper" hidden>
+                <p class="p-small">Explore the live workspace below. For the best experience, open Juniper in a separate tab. Use sample information only.</p>
+                <div id="juniper-demo-frame"></div>
+            </div>
+            <script>
+                (() => {
+                    const button = document.getElementById('juniper-demo-toggle');
+                    const panel = document.getElementById('demo-juniper');
+                    const host = document.getElementById('juniper-demo-frame');
+                    if (!button || !panel || !host) return;
+                    button.addEventListener('click', () => {
+                        const opening = panel.hidden;
+                        panel.hidden = !opening;
+                        button.setAttribute('aria-expanded', String(opening));
+                        button.textContent = opening ? 'Close interactive demonstration' : 'Interactive demonstration';
+                        if (opening && !host.firstElementChild) {
+                            const frame = document.createElement('iframe');
+                            frame.src = 'https://juniper-cleo.pages.dev/';
+                            frame.title = 'Juniper interactive demonstration';
+                            frame.loading = 'lazy';
+                            frame.referrerPolicy = 'strict-origin-when-cross-origin';
+                            frame.allow = 'microphone';
+                            frame.style.cssText = 'display:block;width:100%;height:min(78vh,820px);min-height:420px;border:0;';
+                            host.appendChild(frame);
+                        }
+                    });
+                })();
+            </script>
+
+            <p class="p-notice">Proof of concept for career organization. The current version stores records in the user's browser and does not provide secure cloud accounts, cross-device synchronization or a live AI research service. Do not enter highly sensitive personal information.</p>
+
+            <details class="p-case-study">
+                <summary><span>Explore the complete case study</span><span class="p-expand" aria-hidden="true"></span></summary>
+                <div class="p-case-content">
+                    <h3>Origin &amp; Inspiration</h3>
+                    <p>Juniper grew from a practical problem I was experiencing firsthand: managing a career transition involves much more than submitting applications. Researching employers, remembering professional conversations, maintaining relationships, tracking opportunities and following up can quickly become scattered across browser tabs, spreadsheets, notes and email.</p>
+                    <p>My original prototype, PINO, helped me explore how a career companion might make that process more organized and more human. As the concept developed, I wanted a more complete workspace with clearer structure, a more personalized experience and a better way to capture the small details that are easy to lose during a busy job search. Juniper is that next iteration. PINO remains part of the project's history as the original career workspace prototype.</p>
+
+                    <h3>Workspace Architecture</h3>
+                    <p>The workspace is organized around four core areas. Each area has a distinct role, while the records can connect to one another as a user's career activity develops.</p>
+                    <div class="p-workspace-grid">
+                        <div><strong>Rolodex</strong><p>Professional contacts and the relationships behind opportunities. Keep track of people, company connections and relevant notes.</p></div>
+                        <div><strong>Companies</strong><p>Employer information and company research, with connections to people and opportunities.</p></div>
+                        <div><strong>Applications</strong><p>Job opportunities and application progress, organized so users can follow each opportunity through the process.</p></div>
+                        <div><strong>Outreach</strong><p>Professional communication, conversations and follow-up activity, helping important connections continue beyond the first message.</p></div>
+                    </div>
+                    <p>Two additional navigation destinations complete the experience:</p>
+                    <div class="p-workspace-destinations"><span>Overview</span><span>My Profile</span></div>
+                    <p><strong>Overview</strong> provides a central starting point, including opportunity, connection and follow-up counts, recent activity, Quick Entry and shortcuts into common actions. <strong>My Profile</strong> is the user's personal space for background information, preferences, career goals and the discovery experience. These are additional destinations, not extra core workspace areas.</p>
+
+                    <h3>A Profile That Develops Over Time</h3>
+                    <p>Juniper is designed to let users build a useful career profile gradually rather than requiring a long setup before they can begin. Profile completion provides a visible sense of progress, while the editable profile can hold professional background, education, certifications, skills, strengths, interests, industries, target roles, career goals, compensation preferences, work arrangement, schedule and personal boundaries.</p>
+                    <p>The guided discovery experience contains twelve questions and can be paused, skipped and resumed. The questions explore:</p>
+                    <ol>
+                        <li>What makes work feel meaningful?</li>
+                        <li>What do people come to you for?</li>
+                        <li>How do you like to communicate and collaborate?</li>
+                        <li>What kind of work environment suits you?</li>
+                        <li>What kinds of roles interest you?</li>
+                        <li>Which industries interest you?</li>
+                        <li>What does your ideal workday look like?</li>
+                        <li>What are your compensation expectations?</li>
+                        <li>What would make you turn down a job?</li>
+                        <li>How should CLEO communicate for you?</li>
+                        <li>What should CLEO know about you personally?</li>
+                        <li>Anything else you want CLEO to understand?</li>
+                    </ol>
+                    <p>The intention is to make personalization feel like an ongoing conversation. Users can answer what they want, leave other questions for later and revise their information as their goals change.</p>
+
+                    <h3>Quick Entry — Capture the Work as It Happens</h3>
+                    <p>The Overview introduces a simple interaction: “Just tell Cleo what happened.” Instead of forcing every update into a form immediately, a user can describe an event or change in their own words. Juniper's browser-side parsing organizes the details into a proposed update for review.</p>
+                    <p>The user sees the organized information before it is saved. The workflow is deliberately approval-first: <strong>Nothing saves without your approval.</strong> This makes Quick Entry a way to reduce repetitive data entry without silently changing a user's records.</p>
+
+                    <h3>Voice, Character &amp; Personalization</h3>
+                    <p>Voice input is available for supported browsers through their built-in speech-recognition capability. The experience also includes CLEO, a small companion character whose sixteen randomized character animations bring a little personality to the workspace. Four selectable visual themes allow users to change the atmosphere, with the selected theme remembered in the browser.</p>
+                    <p>These details are not intended to turn career management into a game. They are small design choices that make an administrative process feel more approachable and less impersonal.</p>
+
+                    <h3>Development &amp; Technical Approach</h3>
+                    <p>Juniper is an independently developed browser application built with HTML, CSS and JavaScript, published through Cloudflare Pages, with its source maintained in GitHub. The current implementation uses browser local storage for workspace records and preferences. Quick Entry uses local JavaScript logic rather than a connected AI service, and voice input depends on browser support.</p>
+                    <p>This approach made it possible to build and publish a working proof of concept without first creating a server, database or paid infrastructure. It also makes the current limitations important to state clearly: records remain in the browser where they were entered, are not automatically synchronized across devices, and are not protected by production account authentication or a cloud database.</p>
+
+                    <h3>Current Limitations &amp; Responsible Development</h3>
+                    <ul>
+                        <li>Browser-local storage is not a substitute for secure account-based storage or reliable cross-device backup.</li>
+                        <li>Voice input depends on browser and device speech-recognition support.</li>
+                        <li>Quick Entry uses local parsing and requires the user to review and approve the proposed record.</li>
+                        <li>The current version does not provide live AI-powered job research or automated external data verification.</li>
+                        <li>Resume parsing and deeper external service integrations remain future development possibilities, not current capabilities.</li>
+                    </ul>
+                    <p>Before the application could be used for sensitive career records at scale, future development would need to address authentication, secure storage, privacy controls, data portability, synchronization, testing and clear user consent. The public demonstration should be treated as a prototype, not a secure production career platform.</p>
+
+                    <h3>Future Development</h3>
+                    <p>Future work could explore secure individual accounts, synchronized records, richer company and opportunity research, email and calendar connections, resume-assisted profile creation, configurable reminders and more advanced AI-assisted organization. These are directions for investigation, not features represented as complete in the current release.</p>
+                    <p>My goal is to make the career process easier to navigate without reducing it to an automated application machine. Professional relationships, thoughtful communication and a person's own judgment should remain central.</p>
+
+                    <h3>Professional Reflection</h3>
+                    <p>Juniper represents a shift from a single-purpose career companion toward a more structured personal workspace. It also reflects how I approach product development: start with a real problem, build something usable, observe where the workflow becomes difficult, and refine the system without losing sight of the person using it.</p>
+                    <blockquote>A career is more than a list of applications. The relationships, decisions and small steps along the way deserve a place of their own.</blockquote>
+                    <p class="p-notice">Juniper is an independent proof of concept. It has not undergone formal usability, security or outcome validation. Current browser-local storage, browser-dependent voice input and local Quick Entry parsing should not be interpreted as production-grade account security, cloud synchronization or live AI functionality.</p>
+                </div>
+            </details>
+            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
+        </article>
+
+        <!-- =============================================
              PROJECT 04 — PINO
         ============================================== -->
 
@@ -953,15 +1104,14 @@
 
             <h2>PINO</h2>
 
-            <h3 class="p-project-subtitle">Your Career Companion</h3>
+            <h3 class="p-project-subtitle">Original Career Workspace Prototype</h3>
 
             <p class="p-tagline">
-                Using artificial intelligence to make
-                the job search more human.
+                The original experiment in making career management more human.
             </p>
 
             <p class="p-status">
-                Interactive prototype — active development
+                Retired predecessor — preserved as an experimental sandbox
             </p>
 
             <figure class="p-project-image">
@@ -983,10 +1133,7 @@
             </figure>
 
             <p class="p-project-intro">
-                An intelligent career management concept
-                designed to restore meaningful human connection
-                to the recruitment process while reducing
-                repetitive administrative work.
+                PINO was my first career-management prototype: an early exploration of how a digital companion could help organize a job search, support professional outreach and make the recruitment process feel more human. Its ideas and lessons became the foundation for Juniper, the more complete workspace now guiding this project forward.
             </p>
 
             <div class="p-tags">
@@ -1002,7 +1149,7 @@
                    href="https://bitter-heart-b136.rdearry.workers.dev/"
                    target="_blank"
                    rel="noopener noreferrer">
-                    Launch PINO ↗
+                    Open original PINO prototype ↗
                 </a>
 
                 <button class="p-button p-button-outline p-demo-button"
@@ -1183,6 +1330,9 @@
                         formal outcome testing.
                     </p>
 
+                    <h3>Evolution into Juniper</h3>
+                    <p>As the original concept grew, I recognized that the next step was not simply to keep adding features to PINO. It was to build a more complete, personalized workspace with clearly defined areas for professional relationships, companies, applications and outreach. That evolution became <a class="p-text-link" href="#juniper">Juniper</a>.</p>
+                    <p>PINO remains online as the original career workspace prototype and an experimental sandbox. Its place in the development history is intentional: it documents the first version of the idea, the questions it raised and the learning that informed the next application. The original screenshot, link and case-study history remain preserved here.</p>
                 </div>
 
             </details>
@@ -1463,13 +1613,13 @@
                    rel="noopener noreferrer">
 
                     <img src="images/moonfield-stables.webp.png"
-                         alt="Moonfield Stables dashboard showing horse profiles, DNA testing, financial balances and management systems."
+                         alt="Moonfield Stables interface showing horse profiles, breeding and genetics, business management and reorganized navigation."
                          loading="lazy">
 
                 </a>
 
                 <figcaption>
-                    FIG. 005 — Interconnected breeding and business management systems.
+                    FIG. 005 — Interconnected breeding, genetics and business management systems.
                 </figcaption>
 
             </figure>
@@ -1615,6 +1765,19 @@
                         and considering how new features interact
                         with existing systems.
                     </p>
+
+                    <h3>Interface Evolution — December 2026</h3>
+                    <p>As the simulation grew, the interface needed to make its expanding systems easier to navigate without reducing the depth of the game itself. This round of refinement focused on organization, visibility and a clearer path between related management tasks.</p>
+                    <ul>
+                        <li><strong>Primary navigation:</strong> A redesigned left-side navigation shell provides a more consistent starting point, with contextual navigation for the different areas of the simulation.</li>
+                        <li><strong>Breeding access:</strong> Breeding is surfaced in the top navigation so the game's central genetics and breeding workflow is easier to reach.</li>
+                        <li><strong>Restart control:</strong> A visible Restart action makes it easier to begin a new game without hunting through the interface.</li>
+                        <li><strong>Banking organization:</strong> Banking is divided into clearer sub-tabs and collapsible sections, helping separate financial tasks and reduce visual clutter.</li>
+                        <li><strong>Department dashboards:</strong> Department-level views bring related activity together and make it easier to see what is happening within each area.</li>
+                        <li><strong>Needs-attention overview:</strong> The dashboard emphasizes items that may need the player's attention, making the next useful action easier to identify.</li>
+                        <li><strong>Responsive navigation:</strong> Navigation and department controls are refined for smaller screens and touch interaction.</li>
+                    </ul>
+                    <p>The guiding principle was to simplify the interface, not the simulation. Genetics, breeding decisions, training, staffing, business operations and financial strategy remain interconnected. The redesign is about making those systems easier to understand and manage as the game becomes more sophisticated.</p>
 
                     <h3>Future Development</h3>
 

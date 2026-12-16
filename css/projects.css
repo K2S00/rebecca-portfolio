@@ -725,11 +725,6 @@
         grid-area: case;
     }
 
-    .p-project:not(.p-neon):not(.p-featured)
-    > .project-ownership {
-        grid-area: ownership;
-    }
-
     .p-featured .p-project-image img {
         max-height: 570px;
     }
@@ -1962,44 +1957,235 @@ body.projects-body > header button:focus-visible {
     }
 }
 
-/* 29. PROJECT INTELLECTUAL PROPERTY NOTICES */
+/* 29. PROJECT RIGHTS NOTICES */
 
-.p-project > .project-ownership {
-    margin-top: 20px;
-    padding-top: 12px;
-    border-top: 1px solid var(--p-border);
+.p-page .p-project > .p-project-rights {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    margin: 22px 0 0;
+    padding: 16px 18px;
+    background: var(--p-paper-soft);
+    border: 1px solid var(--p-border);
     color: var(--p-muted);
     font-family: var(--p-sans);
-    font-size: 0.75rem;
-    line-height: 1.6;
+    font-size: 12px;
+    line-height: 1.65;
 }
 
-.project-ownership p {
-    margin: 0 0 4px;
+.p-page .p-project > .p-project-rights p {
+    margin: 0 0 8px;
+    font-size: 12px;
+    line-height: 1.65;
 }
 
-.project-ownership-label {
+.p-page .p-project > .p-project-rights p:last-child {
+    margin-bottom: 0;
+}
+
+.p-page .p-project > .p-project-rights .p-project-rights-label {
+    color: var(--p-accent);
     font-family: var(--p-mono);
-    letter-spacing: 0.08em;
+    font-size: 10px;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
 }
 
-.project-ownership a {
+.p-page .p-project > .p-project-rights strong {
+    color: var(--p-ink);
+}
+
+.p-page .p-project > .p-project-rights a {
     color: var(--p-accent-dark);
     text-decoration: underline;
     text-underline-offset: 3px;
-    overflow-wrap: anywhere;
+}
+
+@media (min-width: 900px) {
+    .p-project:not(.p-neon):not(.p-featured) > .p-project-rights {
+        /* Override the inline grid-column set by main.js. */
+        grid-area: ownership !important;
+    }
+}
+
+@media (max-width: 600px) {
+    .p-page .p-project > .p-project-rights {
+        padding: 13px;
+        margin-top: 18px;
+    }
 }
 
 @media print {
-    .p-project > .project-ownership {
-        border-top-color: #bbb;
-        color: #333;
+    .p-page .p-project > .p-project-rights {
+        background: white;
+        color: #222;
+        border-color: #bbb;
         break-inside: avoid;
     }
+    .p-page .p-project > .p-project-rights strong,
+    .p-page .p-project > .p-project-rights a {
+        color: #222;
+    }
+}
 
-    .project-ownership a {
-        color: inherit;
+/* ======================================================
+   30. PROJECT RELEASE LOG & CATEGORY NAVIGATION
+   ====================================================== */
+
+.p-release-log {
+    margin: 1.75rem 0 2rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid currentColor;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.p-release-log h2 {
+    font-size: 1.1rem;
+    margin: 0 0 .65rem;
+}
+
+.p-release-log .p-release-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: .6rem;
+    padding: .7rem 0;
+    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    color: inherit;
+    text-decoration: none;
+}
+
+.p-release-log .p-release-row:hover strong,
+.p-release-log .p-release-row:focus-visible strong {
+    text-decoration: underline;
+}
+
+.p-release-log time,
+.p-release-log small {
+    display: block;
+    font-size: .78rem;
+    opacity: .78;
+}
+
+.p-release-log strong {
+    display: block;
+    font-size: 1rem;
+}
+
+.p-release-log details {
+    margin-top: .75rem;
+}
+
+.p-release-log summary {
+    cursor: pointer;
+    font-size: .85rem;
+}
+
+.p-release-log .p-release-archive {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
+    padding-top: .6rem;
+}
+
+.p-release-log .p-release-archive a {
+    color: inherit;
+    font-size: .85rem;
+    text-decoration: underline;
+}
+
+.p-category-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 1rem 0 2rem;
+}
+
+.p-category-nav a {
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: .45rem .8rem;
+    font-size: .8rem;
+    text-decoration: none;
+}
+
+.p-category-nav a:hover,
+.p-category-nav a:focus-visible {
+    text-decoration: underline;
+}
+
+.p-project[id],
+.p-section-heading[id],
+#healthcare-technology,
+#future-inventions {
+    scroll-margin-top: 110px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .projects-body {
+        scroll-behavior: smooth;
+    }
+}
+
+@media (max-width: 600px) {
+    .p-release-log {
+        padding: .85rem;
+    }
+}
+
+/* ======================================================
+   31. JUNIPER WORKSPACE DIAGRAMS
+   ====================================================== */
+
+.p-workspace-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+    margin: 1rem 0;
+}
+
+.p-workspace-grid > div {
+    border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+    border-radius: 9px;
+    padding: .9rem 1rem;
+}
+
+.p-workspace-grid strong {
+    display: block;
+    margin-bottom: .25rem;
+}
+
+.p-workspace-grid p {
+    margin: 0;
+    font-size: .9rem;
+}
+
+.p-workspace-destinations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: .75rem 0 1rem;
+}
+
+.p-workspace-destinations span {
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+    border-radius: 999px;
+    padding: .35rem .7rem;
+    font-size: .82rem;
+}
+
+.p-development-note {
+    margin: 1rem 0;
+    padding: 1rem 1.1rem;
+    border-left: 3px solid currentColor;
+    background: color-mix(in srgb, currentColor 5%, transparent);
+}
+
+@media (max-width: 600px) {
+    .p-workspace-grid {
+        grid-template-columns: 1fr;
     }
 }
 
