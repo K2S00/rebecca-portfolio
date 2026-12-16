@@ -1,0 +1,260 @@
+
+/* ==========================================
+   THE B-SIDE
+   The Journal Soundtrack Series
+   Rebecca Dearry
+   ========================================== */
+
+.journal-bside {
+    --bs-pink: #ee438a;
+    --bs-yellow: #f3d449;
+
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 750px;
+    margin: 35px auto 50px;
+    padding: clamp(18px, 4vw, 30px);
+    border: 1px solid #555;
+    border-top: 5px solid var(--bs-pink);
+    background: #191919;
+    color: #f1eee8;
+    box-shadow: 5px 5px 0 var(--bs-yellow);
+}
+
+.journal-bside *,
+.journal-bside *::before,
+.journal-bside *::after {
+    box-sizing: border-box;
+}
+
+.bside-heading {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.bside-record {
+    flex-shrink: 0;
+    position: relative;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    border: 1px solid #777;
+    background: repeating-radial-gradient(
+        circle,
+        #101010 0px,
+        #101010 3px,
+        #343434 4px,
+        #101010 5px
+    );
+}
+
+.bside-record::before {
+    content: "";
+    position: absolute;
+    inset: 29%;
+    border-radius: 50%;
+    background: var(--bs-pink);
+    border: 5px solid var(--bs-yellow);
+}
+
+.bside-record::after {
+    content: "";
+    position: absolute;
+    inset: 47%;
+    border-radius: 50%;
+    background: #111;
+}
+
+.journal-bside .bside-kicker {
+    margin: 0 0 6px;
+    color: var(--bs-yellow);
+    font: 700 10px/1.5 "Courier New", monospace;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.journal-bside .bside-title {
+    margin: 0;
+    color: var(--bs-pink);
+    font: 900 clamp(30px, 5vw, 48px)/1 Arial, sans-serif;
+    letter-spacing: -.055em;
+}
+
+.journal-bside .bside-tagline {
+    margin: 8px 0 0;
+    color: #d6d0c7;
+    font: italic 15px/1.5 Georgia, serif;
+}
+
+.bside-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px 30px;
+    padding: 18px 0;
+    margin-bottom: 16px;
+    border-top: 1px solid #555;
+    border-bottom: 1px solid #555;
+}
+
+.bside-stat {
+    flex: 1;
+    min-width: 110px;
+}
+
+.bside-stat span {
+    display: block;
+    color: #bcb7ad;
+    font: 700 10px/1.5 "Courier New", monospace;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+}
+
+.bside-stat strong {
+    display: block;
+    margin-top: 5px;
+    color: #f1eee8;
+    font: 700 20px/1.4 Arial, sans-serif;
+}
+
+.bside-stat:last-child strong {
+    color: var(--bs-yellow);
+}
+
+.journal-bside .bside-note {
+    margin: 0 0 18px;
+    font: italic 16px/1.65 Georgia, serif;
+    color: #ded8ce;
+}
+
+.bside-player {
+    width: 100%;
+    min-width: 0;
+}
+
+.bside-player iframe {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    border: 0;
+    border-radius: 12px;
+}
+
+.bside-preview {
+    padding: 20px;
+    border: 1px dashed #777;
+    font: 14px/1.6 Arial, sans-serif;
+    color: #d6d0c7;
+}
+
+.journal-bside .bside-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 16px 0 0;
+    color: #bcb7ad;
+    font: 11px/1.6 "Courier New", monospace;
+}
+
+.journal-bside .bside-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--bs-yellow);
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.journal-bside .bside-link:focus-visible {
+    outline: 3px solid var(--bs-pink);
+    outline-offset: 4px;
+}
+
+.journal-bside .bside-link:hover {
+    color: #ffffff;
+}
+
+/* LIGHT MODE */
+
+html[data-theme="light"] .journal-bside,
+body.light-mode .journal-bside {
+    background: #fffaf0;
+    color: #191919;
+    border-color: #b9b0a1;
+    border-top-color: #d12270;
+}
+
+html[data-theme="light"] .journal-bside .bside-title,
+body.light-mode .journal-bside .bside-title {
+    color: #ae2050;
+}
+
+html[data-theme="light"] .journal-bside .bside-kicker,
+body.light-mode .journal-bside .bside-kicker {
+    color: #191919;
+}
+
+html[data-theme="light"] .journal-bside .bside-stat strong,
+body.light-mode .journal-bside .bside-stat strong {
+    color: #191919;
+}
+
+html[data-theme="light"] .journal-bside .bside-tagline,
+html[data-theme="light"] .journal-bside .bside-note,
+html[data-theme="light"] .journal-bside .bside-footer,
+html[data-theme="light"] .journal-bside .bside-stat span,
+html[data-theme="light"] .journal-bside .bside-preview,
+body.light-mode .journal-bside .bside-tagline,
+body.light-mode .journal-bside .bside-note,
+body.light-mode .journal-bside .bside-footer,
+body.light-mode .journal-bside .bside-stat span,
+body.light-mode .journal-bside .bside-preview {
+    color: #514b43;
+}
+
+html[data-theme="light"] .journal-bside .bside-link,
+body.light-mode .journal-bside .bside-link {
+    color: #ae2050;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+    .journal-bside {
+        width: calc(100% - 6px);
+        margin: 25px auto 35px;
+        padding: 16px;
+        box-shadow: 3px 3px 0 var(--bs-yellow);
+    }
+
+    .bside-heading {
+        gap: 14px;
+    }
+
+    .bside-record {
+        width: 55px;
+        height: 55px;
+    }
+
+    .bside-meta {
+        gap: 12px;
+    }
+
+    .bside-stat strong {
+        font-size: 18px;
+    }
+
+    .journal-bside .bside-note {
+        font-size: 15px;
+    }
+}
+
+@media print {
+    .journal-bside {
+        display: none !important;
+    }
+}
