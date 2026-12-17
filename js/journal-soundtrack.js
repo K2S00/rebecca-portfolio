@@ -44,19 +44,32 @@
             spotifyUrl: "https://open.spotify.com/playlist/5oqaGWslkCopcRLpORVkHY",
             durationSeconds: 871,
             note: "Work hard. Play hard. Close the laptop. Make the memories. The projects will still be there tomorrow."
+        },
+
+        "005": {
+            title: "Rebellions Are Built on Hope",
+            readingMinutes: 7,
+            spotifyUrl: "https://open.spotify.com/playlist/0pRt36DVZqfNNjSffIctmE",
+            durationSeconds: 1326,
+            note: "Ten years of Rogue One, impossible odds, unlikely heroes, and my favorite sarcastic droid."
         }
 
     };
 
     /* IDENTIFY THE CURRENT ENTRY */
 
-    const match = window.location.pathname.match(
+    const pathname = window.location.pathname;
+
+    const journalMatch = pathname.match(
         /journal-(\d+)(?:\.html)?\/?$/i
     );
 
-    if (!match) return;
+    const entryId = journalMatch
+        ? journalMatch[1]
+        : (/stardust-prototype\.html$/i.test(pathname) ? "005" : null);
 
-    const entryId = match[1];
+    if (!entryId) return;
+
     const soundtrack = soundtracks[entryId];
 
     if (!soundtrack) return;
@@ -112,7 +125,7 @@
     /* FIND THE ARTICLE CONTENT */
 
     const article = document.querySelector(
-        "#article-content, .entry-article"
+        "#article-content, .entry-article, .journal-body"
     );
 
     if (!article) return;
@@ -486,6 +499,7 @@ const originalHeight =
 
 playerSlot.style.minHeight =
     originalHeight + "px";
+playerSlot.style.overflowAnchor = "none";
 
 const dockMessage = document.createElement("p");
 
@@ -514,6 +528,25 @@ if (!playerSlot.querySelector(".bside-floating-shell")) {
 let playerIsFloating = false;
 let dockCheckPending = false;
 
+// Support Stardust's independent scrolling reader.
+const readerScrollContainer =
+    document.querySelector("#reader");
+
+// Determine the actual visible top edge of the reader.
+function getScrollViewportTop() {
+
+    if (
+        readerScrollContainer &&
+        readerScrollContainer.scrollHeight >
+            readerScrollContainer.clientHeight + 1
+    ) {
+        return readerScrollContainer
+            .getBoundingClientRect().top;
+    }
+
+    return 0;
+}
+
 function updateFloatingPlayer() {
 
     if (!playerSlot.isConnected) return;
@@ -521,8 +554,11 @@ function updateFloatingPlayer() {
     const bounds =
         playerSlot.getBoundingClientRect();
 
+    const scrollViewportTop =
+        getScrollViewportTop();
+
     const shouldFloat =
-        bounds.bottom < 0;
+        bounds.bottom < scrollViewportTop;
 
     if (shouldFloat === playerIsFloating) {
         return;
@@ -530,6 +566,7 @@ function updateFloatingPlayer() {
 
     playerIsFloating = shouldFloat;
 
+    // Keep the SAME Spotify iframe alive.
     iframe.classList.toggle(
         "bside-floating-iframe",
         shouldFloat
@@ -557,6 +594,17 @@ function scheduleDockCheck() {
     });
 }
 
+// Listen to Stardust's actual scrolling container.
+if (readerScrollContainer) {
+
+    readerScrollContainer.addEventListener(
+        "scroll",
+        scheduleDockCheck,
+        { passive: true }
+    );
+}
+
+// Retain normal browser scrolling support.
 window.addEventListener(
     "scroll",
     scheduleDockCheck,
@@ -577,6 +625,7 @@ window.addEventListener(
 window.requestAnimationFrame(
     updateFloatingPlayer
 );
+
 
 
         const link = document.createElement("a");
@@ -605,7 +654,13 @@ window.requestAnimationFrame(
 
     /* INSERT BETWEEN COVER ART AND ARTICLE */
 
-    article.before(panel);
+    const cover = document.querySelector(".j005-cover");
+
+    if (entryId === "005" && cover) {
+        cover.after(panel);
+    } else {
+        article.before(panel);
+    }
 
     console.info(
         "The B-Side | Entry " + entryId + " initialized"
