@@ -626,3 +626,371 @@ body.light-mode .journal-bside .bside-link {
         right: 13px;
     }
 }
+
+
+/* =========================================
+   B-SIDE FLOATING PLAYER V1
+   Uninterrupted reading experience
+   ========================================= */
+
+.journal-bside .bside-player-slot {
+
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    align-self: center;
+}
+
+.journal-bside .bside-player-slot iframe {
+
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    transition: none;
+    animation: none;
+}
+
+.journal-bside .bside-dock-message[hidden] {
+
+    display: none;
+}
+
+.journal-bside .bside-slot-floating {
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.journal-bside .bside-dock-message {
+
+    font-size: .8rem;
+    font-style: italic;
+    text-align: center;
+    opacity: .65;
+    padding: 12px;
+}
+
+/* Same live iframe, different position */
+
+.journal-bside iframe.bside-floating-iframe {
+
+    position: fixed !important;
+
+    top: auto !important;
+    left: auto !important;
+
+    right: 20px !important;
+    bottom: 22px !important;
+
+    width: 340px !important;
+    max-width: calc(100vw - 24px) !important;
+
+    height: 152px !important;
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    border: 0;
+    border-radius: 12px;
+
+    outline: 2px solid #ed2d85;
+
+    box-shadow:
+        3px 4px 0 #f4d538,
+        0 6px 22px rgba(0, 0, 0, .18);
+
+    background: transparent;
+
+    z-index: 99999 !important;
+
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+/* Avoid trapping the floating player */
+
+.journal-bside,
+.journal-bside .bside-player,
+.journal-bside .bside-boombox,
+.journal-bside .bside-player-slot {
+
+    overflow: visible;
+}
+
+.journal-bside .bside-boombox {
+
+    isolation: auto;
+}
+
+.journal-bside:has(.bside-floating-iframe) {
+
+    position: relative;
+    z-index: 9999;
+}
+
+/* Smaller screens */
+
+@media (max-width: 540px) {
+
+    .journal-bside iframe.bside-floating-iframe {
+
+        right: 12px !important;
+
+        bottom: max(
+            12px,
+            env(safe-area-inset-bottom)
+        ) !important;
+
+        width: min(
+            340px,
+            calc(100vw - 24px)
+        ) !important;
+    }
+
+    body:has(.bside-floating-iframe) {
+
+        padding-bottom: 180px;
+    }
+}
+
+/* Never print the floating player */
+
+@media print {
+
+    .journal-bside iframe.bside-floating-iframe {
+
+        display: none !important;
+    }
+}
+
+
+/* =========================================
+   B-SIDE FLOATING BOOMBOX V1
+   Mini doodled boombox for floating player
+   ========================================= */
+
+.journal-bside .bside-dock-message {
+    display: none !important;
+}
+
+.journal-bside .bside-floating-shell,
+.journal-bside .bside-floating-handle,
+.journal-bside .bside-floating-speaker {
+    display: none;
+}
+
+/* Show only while floating */
+.journal-bside .bside-slot-floating .bside-floating-shell {
+    display: block;
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    width: 420px;
+    height: 196px;
+    pointer-events: none;
+    z-index: 99998;
+}
+
+.journal-bside .bside-slot-floating .bside-floating-shell::before {
+    content: "";
+    position: absolute;
+    inset: 20px 0 0;
+    border: 2px solid rgba(25, 20, 18, .95);
+    border-radius: 6px 4px 7px 5px;
+    background: transparent;
+}
+
+.journal-bside .bside-slot-floating .bside-floating-shell::after {
+    content: "";
+    position: absolute;
+    left: 7px;
+    right: 7px;
+    bottom: 8px;
+    border-bottom: 1px solid rgba(25, 20, 18, .45);
+    transform: rotate(-.35deg);
+}
+
+/* Pink mini handle */
+.journal-bside .bside-slot-floating .bside-floating-handle {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 0;
+    width: 126px;
+    height: 30px;
+    transform: translateX(-50%) rotate(-1deg);
+    border: 2px solid rgba(25, 20, 18, .95);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    background: transparent;
+    box-shadow:
+        inset 0 4px 0 #ed2d85,
+        inset 4px 0 0 #ed2d85,
+        inset -4px 0 0 #ed2d85;
+}
+
+.journal-bside .bside-slot-floating .bside-floating-handle::after {
+    content: "";
+    position: absolute;
+    inset: 5px 6px 0;
+    border: 1px solid rgba(25, 20, 18, .45);
+    border-bottom: 0;
+    border-radius: 8px 8px 0 0;
+}
+
+/* Cute little doodled speakers */
+.journal-bside .bside-slot-floating .bside-floating-speaker {
+    display: block;
+    position: absolute;
+    top: 73px;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 2px solid rgba(25, 20, 18, .95);
+    box-shadow: 0 0 0 7px #f4d538;
+    background:
+        repeating-linear-gradient(
+            45deg,
+            rgba(25, 20, 18, .65) 0 2px,
+            transparent 2px 7px
+        ),
+        repeating-linear-gradient(
+            -45deg,
+            rgba(25, 20, 18, .55) 0 2px,
+            transparent 2px 7px
+        );
+}
+
+.journal-bside .bside-slot-floating .bside-floating-speaker::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(25, 20, 18, .8);
+}
+
+.journal-bside .bside-slot-floating .bside-floating-speaker::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(25, 20, 18, .85);
+    background: rgba(255, 248, 233, .4);
+    transform: translate(-50%, -50%);
+}
+
+.journal-bside .bside-slot-floating .bside-floating-speaker-left {
+    left: 24px;
+    transform: rotate(-7deg);
+}
+
+.journal-bside .bside-slot-floating .bside-floating-speaker-right {
+    right: 24px;
+    transform: rotate(6deg);
+}
+
+/* Reposition the actual Spotify player inside the mini boombox */
+.journal-bside iframe.bside-floating-iframe {
+    right: 68px !important;
+    bottom: 22px !important;
+    width: 290px !important;
+    height: 152px !important;
+    border-radius: 10px;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent;
+    z-index: 99999 !important;
+}
+
+/* Mobile */
+@media (max-width: 540px) {
+
+    .journal-bside .bside-slot-floating .bside-floating-shell {
+        right: 8px;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        width: min(390px, calc(100vw - 16px));
+        height: 196px;
+    }
+
+    .journal-bside .bside-slot-floating .bside-floating-handle {
+        width: 108px;
+        height: 26px;
+    }
+
+    .journal-bside .bside-slot-floating .bside-floating-speaker {
+        top: 70px;
+        width: 46px;
+        height: 46px;
+        box-shadow: 0 0 0 6px #f4d538;
+    }
+
+    .journal-bside .bside-slot-floating .bside-floating-speaker-left {
+        left: 20px;
+    }
+
+    .journal-bside .bside-slot-floating .bside-floating-speaker-right {
+        right: 20px;
+    }
+
+    .journal-bside iframe.bside-floating-iframe {
+        right: 56px !important;
+        bottom: calc(max(8px, env(safe-area-inset-bottom)) + 12px) !important;
+        width: min(276px, calc(100vw - 116px)) !important;
+        height: 152px !important;
+    }
+}
+
+
+/* B-SIDE FLOATING PROPORTIONS V3 */
+
+@media (min-width: 541px) {
+
+    .journal-bside .bside-slot-floating .bside-floating-shell {
+        width: 480px;
+        height: 196px;
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .journal-bside .bside-slot-floating .bside-floating-speaker-left {
+        left: 14px;
+    }
+
+    .journal-bside .bside-slot-floating .bside-floating-speaker-right {
+        right: 14px;
+    }
+
+    .journal-bside iframe.bside-floating-iframe {
+        width: 310px !important;
+        right: 97px !important;
+        bottom: 22px !important;
+    }
+}
+
+/* Handle ends precisely at the radio body */
+
+.journal-bside .bside-slot-floating .bside-floating-handle {
+    box-sizing: border-box;
+    top: -8px;
+    height: 28px;
+    transform: translateX(-50%);
+}
+
+.journal-bside .bside-slot-floating .bside-floating-handle::after {
+    bottom: 0;
+}
+
+/* Mobile handle alignment */
+
+@media (max-width: 540px) {
+
+    .journal-bside .bside-slot-floating .bside-floating-handle {
+        top: -6px;
+        height: 26px;
+    }
+}

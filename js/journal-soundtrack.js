@@ -473,6 +473,112 @@ boombox.appendChild(createSpeaker("right"));
 
 player.appendChild(boombox);
 
+// B-SIDE FLOATING PLAYER V1
+
+const playerSlot = document.createElement("div");
+playerSlot.className = "bside-player-slot";
+
+iframe.before(playerSlot);
+playerSlot.appendChild(iframe);
+
+const originalHeight =
+    spotify.type === "playlist" ? 352 : 152;
+
+playerSlot.style.minHeight =
+    originalHeight + "px";
+
+const dockMessage = document.createElement("p");
+
+dockMessage.className = "bside-dock-message";
+dockMessage.textContent =
+    "Your soundtrack is following you.";
+
+dockMessage.hidden = true;
+
+playerSlot.appendChild(dockMessage);
+
+if (!playerSlot.querySelector(".bside-floating-shell")) {
+    const miniShell = document.createElement("div");
+    miniShell.className = "bside-floating-shell";
+    miniShell.setAttribute("aria-hidden", "true");
+
+    miniShell.innerHTML = `
+        <div class="bside-floating-handle"></div>
+        <div class="bside-floating-speaker bside-floating-speaker-left"></div>
+        <div class="bside-floating-speaker bside-floating-speaker-right"></div>
+    `;
+
+    playerSlot.appendChild(miniShell);
+}
+
+let playerIsFloating = false;
+let dockCheckPending = false;
+
+function updateFloatingPlayer() {
+
+    if (!playerSlot.isConnected) return;
+
+    const bounds =
+        playerSlot.getBoundingClientRect();
+
+    const shouldFloat =
+        bounds.bottom < 0;
+
+    if (shouldFloat === playerIsFloating) {
+        return;
+    }
+
+    playerIsFloating = shouldFloat;
+
+    iframe.classList.toggle(
+        "bside-floating-iframe",
+        shouldFloat
+    );
+
+    playerSlot.classList.toggle(
+        "bside-slot-floating",
+        shouldFloat
+    );
+
+    dockMessage.hidden = !shouldFloat;
+}
+
+function scheduleDockCheck() {
+
+    if (dockCheckPending) return;
+
+    dockCheckPending = true;
+
+    window.requestAnimationFrame(function () {
+
+        updateFloatingPlayer();
+
+        dockCheckPending = false;
+    });
+}
+
+window.addEventListener(
+    "scroll",
+    scheduleDockCheck,
+    { passive: true }
+);
+
+window.addEventListener(
+    "resize",
+    scheduleDockCheck,
+    { passive: true }
+);
+
+window.addEventListener(
+    "pageshow",
+    scheduleDockCheck
+);
+
+window.requestAnimationFrame(
+    updateFloatingPlayer
+);
+
+
         const link = document.createElement("a");
 
         link.className = "bside-link";
