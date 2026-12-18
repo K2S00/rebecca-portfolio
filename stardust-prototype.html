@@ -4316,6 +4316,596 @@ body.dark:not(.sd-active) .journal-body .j005-signature span {
 
 </style>
     <link rel="stylesheet" href="css/journal-soundtrack.css">
+
+<style id="stardust-isolated-bside-fix">
+
+/* ==========================================================
+   STARDUST ENTRY 005 - ISOLATED BSIDE REPAIR V1
+
+   IMPORTANT:
+   No shared soundtrack CSS or JavaScript modifications.
+   Spotify iframe stays inside its original B-Side structure.
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. FLOATING PLAYER STACKING
+
+   Reader rises above Stardust side panels only while the
+   Spotify iframe is floating.
+
+   #sd-command remains above it at z-index 60.
+   ---------------------------------------------------------- */
+
+body.sd-active #reader:has(.bside-floating-iframe) {
+    z-index: 40 !important;
+}
+
+
+/* ----------------------------------------------------------
+   2. HIDE OLD MOCK PLAYER
+   ---------------------------------------------------------- */
+
+#mock-boombox {
+    display: none !important;
+}
+
+
+/* ----------------------------------------------------------
+   3. FLOATING BOOMBOX BODY
+
+   Opaque backing makes the artwork visible against the
+   Stardust space background.
+   ---------------------------------------------------------- */
+
+.journal-bside .bside-slot-floating .bside-floating-shell {
+
+    box-sizing: border-box;
+
+    width: 480px !important;
+    height: 196px !important;
+
+    right: 12px !important;
+    bottom: 12px !important;
+
+    left: auto !important;
+
+    transform: none !important;
+
+    overflow: visible;
+}
+
+.journal-bside .bside-slot-floating .bside-floating-shell::before {
+
+    background:
+        linear-gradient(
+            145deg,
+            #26343a 0%,
+            #17262e 55%,
+            #10191f 100%
+        ) !important;
+
+    border: 2px solid #e8e2d3 !important;
+
+    border-radius: 7px;
+
+    box-shadow:
+        0 0 0 3px #f4d538,
+        0 8px 24px rgba(0, 0, 0, .55);
+
+    z-index: 0;
+}
+
+.journal-bside .bside-slot-floating .bside-floating-shell::after {
+
+    border-bottom-color: rgba(232, 226, 211, .75);
+}
+
+
+/* ----------------------------------------------------------
+   4. SPEAKER BACKING AND BORDERS
+   ---------------------------------------------------------- */
+
+.journal-bside .bside-slot-floating .bside-floating-speaker {
+
+    background-color: #18252b !important;
+
+    border: 2px solid #e8e2d3 !important;
+
+    box-shadow:
+        0 0 0 7px #f4d538 !important;
+
+    z-index: 2;
+}
+
+.journal-bside .bside-slot-floating .bside-floating-speaker::before {
+
+    border-color: rgba(232, 226, 211, .9) !important;
+}
+
+.journal-bside .bside-slot-floating .bside-floating-speaker::after {
+
+    border-color: rgba(232, 226, 211, .95) !important;
+
+    background: #f4d538 !important;
+}
+
+
+/* ----------------------------------------------------------
+   5. DESKTOP SPOTIFY CENTERING
+
+   Shell: 480px
+   Spotify: 310px
+   Remaining space: 170px
+   Each side: 85px
+
+   Shell right offset: 12px
+   Player right offset: 97px
+   ---------------------------------------------------------- */
+
+.journal-bside iframe.bside-floating-iframe {
+
+    position: fixed !important;
+
+    left: auto !important;
+    right: 97px !important;
+
+    width: 310px !important;
+    max-width: none !important;
+
+    height: 152px !important;
+
+    bottom: 22px !important;
+
+    transform: none !important;
+
+    margin: 0 !important;
+
+    z-index: 99999 !important;
+}
+
+
+/* ----------------------------------------------------------
+   7. JOURNAL NAVIGATION
+   ---------------------------------------------------------- */
+
+.journal-nav {
+    flex-wrap: wrap;
+}
+
+.journal-nav-link {
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    color: inherit;
+
+    font: inherit;
+    letter-spacing: inherit;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    padding: 6px 2px;
+}
+
+.journal-nav-link:hover {
+
+    color: #f4d538;
+
+    text-decoration: underline;
+}
+
+
+/* Mobile navigation: three organized rows. */
+
+@media screen and (max-width: 540px) {
+
+    .journal-nav {
+
+        display: grid !important;
+
+        grid-template-columns: 1fr 1fr;
+
+        grid-template-areas:
+            "brand brand"
+            "back previous"
+            "theme theme";
+
+        align-items: center;
+
+        gap: 8px 10px;
+    }
+
+    .journal-nav > span {
+
+        grid-area: brand;
+
+        text-align: center;
+    }
+
+    .journal-nav-back {
+
+        grid-area: back;
+
+        justify-self: stretch;
+
+        white-space: normal;
+
+        text-align: center;
+
+        font-size: 9px;
+        letter-spacing: .3px;
+    }
+
+    .journal-nav-prev {
+
+        grid-area: previous;
+
+        justify-self: stretch;
+
+        white-space: normal;
+
+        text-align: center;
+
+        font-size: 9px;
+        letter-spacing: .3px;
+    }
+
+    .journal-nav #theme-toggle {
+
+        grid-area: theme;
+
+        justify-self: center;
+
+        min-height: 44px;
+    }
+
+}
+
+
+/* END STARDUST ENTRY 005 ISOLATED REPAIR */
+
+</style>
+
+
+
+
+
+
+
+<style id="stardust-theme-side-and-saber-v1">
+
+/* ==========================================================
+   PROJECT STARDUST — LIGHT SIDE / DARK SIDE
+   Default active experience: Dark Side.
+   ========================================================== */
+
+/* SITH LORD — OBSIDIAN, CRIMSON AND GOLD */
+
+body.sd-active:not(.sd-light) {
+
+    --paper: #101316;
+    --ink: #eee6dc;
+    --muted: #b8a5a0;
+
+    color-scheme: dark;
+}
+
+body.sd-active:not(.sd-light) #sd-world {
+
+    background:
+        radial-gradient(
+            ellipse at 15% 25%,
+            #72172b66,
+            transparent 42%
+        ),
+        radial-gradient(
+            ellipse at 85% 75%,
+            #3b102b55,
+            transparent 42%
+        ),
+        linear-gradient(
+            145deg,
+            #09070b,
+            #180910 55%,
+            #05080d
+        );
+}
+
+body.sd-active:not(.sd-light) #sd-stars {
+    opacity: .85;
+}
+
+body.sd-active:not(.sd-light) .journal-shell {
+
+    background-color: #101316 !important;
+
+    background-image:
+        radial-gradient(
+            ellipse at 15% 0%,
+            #71172b22,
+            transparent 60%
+        ),
+        linear-gradient(
+            160deg,
+            #15151a,
+            #0c1116
+        ) !important;
+
+    color: #eee6dc !important;
+
+    border-color: #642638 !important;
+
+    box-shadow:
+        3px 4px 0 #6d183044,
+        6px 8px 0 #30121e,
+        0 15px 45px #00000088 !important;
+}
+
+body.sd-active:not(.sd-light) .journal-nav {
+
+    color: #e47b85 !important;
+
+    border-bottom-color: #642638 !important;
+}
+
+body.sd-active:not(.sd-light) .journal-nav-link {
+    color: #e47b85 !important;
+}
+
+body.sd-active:not(.sd-light) .journal-heading {
+    color: #f4e7df !important;
+}
+
+body.sd-active:not(.sd-light) .journal-subtitle,
+body.sd-active:not(.sd-light) .journal-meta {
+    color: #c4b4ae !important;
+}
+
+body.sd-active:not(.sd-light) .journal-body,
+body.sd-active:not(.sd-light) .journal-body p,
+body.sd-active:not(.sd-light) .journal-body li,
+body.sd-active:not(.sd-light) .journal-body cite {
+    color: #eee6dc !important;
+}
+
+body.sd-active:not(.sd-light) .journal-body h2 {
+
+    color: #f0b0a9 !important;
+    border-color: #c32b48 !important;
+}
+
+body.sd-active:not(.sd-light) .journal-body h2::before {
+    color: #e34255 !important;
+}
+
+body.sd-active:not(.sd-light) .journal-body h2::after {
+
+    background: linear-gradient(
+        90deg,
+        #d7b46a,
+        #c32b48,
+        transparent
+    ) !important;
+}
+
+body.sd-active:not(.sd-light) .journal-body h2 + p,
+body.sd-active:not(.sd-light) .journal-body em {
+    color: #e7bd80 !important;
+}
+
+body.sd-active:not(.sd-light) .journal-body strong {
+    color: #ffffff !important;
+}
+
+body.sd-active:not(.sd-light) .journal-body a {
+    color: #ff7585 !important;
+}
+
+body.sd-active:not(.sd-light) .journal-body .j005-epigraph {
+
+    background: #1b1720 !important;
+    color: #eee6dc !important;
+
+    border-left: 5px solid #c32b48 !important;
+}
+
+body.sd-active:not(.sd-light) .journal-body .j005-aside {
+
+    color: #ff7585 !important;
+    background: #6e183022 !important;
+    border-color: #c32b48 !important;
+}
+
+body.sd-active:not(.sd-light) .journal-body .j005-signoff {
+    border-color: #c32b48 !important;
+}
+
+body.sd-active:not(.sd-light) .journal-body .j005-signature {
+    color: #ff7585 !important;
+}
+
+body.sd-active:not(.sd-light) #theme-toggle {
+
+    background: #310c18 !important;
+    color: #ffe8e4 !important;
+
+    border: 1px solid #d83a50 !important;
+
+    box-shadow: 2px 2px 0 #d7b46a !important;
+}
+
+
+/* ==========================================================
+   JEDI ORDER — PARCHMENT, BLUE AND GOLD
+   ========================================================== */
+
+body.sd-active.sd-light {
+
+    --paper: #f4efe2;
+    --ink: #292629;
+    --muted: #645b53;
+
+    color-scheme: light;
+}
+
+body.sd-active.sd-light #sd-world {
+
+    background:
+        radial-gradient(
+            ellipse at 15% 20%,
+            #d7e7efaa,
+            transparent 48%
+        ),
+        radial-gradient(
+            ellipse at 85% 80%,
+            #e7d7b455,
+            transparent 45%
+        ),
+        linear-gradient(
+            145deg,
+            #c8dce7,
+            #e9e4d6 55%,
+            #d6e1e3
+        );
+}
+
+body.sd-active.sd-light #sd-stars {
+    opacity: .12;
+}
+
+body.sd-active.sd-light .journal-shell {
+
+    background-color: #f4efe2 !important;
+
+    background-image:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 3px,
+            #73552b04 3px,
+            #73552b04 4px
+        ),
+        radial-gradient(
+            ellipse at top left,
+            #c9a86b18,
+            transparent 65%
+        ) !important;
+
+    color: #292629 !important;
+
+    border-color: #c9b89d !important;
+
+    box-shadow:
+        3px 4px 0 #b7a68b,
+        6px 8px 0 #c5b69d,
+        0 15px 40px #493a2920 !important;
+}
+
+body.sd-active.sd-light .journal-nav {
+
+    color: #315d78 !important;
+
+    border-bottom-color: #c9b89d !important;
+}
+
+body.sd-active.sd-light .journal-nav-link {
+    color: #315d78 !important;
+}
+
+body.sd-active.sd-light .journal-heading {
+    color: #292629 !important;
+}
+
+body.sd-active.sd-light .journal-subtitle,
+body.sd-active.sd-light .journal-meta {
+    color: #645b53 !important;
+}
+
+body.sd-active.sd-light .journal-body,
+body.sd-active.sd-light .journal-body p,
+body.sd-active.sd-light .journal-body li,
+body.sd-active.sd-light .journal-body cite {
+    color: #292629 !important;
+}
+
+body.sd-active.sd-light .journal-body h2 {
+
+    color: #315d78 !important;
+
+    border-color: #b78a39 !important;
+}
+
+body.sd-active.sd-light .journal-body h2::before {
+    color: #315d78 !important;
+}
+
+body.sd-active.sd-light .journal-body h2::after {
+
+    background: linear-gradient(
+        90deg,
+        #b78a39,
+        #315d78,
+        transparent
+    ) !important;
+}
+
+body.sd-active.sd-light .journal-body h2 + p,
+body.sd-active.sd-light .journal-body em {
+    color: #80612b !important;
+}
+
+body.sd-active.sd-light .journal-body strong {
+    color: #172e40 !important;
+}
+
+body.sd-active.sd-light .journal-body a {
+    color: #315d78 !important;
+}
+
+body.sd-active.sd-light .journal-body .j005-epigraph {
+
+    background: #e5edf1 !important;
+    color: #273f4e !important;
+
+    border-left: 5px solid #315d78 !important;
+}
+
+body.sd-active.sd-light .journal-body .j005-aside {
+
+    color: #315d78 !important;
+    background: #315d780d !important;
+    border-color: #315d78 !important;
+}
+
+body.sd-active.sd-light .journal-body .j005-signoff {
+    border-color: #b78a39 !important;
+}
+
+body.sd-active.sd-light .journal-body .j005-signature {
+    color: #315d78 !important;
+}
+
+body.sd-active.sd-light #theme-toggle {
+
+    background: #e5edf1 !important;
+    color: #23445a !important;
+
+    border: 1px solid #7597a9 !important;
+
+    box-shadow: 2px 2px 0 #d2ad58 !important;
+}
+
+/* END STARDUST THEME STYLES */
+
+</style>
+
 </head>
 
 <body>
@@ -4504,6 +5094,9 @@ body.dark:not(.sd-active) .journal-body .j005-signature span {
             PAUSE MOTION
         </button>
 
+        <button id="sd-side-toggle" class="sd-button" type="button"
+                aria-label="Switch to Light Side">LIGHT SIDE</button>
+
         <button id="sd-log-button" class="sd-button"
                 type="button" aria-expanded="false"
                 aria-controls="sd-history">
@@ -4679,15 +5272,27 @@ body.dark:not(.sd-active) .journal-body .j005-signature span {
 
     <article class="journal-shell">
 
-        <nav class="journal-nav">
-            <span>REBECCA DEARRY / JOURNAL</span>
-            <button id="theme-toggle"
-                    class="theme-button"
-                    type="button">
-                THEME
-            </button>
+        <nav class="journal-nav" aria-label="Journal entry navigation">
 
-        </nav>
+    <a class="journal-nav-link journal-nav-back"
+       href="journal.html">
+        &larr; Back to The Journal
+    </a>
+
+    <span>REBECCA DEARRY / JOURNAL</span>
+
+    <a class="journal-nav-link journal-nav-prev"
+       href="journal-004.html">
+        Previous entry &rarr;
+    </a>
+
+    <button id="theme-toggle"
+            class="theme-button"
+            type="button">
+        THEME
+    </button>
+
+</nav>
 
         <figure class="j005-cover">
 
@@ -8490,6 +9095,7 @@ body.dark:not(.sd-active) .journal-body .j005-signature span {
         }
 
         document.body.classList.add("sd-active");
+        document.body.classList.remove("sd-light");
 
         $("sd-world").hidden = false;
 
@@ -8555,10 +9161,7 @@ mission.time = 0;
             $(id).hidden = true;
         });
 
-        document.body.classList.remove(
-            "sd-active",
-            "sd-motion-paused"
-        );
+        document.body.classList.remove("sd-active", "sd-motion-paused", "sd-light");
 
         document.body.classList.toggle(
             "dark",
@@ -8850,11 +9453,67 @@ mission.time = 0;
 
     $("sd-next-signal").addEventListener("click", nextTransmission);
 
-    $("theme-toggle").addEventListener("click", () => {
-        if (mission.mode === "idle") {
-            document.body.classList.toggle("dark");
+    /* STARDUST SABER SOUND V1 START */
+function stardustSoundIsMuted() {
+
+        const body = document.body;
+        const root = document.documentElement;
+
+        return (
+            body.classList.contains("sd-muted") ||
+            body.classList.contains("sd-sound-muted") ||
+            body.dataset.sdMuted === "true" ||
+            body.dataset.sdSound === "off" ||
+            root.dataset.sdMuted === "true" ||
+            root.dataset.sdSound === "off" ||
+            !!document.querySelector(
+                '[data-sd-muted="true"], [data-sd-sound="off"], #sd-mute:checked'
+            )
+        );
+    }
+let stardustSaberClip = null;
+
+function playLightsaberIgnition() {
+    try {
+        if (stardustSoundIsMuted()) return;
+        if (document.hidden) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+        if (!stardustSaberClip) {
+            stardustSaberClip = new Audio('assets/documents/lightsaber-ignition.mp3');
+            stardustSaberClip.preload = 'auto';
+            stardustSaberClip.volume = 0.65;
         }
-    });
+
+        stardustSaberClip.pause();
+        stardustSaberClip.currentTime = 0;
+
+        const playback = stardustSaberClip.play();
+
+        if (playback && typeof playback.catch === 'function') {
+            playback.catch(() => {});
+        }
+    } catch (error) {
+        // Audio failure must never interrupt theme switching.
+    }
+}
+/* STARDUST SABER SOUND V1 END */
+    function switchStardustSide() {
+        if (mission.mode === "intro") return;
+
+        const body = document.body;
+
+        if (body.classList.contains("sd-active")) {
+            body.classList.toggle("sd-light");
+        } else {
+            body.classList.toggle("dark");
+        }
+
+        playLightsaberIgnition();
+    }
+
+    $("theme-toggle").addEventListener("click", switchStardustSide);
+    $("sd-side-toggle").addEventListener("click", switchStardustSide);
 
     function handleMotionPreference() {
         if (reducedMotion.matches) {
@@ -9122,31 +9781,24 @@ mission.time = 0;
     if (!button) return;
 
     function updateSideLabel() {
+        const body = document.body;
 
-        const dark =
-            document.body.classList.contains("dark");
+        const light = body.classList.contains("sd-active")
+            ? body.classList.contains("sd-light")
+            : !body.classList.contains("dark");
 
-        const label = dark
-            ? "LIGHT SIDE"
-            : "DARK SIDE";
+        const name = light ? "Dark Side" : "Light Side";
 
-        button.textContent = label;
-
-        button.setAttribute(
-            "aria-label",
-            dark
-                ? "Switch to Light Side"
-                : "Switch to Dark Side"
-        );
-
-        button.title = dark
-            ? "Switch to Light Side"
-            : "Switch to Dark Side";
+        document.querySelectorAll("#theme-toggle, #sd-side-toggle").forEach(button => {
+            button.textContent = name.toUpperCase();
+            button.setAttribute("aria-label", "Switch to " + name);
+            button.setAttribute("aria-pressed", String(!light));
+            button.title = "Switch to " + name;
+        });
     }
 
-    const observer = new MutationObserver(
-        updateSideLabel
-    );
+
+    const observer = new MutationObserver(updateSideLabel);
 
     observer.observe(
         document.body,

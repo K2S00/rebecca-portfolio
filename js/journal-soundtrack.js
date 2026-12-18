@@ -66,7 +66,7 @@
 
     const entryId = journalMatch
         ? journalMatch[1]
-        : (/stardust-prototype\.html$/i.test(pathname) ? "005" : null);
+        : (/(?:^|\/)stardust-prototype(?:\.html)?\/?$/i.test(pathname) ? "005" : null);
 
     if (!entryId) return;
 

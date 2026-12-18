@@ -994,3 +994,120 @@ body.light-mode .journal-bside .bside-link {
         height: 26px;
     }
 }
+
+/* MOBILE INLINE PLAYER CENTERING - FINAL
+   Desktop and floating player remain untouched.
+*/
+
+@media screen and (max-width: 760px) {
+
+    .journal-bside .bside-player-slot:not(.bside-slot-floating) iframe:not(.bside-floating-iframe) {
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+}
+
+/* BSIDE MOBILE STANDALONE START */
+@media screen and (max-width: 760px) {
+
+    html body #the-bside.journal-bside {
+        --bs-mobile-width: min(350px, max(280px, calc(100vw - 80px)));
+        width: 100% !important;
+        max-width: 100% !important;
+        padding-inline: 10px !important;
+    }
+
+    html body #the-bside.journal-bside .bside-zine-frame,
+    html body #the-bside.journal-bside .bside-zine-handle,
+    html body #the-bside.journal-bside .bside-boombox-handle,
+    html body #the-bside.journal-bside .bside-speaker,
+    html body #the-bside.journal-bside .bside-floating-shell,
+    html body #the-bside.journal-bside .bside-floating-handle,
+    html body #the-bside.journal-bside .bside-floating-speaker,
+    html body #the-bside.journal-bside .bside-boombox::before,
+    html body #the-bside.journal-bside .bside-boombox::after {
+        display: none !important;
+    }
+
+    html body #the-bside.journal-bside .bside-player,
+    html body #the-bside.journal-bside .bside-boombox,
+    html body #the-bside.journal-bside .bside-player-slot {
+        padding: 0 !important;
+        margin: 0 !important;
+        border: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        overflow: visible !important;
+        isolation: auto !important;
+        transform: none !important;
+        filter: none !important;
+        contain: none !important;
+    }
+
+    html body #the-bside.journal-bside .bside-player,
+    html body #the-bside.journal-bside .bside-boombox {
+        display: flex !important;
+        justify-content: center !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    html body #the-bside.journal-bside .bside-player-slot {
+        display: block !important;
+        position: relative !important;
+        flex: 0 0 var(--bs-mobile-width) !important;
+        width: var(--bs-mobile-width) !important;
+        max-width: none !important;
+        min-height: 352px !important;
+        height: 352px !important;
+        overflow-anchor: none !important;
+    }
+
+    html body #the-bside.journal-bside .bside-player-slot > iframe {
+        display: block !important;
+        box-sizing: border-box !important;
+        width: var(--bs-mobile-width) !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        padding: 0 !important;
+        border: 0 !important;
+        border-radius: 12px !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+    html body #the-bside.journal-bside
+    .bside-player-slot > iframe:not(.bside-floating-iframe) {
+        position: relative !important;
+        inset: auto !important;
+        height: 352px !important;
+        min-height: 352px !important;
+        max-height: 352px !important;
+        margin: 0 auto !important;
+    }
+
+    html body #the-bside.journal-bside
+    .bside-player-slot > iframe.bside-floating-iframe {
+        position: fixed !important;
+        inset: auto 0 max(10px, env(safe-area-inset-bottom)) 0 !important;
+        height: 152px !important;
+        min-height: 152px !important;
+        max-height: 152px !important;
+        margin: 0 auto !important;
+        outline: 2px solid #ed2d85 !important;
+        box-shadow: 0 4px 0 #f4d538 !important;
+        z-index: 99999 !important;
+    }
+
+    body:has(.bside-floating-iframe):not(:has(#reader)) {
+        padding-bottom: 180px;
+    }
+
+    body #reader:has(.bside-floating-iframe) {
+        bottom: calc(170px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+}
+/* BSIDE MOBILE STANDALONE END */
