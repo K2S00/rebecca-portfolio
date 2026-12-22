@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ambition Beyond the Job Description | Rebecca Dearry</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;color:#25211e;background:#ded3bc;font-family:Georgia,serif}
+:root{--cycle:84s;--offset:42s;--dry-time:150s;--page:#f4f0e6;--ink:#272320;--tint:#e5d7bd1c}
+body.dark{--page:#232323;--ink:#f1eadd;--tint:#16141969}
+
+.props{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+/* A fixed tape anchor and an independently folding free end. Both elements
+   use the same cycle; the print only starts moving after the end has lifted. */
+.photo{position:absolute;top:34%;width:clamp(110px,16vw,225px);aspect-ratio:3/4;background-position:center;background-size:contain;background-repeat:no-repeat;filter:drop-shadow(2px 6px 5px #2b1b0e50);transform-origin:20% 12%;animation:photo-slip var(--cycle) ease-in-out infinite}
+.photo.left{left:max(0px,calc((100vw - min(70vw,1000px))/2 - 210px));rotate:-9deg}
+.photo.right{right:max(0px,calc((100vw - min(70vw,1000px))/2 - 210px));top:26%;rotate:7deg;transform-origin:80% 12%;animation-name:photo-slip-right;animation-delay:var(--offset)}
+/* Place each real tape texture diagonally across the top outer corner
+   of its print. Canvas deforms the free end as a continuous curved ribbon. */
+.tape{position:absolute;top:calc(34% - 37px);width:clamp(125px,13.8vw,190px);height:auto;aspect-ratio:220/110;overflow:visible;rotate:-12deg}
+.tape.left{left:max(-14px,calc((100vw - min(70vw,1000px))/2 - 230px))}
+.tape.right{right:max(-14px,calc((100vw - min(70vw,1000px))/2 - 230px));top:calc(26% - 37px);rotate:12deg;scale:-1 1}
+
+@keyframes photo-slip{0%,18%,43%,100%{transform:translate(0,0) rotate(0deg)}30%,35%{transform:translate(-8px,34px) rotate(5deg)}}
+@keyframes photo-slip-right{0%,18%,43%,100%{transform:translate(0,0) rotate(0deg)}30%,35%{transform:translate(9px,31px) rotate(-6deg)}}
+@keyframes dry{from{opacity:.85}to{opacity:.12}}
+body.paused .props *{animation-play-state:paused!important}
+body.restarting .props *{animation:none!important}
+.panel{position:relative;z-index:2;width:min(70vw,1000px);margin:16px auto 0;background:var(--page);color:var(--ink);padding:clamp(24px,4vw,70px);box-shadow:0 0 30px #241a1640;min-height:100vh}
+.mast{font:700 12px monospace;letter-spacing:.12em;display:flex;justify-content:space-between;gap:12px;border-bottom:2px solid #db2f73;padding-bottom:14px}
+h1{font-size:clamp(38px,5.4vw,73px);letter-spacing:-.05em;line-height:1.02;margin:42px 0 12px}
+h1 mark{background:#e2377b;color:#171417;padding:0 .06em}
+.subtitle{font-size:clamp(21px,2.8vw,29px);font-style:italic;margin:0 0 15px}
+.meta{font:11px monospace;letter-spacing:.04em;padding-bottom:19px;border-bottom:1px solid #94877580}
+.journal-article-prose{font-size:clamp(17px,1.6vw,21px);line-height:1.82}
+.journal-article-prose h2{font-size:clamp(25px,3vw,35px);line-height:1.15;margin-top:2em}
+.journal-article-prose a{color:inherit;text-decoration-color:#d52e64}
+.controls{position:sticky;z-index:10;top:0;background:#201d1e;color:#fff;padding:11px max(12px,calc((100vw - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font:12px system-ui;box-shadow:0 3px 12px #0003}
+.controls strong{font-size:13px;letter-spacing:.04em}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+button{font:600 12px system-ui;cursor:pointer;background:#343033;border:1px solid #71656e;color:white;padding:9px 12px;border-radius:4px}
+button:hover,button:focus-visible{background:#58404e;outline:2px solid #ef5fa3}
+button[aria-pressed=true]{background:#e2377b;border-color:#e2377b;color:#160b12}
+/* Desaturated photographic border: present on mobile, never moving. */
+@media(max-width:899px){
+ .panel{width:calc(100% - 26px);padding:14px 18px 22px;margin:0 auto;box-shadow:0 0 9px #342c2420}
+ .props{display:none}
+ .controls{position:relative}h1{font-size:clamp(34px,9vw,48px);margin:26px 0 12px}
+ .journal-article-prose{font-size:17px}
+
+}
+body.phone-view{background:#292725}
+body.phone-view
+body.phone-view .props{display:none}
+body.phone-view .panel{width:min(calc(100% - 26px),390px);margin:18px auto;padding:14px 18px 22px;box-shadow:0 0 12px #0004}
+body.phone-view
+body.phone-view h1{font-size:40px;margin:26px 0 12px}
+body.phone-view .journal-article-prose{font-size:17px}
+body.phone-view .mast{font-size:10px}
+@media(prefers-reduced-motion:reduce){body:not(.explicit-motion) .props *{animation:none!important}}
+
+
+body.lz-six .lz-six-panel {
+    position: relative;
+    z-index: 2;
+}
+
+body.lz-six .lz-mobile {
+    margin-bottom: 16px;
+}
+</style><link rel="stylesheet" href="css/style.css">
+<script src="js/living-zine.js" defer></script>
+<link rel="stylesheet" href="css/journal-soundtrack.css">
+<script src="js/journal-soundtrack.js" defer></script>
+<style id="journal-006-editorial">
+/* JOURNAL 006 EDITORIAL V1 */
+/* Independent editorial typography. No shared styles changed. */
+
+body.lz-six .lz-six-panel {
+    --j006-pink: #ee438a;
+    --j006-yellow: #f3d449;
+    --j006-marker-ink: #171717;
+}
+
+body.lz-six .lz-six-panel .mast {
+    font-family: "Courier New", monospace;
+    letter-spacing: .13em;
+    border-bottom: 3px solid var(--j006-pink);
+}
+
+body.lz-six .lz-six-panel .j006-headline {
+    font-family: Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(36px, 5.6vw, 78px);
+    line-height: .99;
+    letter-spacing: -.055em;
+    margin: 42px 0 24px;
+    color: var(--ink);
+    overflow-wrap: break-word;
+}
+
+body.lz-six .j006-headline span {
+    display: block;
+}
+
+body.lz-six .j006-headline .j006-hero-word {
+    font-size: 1.35em;
+    letter-spacing: -.065em;
+    margin-bottom: .05em;
+}
+
+body.lz-six .j006-headline .j006-headline-middle {
+    font-size: .73em;
+    font-weight: 400;
+    margin-bottom: .12em;
+}
+
+body.lz-six .j006-headline .j006-headline-last {
+    font-size: .89em;
+}
+
+body.lz-six .j006-headline mark {
+    background: var(--j006-pink);
+    color: var(--j006-marker-ink);
+    padding: 0 .09em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+body.lz-six .lz-six-panel .subtitle {
+    font-family: Georgia, serif;
+    font-size: clamp(22px, 2.8vw, 32px);
+    font-style: italic;
+    line-height: 1.5;
+    margin: 0 0 22px;
+}
+
+body.lz-six .lz-six-panel .meta {
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    letter-spacing: .08em;
+    margin-bottom: 34px;
+}
+
+body.lz-six #article-content {
+    font-family: Georgia, serif;
+    color: var(--ink);
+    font-size: clamp(18px, 1.65vw, 22px);
+    line-height: 1.85;
+    max-width: 760px;
+    margin-inline: auto;
+    overflow-wrap: break-word;
+}
+
+body.lz-six #article-content p {
+    margin: 0 0 1.45em;
+}
+
+body.lz-six #article-content .journal-opening-paragraph {
+    font-size: 1.12em;
+    line-height: 1.65;
+}
+
+body.lz-six .lz-six-panel .j006-highlight-yellow {
+    background: linear-gradient(
+        177deg,
+        transparent 10%,
+        var(--j006-yellow) 10%,
+        var(--j006-yellow) 92%,
+        transparent 92%
+    );
+    color: var(--j006-marker-ink);
+    padding: .04em .12em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+/* Keep dark-mode text readable on the marker edges. */
+body.dark.lz-six .lz-six-panel .j006-highlight-yellow {
+    background: var(--j006-yellow);
+}
+
+body.lz-six #article-content .j006-opening-question {
+    display: block;
+    font-size: clamp(25px, 3.2vw, 40px);
+    font-style: italic;
+    line-height: 1.3;
+    letter-spacing: -.035em;
+    margin: .65em 0 .9em;
+    text-decoration: underline;
+    text-decoration-color: var(--j006-pink);
+    text-decoration-style: wavy;
+    text-decoration-thickness: 2px;
+    text-underline-offset: .18em;
+}
+
+body.lz-six #article-content section {
+    margin-top: clamp(55px, 7vw, 90px);
+}
+
+body.lz-six #article-content h2 {
+    font-family: Georgia, serif;
+    font-size: clamp(29px, 3.8vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -.045em;
+    font-weight: 700;
+    margin: 0 0 30px;
+    color: var(--ink);
+}
+
+body.lz-six #article-content h2::after {
+    content: "";
+    display: block;
+    width: 58px;
+    height: 4px;
+    margin-top: 17px;
+    background: var(--j006-pink);
+    transform: rotate(-2deg);
+    transform-origin: left center;
+}
+
+body.lz-six #article-content .j006-inline-voice {
+    display: block;
+    border-left: 4px solid var(--j006-pink);
+    padding: 7px 0 7px 20px;
+    margin: 30px 0;
+    font-size: clamp(24px, 3vw, 35px);
+    font-style: italic;
+    line-height: 1.38;
+    letter-spacing: -.025em;
+}
+
+body.lz-six #article-content .j006-common-ground {
+    font-weight: 700;
+    font-size: 1.18em;
+    text-decoration: underline;
+    text-decoration-color: var(--j006-pink);
+    text-decoration-thickness: 3px;
+    text-underline-offset: .17em;
+}
+
+body.lz-six #article-content .j006-permission {
+    font-size: clamp(27px, 3.7vw, 43px);
+    line-height: 1.2;
+    font-style: italic;
+    font-weight: 700;
+    letter-spacing: -.035em;
+    text-align: right;
+    margin: 45px 0;
+    padding-left: 12%;
+}
+
+body.lz-six #article-content .j006-permission::after {
+    content: "";
+    display: block;
+    width: 68%;
+    height: 9px;
+    margin: 9px 0 0 auto;
+    background:
+        linear-gradient(178deg,
+            transparent 28%,
+            var(--j006-pink) 30% 49%,
+            transparent 51%),
+        linear-gradient(181deg,
+            transparent 60%,
+            var(--j006-pink) 62% 76%,
+            transparent 78%);
+}
+
+body.lz-six #article-content .j006-manifesto {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: clamp(30px, 4.5vw, 54px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -.045em;
+    margin: 42px 0 48px;
+    padding: 24px 0;
+    border-top: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+}
+
+body.lz-six #article-content .j006-manifesto strong {
+    font-weight: 900;
+}
+
+body.lz-six #article-content .j006-handline {
+    text-decoration: underline;
+    text-decoration-color: var(--j006-pink);
+    text-decoration-thickness: 2px;
+    text-underline-offset: .2em;
+}
+
+body.lz-six #article-content .j006-closing {
+    font-size: clamp(28px, 3.8vw, 46px);
+    font-weight: 700;
+    letter-spacing: -.04em;
+    line-height: 1.25;
+    margin: 65px 0 30px;
+}
+
+body.lz-six #article-content .j006-closing::before {
+    content: "";
+    display: block;
+    height: 18px;
+    margin-bottom: 35px;
+    background:
+        linear-gradient(currentColor,currentColor)
+            left center / 38% 1px no-repeat,
+        linear-gradient(currentColor,currentColor)
+            right center / 38% 1px no-repeat,
+        repeating-linear-gradient(
+            115deg,
+            transparent 0 7px,
+            var(--j006-pink) 7px 10px,
+            transparent 10px 15px
+        ) center / 44px 16px no-repeat;
+}
+
+body.lz-six #article-content .j006-final {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 800;
+    font-size: clamp(25px, 3.5vw, 40px);
+    line-height: 1.5;
+    letter-spacing: -.035em;
+    margin: 0 0 65px;
+}
+
+body.lz-six #article-content .j006-final span {
+    background: var(--j006-pink);
+    color: var(--j006-marker-ink);
+    padding: .12em .2em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+body.lz-six #article-content .research-links {
+    border-top: 1px dashed currentColor;
+    padding-top: 26px;
+    margin-top: 55px;
+    font-size: .79em;
+    line-height: 1.65;
+}
+
+body.lz-six #article-content .research-links h2 {
+    font-family: "Courier New", monospace;
+    font-size: 17px;
+    letter-spacing: .06em;
+    margin-bottom: 24px;
+}
+
+body.lz-six #article-content .research-links li {
+    margin-bottom: 15px;
+}
+
+body.lz-six #article-content .research-links a {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    body.lz-six .lz-six-panel .j006-headline {
+        font-size: clamp(30px, 8.5vw, 54px);
+        margin: 30px 0 22px;
+    }
+
+    body.lz-six #article-content {
+        font-size: 18px;
+        line-height: 1.8;
+    }
+
+    body.lz-six #article-content section {
+        margin-top: 48px;
+    }
+
+    body.lz-six #article-content h2 {
+        font-size: 30px;
+    }
+
+    body.lz-six #article-content .j006-inline-voice {
+        padding-left: 14px;
+    }
+
+    body.lz-six #article-content .j006-permission {
+        padding-left: 0;
+        margin: 35px 0;
+    }
+
+    body.lz-six #article-content .j006-manifesto {
+        margin: 32px 0;
+        padding: 20px 0;
+    }
+
+    body.lz-six #article-content .j006-closing {
+        margin-top: 45px;
+    }
+}
+</style>
+
+<style id="j006-opening-question-refinement">
+body.lz-six #article-content .j006-opening-question {
+    text-decoration: none;
+    font-size: clamp(29px, 3.6vw, 46px);
+    line-height: 1.3;
+    margin: .85em 0 1.1em;
+    font-weight: 500;
+    letter-spacing: -.035em;
+}
+
+body.lz-six .j006-question-accent {
+    background: linear-gradient(
+        177deg,
+        transparent 12%,
+        #f3d449 12%,
+        #f3d449 94%,
+        transparent 94%
+    );
+    color: #171717;
+    padding: 0 .08em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+}
+
+body.lz-six #article-content .j006-opening-question::after {
+    content: "";
+    display: block;
+    width: 46%;
+    max-width: 240px;
+    height: 12px;
+    margin-top: 12px;
+    background: #ee438a;
+    clip-path: polygon(
+        0% 40%, 18% 23%, 48% 15%,
+        82% 20%, 100% 35%, 96% 58%,
+        58% 49%, 20% 65%, 1% 85%
+    );
+}
+
+@media (max-width: 700px) {
+    body.lz-six #article-content .j006-opening-question {
+        font-size: clamp(26px, 7vw, 36px);
+    }
+}
+</style>
+</head><body class="lz-six">
+
+
+<main class="panel lz-six-panel"><div class="mast"><span>THE JOURNAL.</span><span>ENTRY 006</span></div>
+<h1 class="j006-headline"><span class="j006-hero-word">Ambition</span> <span class="j006-headline-middle">Beyond the</span> <span class="j006-headline-last"><mark>Job</mark> Description.</span></h1><p class="subtitle"><span class="j006-highlight-yellow">An asset or a liability?</span></p><p class="meta">DECEMBER 22, 2026 · REBECCA DEARRY, RN</p><div class="journal-article-prose" id="article-content">
+<p class="journal-opening-paragraph">As the year comes to an end, I've been sitting with a question I never really expected to ask: <span class="j006-opening-question">Can <span class="j006-question-accent">ambition</span> actually work against you?</span></p>
+<p>Over the past year, I've rediscovered a part of myself that had been quiet through much of my nursing career. I've been designing, building, experimenting, failing, and learning—and somewhere along the way, I realized how much joy I find in spotting a broken process and figuring out how to fix it.</p>
+<p>With that excitement, though, has come an unexpected hesitation.</p>
+<p>By publicly sharing my creative projects and my interest in technology, am I inadvertently closing doors I never meant to close? Does building things outside of work create the impression that I'm no longer firmly rooted in nursing?</p>
+<p>I've wondered about this more than once during my own job search. I don't know whether my creative projects have influenced any particular hiring decision. Still, the uncertainty has made me pay closer attention to how ambition is perceived in healthcare.</p>
+<p>Interestingly, while I've been questioning these things, I've been reading about organizations and leaders who are actively encouraging the very qualities I've been second-guessing.</p>
+<p>Mayo Clinic recently received more than 450 submissions from its nursing staff during an internal AI innovation competition, with five initiatives emerging to address clinical and administrative challenges. Meanwhile, LinkedIn CEO Dan Shapero has suggested that demonstrating what you've actually built may become increasingly important in future hiring conversations.</p>
+<p>Seeing those shifts excites me. It also makes me wonder how much untapped potential is already sitting inside healthcare organizations every single day.</p>
+<section>
+<h2>Listening to the People Closest to the Problem</h2>
+<p>Anyone looking to build better healthcare tools could spend two hours sitting near a nursing station and walk away with a thorough list of problems worth solving.</p>
+<p>Nurses live with the consequences of clunky workflows firsthand. We see the gap between how a process looks on paper and how it actually survives a busy shift. We notice patient needs that aren't always captured in structured data, and we constantly adapt when the realities of patient care don't fit neatly into a predefined workflow.</p>
+<p>Nursing itself requires an enormous amount of <span class="j006-highlight-yellow">creativity and real-time problem-solving.</span></p>
+<p>Throughout my career, I've had plenty of ideas about how things could work better. While those ideas were usually appreciated in conversation, there was rarely a clear path to test or build them. <span class="j006-inline-voice">More than once, I walked away feeling humored rather than genuinely heard.</span></p>
+<p>I know I'm not the only nurse who has felt that way.</p>
+<p>What would happen if healthcare organizations gave frontline clinicians the time, resources, and permission to explore their ideas? What if innovation wasn't something handed down to nurses, but something nurses helped build from the ground up?</p>
+</section>
+<section>
+<h2>Finding Common Ground</h2>
+<p>It's also worth acknowledging that healthcare administrators and frontline clinicians are often looking at the exact same problems from very different angles.</p>
+<p>Administrators carry the weight of keeping organizations financially sustainable so the doors stay open for patients. Nurses and physicians are focused on administrative burden, burnout, communication breakdowns, delays in care, and the quality of care happening at the bedside.</p>
+<p class="j006-common-ground">Those priorities don't have to be at odds.</p>
+<p>I'd love to see more honest collaboration between leadership and frontline staff around what each group is actually trying to solve. Give nurses real avenues to propose workflow fixes. Bring developers onto the floor to watch how clinical work actually happens. Let clinicians test new technology before rolling it out system-wide. Create hybrid roles that allow experienced nurses to stay connected to patient care while helping shape better tools.</p>
+<p>If we can improve patient outcomes, reduce unnecessary administrative work, and help healthcare organizations operate more sustainably, why wouldn't those be goals worth pursuing together?</p>
+<p class="j006-permission">And give people permission to experiment.</p>
+<p>I often wonder how many genuinely useful solutions never get off the ground because organizations feel safer sticking with familiar routines—or understandably worry about the risk of failure. Yet in a controlled environment with appropriate clinical safeguards, failure doesn't necessarily mean an idea wasn't worth exploring. Sometimes it's through discovering what doesn't work that we eventually find what does.</p>
+</section>
+<section>
+<h2>What We're Actually Asking For</h2>
+<p>Nurses aren't asking for smoother workflows or less paperwork because we want to do less work.</p>
+<p class="j006-manifesto"><strong>We want to do more of the work <span class="j006-highlight-yellow">that matters.</span></strong></p>
+<p>I've driven home from countless shifts replaying what I could have done differently, and I know I'm not alone in that. <em>Could I have been more efficient? Did I spend enough time teaching that patient? Was there a subtle shift I could have caught sooner?</em></p>
+<p>Reducing administrative burden should mean having the breathing room to notice small changes in a patient's condition before they become emergencies. It should mean having time for real patient education instead of just clicking a box to document that education happened. It should mean fewer handoff gaps, fewer preventable delays, and enough mental space for clinicians to think critically rather than constantly react.</p>
+<p>It should mean leaving work knowing your patients got the attention they deserved.</p>
+<p>And maybe, just maybe, it would also create workplaces where experienced nurses actually want to stay.</p>
+</section>
+<section>
+<h2>Rethinking Professional Potential</h2>
+<p>Which brings me back to my original question about ambition.</p>
+<p>If healthcare organizations need people who can spot problems, collaborate across teams, adapt on the fly, and build practical solutions, shouldn't those traits carry more weight in how we evaluate candidates?</p>
+<p>A nurse who builds and problem-solves outside of work brings that exact same initiative to patient care. <span class="j006-handline">Having an interest in technology doesn't mean looking for an exit from the profession.</span></p>
+<p>I would genuinely enjoy returning to a patient-facing nursing role. Doing so wouldn't mean giving up my ambitions, just as building healthcare prototypes doesn't mean abandoning nursing. The curiosity, analytical thinking, and problem-solving skills that make me enjoy designing solutions are also qualities that make me a strong nurse. I've simply found another way to exercise them.</p>
+<p>As I head into the new year, I hope to find an environment that recognizes that connection: an organization that values curiosity, encourages initiative, and sees potential beyond the lines of a traditional job description.</p>
+<p>I don't know exactly where this path leads, and the uncertainty can be exhausting. Still, knowing the joy I've rediscovered in creating and solving problems, I know I would regret never exploring what's possible far more than I would ever regret trying and falling short.</p>
+<p class="j006-closing">I don't want to choose between the nurse I've become and the person I'm becoming.</p>
+<p class="j006-final"><span>And I don't think I should have to.</span></p>
+</section>
+<section class="research-links">
+<h2>Supporting Research</h2>
+<ul>
+<li><strong>Healthcare IT News (Dec. 16, 2026):</strong> <a href="https://www.healthcareitnews.com/news/mayo-clinic-nurses-shape-future-their-own-ai" target="_blank" rel="noopener noreferrer"><em>At Mayo Clinic, nurses shape the future of their own AI</em></a></li>
+<li><strong>Business Insider (Dec. 13, 2026):</strong> <a href="https://www.businessinsider.com/linkedin-ceo-predicts-big-interview-question-2027-2026-12" target="_blank" rel="noopener noreferrer"><em>LinkedIn's CEO predicts the big interview question of 2027</em></a></li>
+<li><strong>Healthcare Dive (Dec. 17, 2026):</strong> <a href="https://www.healthcaredive.com/news/nurses-cant-be-an-afterthought-in-ai-development-execs-say/876712/" target="_blank" rel="noopener noreferrer"><em>Nurses can't be an afterthought in AI development, execs say</em></a></li>
+<li><strong>Healthcare Innovation (Dec. 10, 2026):</strong> <a href="https://www.hcinnovationgroup.com/clinical-it/nursing/article/55424486/involving-nurses-in-workflow-design-for-ai-deployment" target="_blank" rel="noopener noreferrer"><em>Involving Nurses in Workflow Design for AI Deployment</em></a></li>
+</ul>
+</section>
+</div>
+</main>
+</body></html>

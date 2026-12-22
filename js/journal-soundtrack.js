@@ -14,6 +14,15 @@
 
     const soundtracks = {
 
+        "006": {
+            title: "Ambition Beyond the Job Description",
+            readingMinutes: 6,
+            spotifyUrl: "https://open.spotify.com/playlist/7ksa5FO0kOJzKeZqMAmybr",
+            durationSeconds: 714,
+            note: ""
+        },
+
+
         "001": {
             title: "More Than One Thing",
             readingMinutes: 5,
@@ -125,10 +134,15 @@
     /* FIND THE ARTICLE CONTENT */
 
     const article = document.querySelector(
-        "#article-content, .entry-article, .journal-body"
+        "#article-content, .entry-article, .journal-article-prose"
     );
 
-    if (!article) return;
+        // Preserve Stardust's independent article structure.
+    const stardustCoverAvailable =
+        entryId === "005" &&
+        document.querySelector(".j005-cover");
+
+    if (!article && !stardustCoverAvailable) return;
 
     if (document.querySelector(".journal-bside")) {
         return;

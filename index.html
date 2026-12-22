@@ -15,6 +15,111 @@
     <link rel="stylesheet" href="css/style.css">
 
     <script src="js/main.js" defer></script>
+<style id="homepage-journal-styles">
+
+    #homepage-latest-journal {
+        width: min(1100px, calc(100% - 48px));
+        margin: 30px auto 80px;
+        padding: 42px 0;
+        border-top: 1px solid currentColor;
+        border-bottom: 1px solid currentColor;
+    }
+
+    .home-journal-inner {
+        display: grid;
+        grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+        align-items: center;
+        gap: clamp(28px, 5vw, 65px);
+    }
+
+    .home-journal-cover {
+        display: block;
+        min-width: 0;
+    }
+
+    .home-journal-cover img {
+        display: block;
+        width: 100%;
+        height: auto;
+        box-shadow: 5px 7px 0 #ee438a;
+    }
+
+    .home-journal-kicker,
+    .home-journal-date {
+        font: 700 11px/1.5 "Courier New", monospace;
+        letter-spacing: .12em;
+        margin: 0 0 15px;
+    }
+
+    .home-journal-kicker {
+        color: #ee438a;
+    }
+
+    #homepage-journal-title {
+        font-size: clamp(32px, 4vw, 52px);
+        line-height: 1.05;
+        letter-spacing: -.045em;
+        margin: 0 0 24px;
+    }
+
+    #homepage-journal-title span {
+        color: #ee438a;
+    }
+
+    .home-journal-content h3 {
+        font-family: Georgia, serif;
+        font-size: clamp(26px, 3vw, 38px);
+        line-height: 1.15;
+        margin: 0 0 12px;
+    }
+
+    .home-journal-subtitle {
+        font-family: Georgia, serif;
+        font-size: 21px;
+        font-style: italic;
+        margin: 0 0 20px;
+    }
+
+    .home-journal-excerpt {
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+    }
+
+    .home-journal-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    @media (max-width: 700px) {
+
+        #homepage-latest-journal {
+            width: calc(100% - 40px);
+            margin: 20px auto 45px;
+            padding: 30px 0;
+        }
+
+        .home-journal-inner {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 32px;
+        }
+
+        .home-journal-cover {
+            width: min(100%, 400px);
+            margin-inline: auto;
+        }
+
+        .home-journal-links {
+            flex-direction: column;
+        }
+
+        .home-journal-links a {
+            text-align: center;
+        }
+    }
+
+</style>
 </head>
 
 <body>
@@ -120,7 +225,65 @@
     </main>
 
 
-    <!-- 03. INTELLECTUAL PROPERTY FOOTER -->
+    <section id="homepage-latest-journal"
+         aria-labelledby="homepage-journal-title">
+
+    <div class="home-journal-inner">
+
+        <a class="home-journal-cover"
+           href="journal-006.html">
+            <img src="images/journal-006-cover.png"
+                 alt="Ambition Beyond the Job Description - Entry 006"
+                 loading="lazy"
+                 decoding="async">
+        </a>
+
+        <div class="home-journal-content">
+
+            <p class="home-journal-kicker">
+                THE JOURNAL / ENTRY 006
+            </p>
+
+            <h2 id="homepage-journal-title">
+                Fresh off the press<span>.</span>
+            </h2>
+
+            <p class="home-journal-date">
+                DECEMBER 22, 2026
+            </p>
+
+            <h3>
+                Ambition Beyond the Job Description.
+            </h3>
+
+            <p class="home-journal-subtitle">
+                An asset or a liability?
+            </p>
+
+            <p class="home-journal-excerpt">
+                On ambition, professional identity, and what
+                happens when nurses are given the permission
+                and resources to help shape the future of healthcare.
+            </p>
+
+            <div class="home-journal-links">
+                <a class="button primary-button"
+                   href="journal-006.html">
+                    Read the latest entry &rarr;
+                </a>
+
+                <a class="button secondary-button"
+                   href="journal.html">
+                    Explore the Journal
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- 03. INTELLECTUAL PROPERTY FOOTER -->
 
     <footer class="ip-footer">
 

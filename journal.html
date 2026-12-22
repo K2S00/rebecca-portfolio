@@ -13,6 +13,37 @@
 
     <script src="js/main.js" defer></script>
     <script src="js/journal.js" defer></script>
+    <script src="js/living-zine.js" defer></script>
+
+    <style id="journal-index-living-zine">
+        body.journal-body.lz-enabled > header {
+            position: relative;
+            z-index: 10;
+            background: var(--background);
+        }
+
+        body.journal-body.lz-enabled .journal-page {
+            position: relative;
+            z-index: 2;
+            width: calc(100% - 26px);
+            margin: 16px auto 0;
+            box-shadow: 0 0 30px #241a1640;
+        }
+
+        body.journal-body.lz-enabled.light-mode {
+            --j-paper: #f4f0e6;
+        }
+
+        body.journal-body.lz-enabled:not(.light-mode) {
+            --j-paper: #232323;
+        }
+
+        @media (max-width: 899px) {
+            body.journal-body.lz-enabled .journal-page {
+                margin-top: 0;
+            }
+        }
+    </style>
 
     <style>
         .journal-feature-image.full-feature-image {
@@ -392,7 +423,7 @@
 
             <!-- LATEST ENTRY -->
 
-            <!-- JOURNAL-005-FEATURE-PATCH -->
+            <!-- JOURNAL-006-FEATURE -->
 
 <section class="journal-featured journal-reveal" id="latest-entry">
 
@@ -404,23 +435,23 @@
     <div class="journal-featured-heading">
         <h2>Fresh off the press<span>.</span></h2>
         <span class="journal-entry-index">
-            VOL. 01 / ENTRY 005
+            VOL. 01 / ENTRY 006
         </span>
     </div>
 
     <article class="journal-feature-card">
 
         <a class="journal-feature-image full-feature-image"
-           href="stardust-prototype.html"
-           aria-label="Read Rebellions Are Built on Hope">
+           href="journal-006.html"
+           aria-label="Read Ambition Beyond the Job Description">
 
             <img
-                src="images/journal-005-cover.png"
-                alt="Rebellions Are Built on Hope - Journal Entry 005 original cover artwork."
+                src="images/journal-006-cover.png"
+                alt="Ambition Beyond the Job Description - original Entry 006 cover artwork."
                 fetchpriority="high"
                 decoding="async">
 
-            <span class="zine-image-label">ENTRY 005</span>
+            <span class="zine-image-label">ENTRY 006</span>
         </a>
 
         <div class="journal-feature-content">
@@ -430,29 +461,27 @@
             </span>
 
             <p class="journal-entry-meta">
-                DECEMBER 17, 2026 &middot; 7 MIN READ
+                DECEMBER 22, 2026
             </p>
 
             <p class="journal-entry-category">
-                PERSONAL EDITORIAL &middot; STAR WARS
+                HEALTHCARE &amp; TECHNOLOGY &middot; PERSONAL EDITORIAL
             </p>
 
             <h3>
-                <a href="stardust-prototype.html">
-                    Rebellions Are Built on Hope<span>.</span>
+                <a href="journal-006.html">
+                    Ambition Beyond the Job Description<span>.</span>
                 </a>
             </h3>
 
             <p class="journal-feature-subtitle">
-                Ten years of Rogue One, impossible odds,
-                unlikely heroes, and my favorite sarcastic droid.
+                An asset or a liability?
             </p>
 
             <p class="journal-feature-excerpt">
-                A decade after Rogue One, a reflection on unlikely
-                heroes, complicated histories, hang-gliding,
-                learning to code, and finding the courage to try
-                something new even when the odds aren't in your favor.
+                On ambition, professional identity, and what happens
+                when nurses are given the permission and resources
+                to help shape the future of healthcare.
             </p>
 
             <p class="journal-feature-author">
@@ -460,16 +489,15 @@
             </p>
 
             <a class="journal-read-button"
-               href="stardust-prototype.html">
+               href="journal-006.html">
                 Read the full entry <span>&rarr;</span>
             </a>
 
             <div class="journal-entry-tags">
-                <span>Star Wars</span>
-                <span>Rogue One</span>
-                <span>K-2SO</span>
-                <span>Reinvention</span>
-                <span>Hope</span>
+                <span>Nursing</span>
+                <span>Innovation</span>
+                <span>Ambition</span>
+                <span>Technology</span>
             </div>
 
         </div>
@@ -510,7 +538,7 @@
                                 decoding="async">
 
                             <span class="archive-cover-label">ENTRY 005</span>
-                            <span class="archive-latest-label">LATEST</span>
+
                         </div>
 
                         <div class="journal-archive-card-content">
