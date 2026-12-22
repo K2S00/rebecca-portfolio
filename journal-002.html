@@ -261,9 +261,42 @@
     <link rel="stylesheet" href="css/journal-soundtrack.css">
     <script src="js/journal-soundtrack.js" defer></script>
 <script src="js/living-zine.js" defer></script>
+<link rel="stylesheet" href="css/journal-navigation.css">
+<script src="js/journal-navigation.js" defer></script>
 </head>
 
 <body class="journal-body">
+<header class="journal-portfolio-header"
+        id="journal-portfolio-header">
+    <a class="logo" href="index.html"
+       aria-label="Rebecca Dearry, RN - Home">
+        Rebecca Dearry <span>/ RN</span>
+    </a>
+
+    <button class="journal-menu-toggle"
+            type="button"
+            aria-controls="journal-portfolio-nav"
+            aria-expanded="false"
+            aria-label="Open navigation">
+        <span class="menu-icon" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+        </span>
+    </button>
+
+    <nav id="journal-portfolio-nav"
+         aria-label="Portfolio navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="vision.html">Vision</a>
+        <a href="projects.html">Projects</a>
+        <a href="journal.html" class="active">Journal</a>
+        <a href="resume.html">R&eacute;sum&eacute;</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
 
 <main class="journal-page" id="article-top">
 
