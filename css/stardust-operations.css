@@ -229,3 +229,201 @@
         ) !important;
     }
 }
+
+/* =========================================================
+   STEP 2: LIVING BASE
+   ========================================================= */
+
+.sd-ops-effect {
+    min-height: 16px;
+    margin: 0 0 6px;
+    color: #a8d4ad;
+    font: 11px/16px var(--sd-mono);
+}
+
+.sd-ops-effect:not(:empty)::before {
+    content: "\25B8\00A0";
+    color: var(--sd-gold);
+}
+
+.sd-ops-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid #344e4666;
+    color: var(--sd-cream);
+    font: 11px/15px var(--sd-mono);
+}
+
+#sd-ops-flights .sd-ops-row,
+#sd-ops-drawer-flights .sd-ops-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1.25fr 1fr;
+}
+
+#sd-ops-flights .sd-ops-row span:last-child,
+#sd-ops-drawer-flights .sd-ops-row span:last-child {
+    text-align: right;
+    color: #a8d4ad;
+}
+
+.sd-ops-row.sd-ops-alert span {
+    color: #f0aa9b !important;
+}
+
+#sd-ops-log .sd-ops-row {
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+#sd-ops-log .sd-ops-row span:first-child {
+    color: var(--sd-gold);
+}
+
+/* Status chips look like worn, painted indicator plates */
+
+.sd-ops-chip {
+    min-width: 82px;
+    padding: 0 7px;
+    text-align: center;
+    border: 1px solid currentColor;
+    color: #a8d4ad;
+    font-size: 10px;
+}
+
+[data-status="AIRBORNE"] .sd-ops-chip { color: #8ecfe0; }
+[data-status="REFUELING"] .sd-ops-chip { color: #f3d449; }
+[data-status="HOLDING"] .sd-ops-chip { color: #f0aa9b; }
+
+#sd-ops-gauges {
+    display: block;
+    width: 100%;
+    height: 74px;
+}
+
+#sd-ops-lights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px 8px;
+    margin-top: 9px;
+}
+
+.sd-ops-light {
+    color: var(--sd-cream);
+    font: 10px/12px var(--sd-mono);
+}
+
+.sd-ops-light::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #8fcf9b;
+    box-shadow: 0 0 6px #8fcf9b88;
+}
+
+.sd-ops-light.sd-ops-fault {
+    color: #f3d449;
+}
+
+.sd-ops-light.sd-ops-fault::before {
+    background: #f0a35c;
+    box-shadow: 0 0 7px #f0a35c;
+    animation: sd-ops-blink 1.6s ease-in-out infinite;
+}
+
+@keyframes sd-ops-blink {
+    50% { opacity: .35; }
+}
+
+#sd-ops-drawer {
+    display: none;
+}
+
+@media (max-width: 1179px) {
+
+    #sd-ops-drawer {
+        display: block;
+        margin: 10px 0 4px;
+        padding: 10px 12px;
+        border: 1px solid #54737c;
+        background: #0a1a1f;
+    }
+
+    #sd-ops-drawer-squadrons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 14px;
+    }
+
+    #sd-ops-drawer-squadrons .sd-ops-chip {
+        min-width: 0;
+        padding: 0 4px;
+        font-size: 9px;
+    }
+
+    #sd-ops-drawer .sd-eyebrow:not(:first-child) {
+        margin-top: 9px;
+    }
+}
+
+@media (min-width: 1180px) {
+
+    /* The desk keeps one height, so turning a page never moves
+       anything else in the column. */
+
+    #sd-right #sd-ops-desk {
+        min-height: 232px;
+    }
+
+    #sd-right #sd-mission-state {
+        padding: 2px 0 8px;
+    }
+
+    #sd-right .sd-ops-page .sd-data-row {
+        padding: 4px 0;
+    }
+}
+
+/* Keep the message and the desk together on shorter screens. */
+
+@media (min-width: 1180px) and (max-height: 1000px) {
+
+    #sd-right .sd-message-portrait {
+        height: 66px;
+    }
+
+    #sd-right .sd-message {
+        min-height: 0;
+    }
+
+    #sd-right .sd-message-text {
+        margin: 7px 0;
+        line-height: 1.55;
+    }
+
+    #sd-right .sd-signal-bars {
+        height: 20px;
+        margin: 3px 0;
+    }
+}
+
+@media (min-width: 1180px) and (max-height: 820px) {
+
+    #sd-right #sd-ops-desk {
+        min-height: 186px;
+        padding-block: 10px;
+    }
+
+    #sd-right #sd-mission-state {
+        padding-bottom: 3px;
+    }
+
+    #sd-right #sd-message-panel {
+        padding-block: 10px;
+    }
+}

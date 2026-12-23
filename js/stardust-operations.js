@@ -17,7 +17,7 @@ window.createStardustOperations = function (api) {
 
     const {
         mission, $, random, clamp,
-        desktop, reducedMotion, canvasSurface, drawFighter
+        desktop, reducedMotion, canvasSurface, drawFighter, base
     } = api;
 
     const TAU = Math.PI * 2;
@@ -554,18 +554,24 @@ window.createStardustOperations = function (api) {
     const remoteActive = () =>
         records.some(record => record.feed === "remote");
 
-    function openRecord({kind, count = 1, feed = "yavin", status}) {
+    function openRecord({
+        kind, count = 1, feed = "yavin", status,
+        squadron = "PHOENIX", purpose = "PATROL", unknown = false
+    }) {
 
         if (mission.mode !== "active" || document.hidden) return null;
 
         if (!canFly(kind)) return null;
 
-        if (kind === "tie") feed = "remote";
+        if (kind === "tie") {
+            feed = "remote";
+            squadron = null;
+        }
 
         if (onFeed(feed).length + count > shipLimit()) return null;
 
         const record = {
-            kind, feed, status,
+            kind, feed, status, count, squadron, purpose, unknown,
             opened: mission.time,
 
             /* With motion off, the radar contact and status
@@ -616,6 +622,8 @@ window.createStardustOperations = function (api) {
 
         records.push(record);
 
+        base.flightOpened(record);
+
         refresh();
 
         return record;
@@ -641,7 +649,7 @@ window.createStardustOperations = function (api) {
         for (let i = records.length - 1; i >= 0; i--) {
 
             if (!mission.ships.some(s => s.record === records[i])) {
-                records.splice(i, 1);
+                base.flightClosed(records.splice(i, 1)[0]);
             }
         }
     }
@@ -661,7 +669,8 @@ window.createStardustOperations = function (api) {
             return {
                 a: Math.atan2(y, x),
                 r: Math.hypot(x, y),
-                hostile: ship.type === "tie"
+                hostile: ship.type === "tie" && !ship.record.unknown,
+                unknown: ship.record.unknown
             };
 
         /* Ships join the radar one by one as they come into
@@ -669,8 +678,11 @@ window.createStardustOperations = function (api) {
 
         }).filter(contact => contact.r <= .95);
 
-        setText("sd-contacts",
-            String(mission.contacts.length).padStart(2, "0"));
+        /* No count while the tactical display is down. */
+
+        setText("sd-contacts", base.radarDown()
+            ? "--"
+            : String(mission.contacts.length).padStart(2, "0"));
 
         const current =
             records.find(r => r.feed === "remote") ||
@@ -683,8 +695,15 @@ window.createStardustOperations = function (api) {
                 ? mission.flightNote : "Monitoring Yavin sector");
         }
 
+        const hangar = base.hangarOpen();
+
         setText("sd-ops-feed", feed === "remote"
-            ? "REMOTE SENSOR FEED" : "FLIGHT CORRIDOR");
+            ? "REMOTE SENSOR FEED"
+            : hangar ? "HANGAR DECK" : "FLIGHT CORRIDOR");
+
+        if (hangar) {
+            setText("sd-flight-status", "Ground crew at work, west pad");
+        }
 
         setText("sd-ops-feed-source", feed === "remote"
             ? "Relay 04 // Outer sector" : "External observation // 02");
@@ -780,6 +799,11 @@ window.createStardustOperations = function (api) {
 
     function drawFeed(ctx, w, h) {
 
+        if (base.hangarOpen()) {
+            base.drawHangar(ctx, w, h);
+            return;
+        }
+
         const remote = remoteActive();
 
         onFeed(remote ? "remote" : "yavin").forEach(ship =>
@@ -817,6 +841,17 @@ window.createStardustOperations = function (api) {
                 ? stages[next].message : null;
     }
 
+    /* Seconds until the next schematic message is due. */
+
+    function timeToStage() {
+
+        const next = intel.stage + 1;
+
+        return next > lastStage
+            ? Infinity
+            : stages[next].at / storySpeed - mission.time;
+    }
+
     /* Runs even when motion is paused. */
 
     function clock(dt) {
@@ -843,7 +878,7 @@ window.createStardustOperations = function (api) {
             record.feed === "yavin" && record.kind === "xwing" &&
             mission.time - record.opened < 16);
 
-        if (busy || still()) {
+        if (busy || still() || base.skyReserved()) {
 
             mission.nextAmbientShip = mission.time + 2;
             return;
@@ -851,10 +886,24 @@ window.createStardustOperations = function (api) {
 
         mission.nextAmbientShip = mission.time + random(20, 36);
 
+        /* Only a squadron that is on the ground can launch. */
+
+        const ready = ["RED", "BLUE", "PHOENIX"].filter(name =>
+            !records.some(record => record.squadron === name));
+
+        if (!ready.length) return;
+
+        const pair = Math.random() > .6;
+        const returning = Math.random() > .6;
+
         openRecord({
             kind: "xwing",
-            count: Math.random() > .7 ? 2 : 1,
-            status: "Routine patrol in the corridor"
+            count: pair ? 2 : 1,
+            squadron: ready[Math.floor(Math.random() * ready.length)],
+            purpose: returning ? "RETURNING" : "PATROL",
+            status: returning
+                ? "Patrol returning to base"
+                : "Routine patrol in the corridor"
         });
     }
 
@@ -884,7 +933,7 @@ window.createStardustOperations = function (api) {
 
     return {
         testing, schematic, drawAnnotations, drawSection,
-        setStage, dueStageMessage, openRecord, moveShips,
+        setStage, dueStageMessage, timeToStage, openRecord, moveShips,
         ambientTraffic, clock, refresh, reset, clearShips,
         drawSky, drawFeed,
         get stage() { return intel.stage; },

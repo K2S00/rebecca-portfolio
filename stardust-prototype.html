@@ -5260,6 +5260,8 @@ body.sd-active.sd-light #theme-toggle {
             Awaiting intelligence traffic.
         </div>
 
+        <div id="sd-ops-effect" class="sd-ops-effect"></div>
+
         <div class="sd-signal-bars" aria-hidden="true">
             <span style="height:14px"></span>
             <span style="height:22px"></span>
@@ -5281,13 +5283,15 @@ body.sd-active.sd-light #theme-toggle {
 
     </section>
 
-    <section class="sd-panel">
+    <section class="sd-panel" id="sd-ops-desk">
         <div class="sd-eyebrow">Operations desk</div>
-        <div class="sd-heading">MISSION STATUS</div>
+        <div class="sd-heading" id="sd-ops-desk-title">MISSION STATUS</div>
 
         <div class="sd-mission-state" id="sd-mission-state">
             Intelligence gathering underway.
         </div>
+
+        <div id="sd-ops-page-0" class="sd-ops-page">
 
         <div class="sd-data-row">
             <span>BASE</span>
@@ -5310,6 +5314,25 @@ body.sd-active.sd-light #theme-toggle {
 
         <div class="sd-meter">
             <span id="sd-network-meter"></span>
+        </div>
+
+        </div>
+
+        <div id="sd-ops-page-1" class="sd-ops-page" hidden>
+            <div id="sd-ops-flights" class="sd-ops-board"></div>
+        </div>
+
+        <div id="sd-ops-page-2" class="sd-ops-page" hidden>
+            <div id="sd-ops-squadrons" class="sd-ops-board"></div>
+        </div>
+
+        <div id="sd-ops-page-3" class="sd-ops-page" hidden>
+            <canvas id="sd-ops-gauges" aria-hidden="true"></canvas>
+            <div id="sd-ops-lights"></div>
+        </div>
+
+        <div id="sd-ops-page-4" class="sd-ops-page" hidden>
+            <div id="sd-ops-log" class="sd-ops-board"></div>
         </div>
     </section>
 
@@ -5876,6 +5899,13 @@ body.sd-active.sd-light #theme-toggle {
 
     </div>
 
+    <div id="sd-ops-drawer" aria-label="Base status">
+        <div class="sd-eyebrow">Flight board</div>
+        <div id="sd-ops-drawer-flights" class="sd-ops-board"></div>
+        <div class="sd-eyebrow">Squadrons</div>
+        <div id="sd-ops-drawer-squadrons" class="sd-ops-board"></div>
+    </div>
+
     <div id="sd-history-list"></div>
 
 </section>
@@ -6114,6 +6144,8 @@ body.sd-active.sd-light #theme-toggle {
      aria-live="polite">
 </div>
 
+<script src="js/stardust-script.js"></script>
+<script src="js/stardust-base.js"></script>
 <script src="js/stardust-operations.js"></script>
 <script>
 
@@ -6200,10 +6232,6 @@ body.sd-active.sd-light #theme-toggle {
 
         queue: [],
 
-        bag: [],
-
-        lastGroup: null,
-
         ships: [],
 
         stars: [],
@@ -6277,6 +6305,26 @@ body.sd-active.sd-light #theme-toggle {
        but will not be scheduled in this sample library.
     */
 
+    /* Phase A script: 35 further lines and the order in which
+       conversations may play. See js/stardust-script.js. */
+
+    const script = window.stardustScript;
+
+    script.speakers.forEach(name => activeRoster.add(name));
+    script.recipients.forEach(name => systemRecipients.add(name));
+
+    /* Boards, faults and the hangar camera.
+       See js/stardust-base.js. */
+
+    const base = window.createStardustBase({
+
+        mission, $, random, clamp, choose,
+        desktop, reducedMotion, canvasSurface,
+        drawFighter: drawShip,
+        conversations: script.conversations,
+        library: () => library
+    });
+
     /* Shared event records, schematic stages and ship layer.
        See js/stardust-operations.js. */
 
@@ -6284,8 +6332,10 @@ body.sd-active.sd-light #theme-toggle {
 
         mission, $, random, clamp,
         desktop, reducedMotion, canvasSurface,
-        drawFighter: drawShip
+        drawFighter: drawShip, base
     });
+
+    base.connect(ops);
 
     /* =====================================================
        03. ORIGINAL TRANSMISSIONS
@@ -6387,6 +6437,7 @@ body.sd-active.sd-light #theme-toggle {
             type: "ENGINEERING INTELLIGENCE",
             phase: "recon",
             event: "engineering",
+            effect: "Cross-section added to schematic",
             text:
                 "Recovered another structural data fragment. " +
                 "The original transmission was damaged, " +
@@ -6446,6 +6497,7 @@ body.sd-active.sd-light #theme-toggle {
             type: "INTELLIGENCE VERIFIED",
             phase: "recon",
             event: "stage-2",
+            effect: "Schematic overlay updated",
             portrait: "kleya",
             text:
                 "Packet two is authentic. Same source, same cipher. " +
@@ -6460,6 +6512,7 @@ body.sd-active.sd-light #theme-toggle {
             type: "ENGINEERING INTELLIGENCE",
             phase: "recon",
             event: "stage-3",
+            effect: "Dish outline added to schematic",
             text:
                 "There's a depression in the northern half. " +
                 "I thought the file was damaged. " +
@@ -6474,6 +6527,7 @@ body.sd-active.sd-light #theme-toggle {
             type: "ENCRYPTED // RESTRICTED",
             phase: "recon",
             event: "stage-5",
+            effect: "Sources merged into one model",
             portrait: "kleya",
             text:
                 "It still isn't the plans. Treat it as a sketch " +
@@ -6515,32 +6569,11 @@ body.sd-active.sd-light #theme-toggle {
 
     const library = new Map(
 
-        transmissions
+        [...transmissions, ...script.transmissions]
             .filter(isApprovedTransmission)
             .map(message => [message.id, message])
 
     );
-
-    /*
-       Groups preserve connected conversations.
-       Draven's order always precedes Hera's response.
-       Chopper's telemetry always precedes K-2SO's complaint.
-    */
-
-    const eventGroups = [
-
-        ["DRAVEN-001", "HERA-001"],
-
-        ["CHOPPER-001", "K2-001"],
-
-        ["CASSIAN-001"],
-
-        ["RADDUS-001"],
-
-        ["IMPERIAL-001"],
-
-        ["VEL-001"]
-    ];
 
     /* =====================================================
        04. WEB AUDIO — ORIGINAL PROCEDURAL SOUND DESIGN
@@ -7385,6 +7418,8 @@ body.sd-active.sd-light #theme-toggle {
 
         const {ctx, w, h} = surface;
 
+        if (base.drawRadarFault(ctx, w, h)) return;
+
         const cx = w / 2;
         const cy = h / 2;
         const r = Math.min(w, h) * .47;
@@ -7436,7 +7471,9 @@ body.sd-active.sd-light #theme-toggle {
             const y = cy +
                 Math.sin(contact.a) * contact.r * r;
 
-            ctx.fillStyle = contact.hostile
+            ctx.fillStyle = contact.unknown
+                ? "#f3d449"
+                : contact.hostile
                 ? "#df8f7c"
                 : "#b4e2bf";
 
@@ -7450,6 +7487,8 @@ body.sd-active.sd-light #theme-toggle {
 
             ctx.strokeRect(x - box / 2, y - box / 2, box, box);
         });
+
+        base.drawCourse(ctx, cx, cy, r);
 
         ctx.font = "8px monospace";
         ctx.fillStyle = "#9ab5a4";
@@ -8208,6 +8247,12 @@ body.sd-active.sd-light #theme-toggle {
 
     function applyEvent(event) {
 
+        if (base.applyEvent(event, {setStatus})) {
+
+            ops.refresh();
+            return;
+        }
+
         switch (event) {
 
             case "opening":
@@ -8235,6 +8280,7 @@ body.sd-active.sd-light #theme-toggle {
                 ops.openRecord({
                     kind: "xwing",
                     count: 3,
+                    purpose: "DEPARTING",
                     status: "Three friendly starfighters in corridor"
                 });
 
@@ -8323,6 +8369,7 @@ body.sd-active.sd-light #theme-toggle {
                 ops.openRecord({
                     kind: "xwing",
                     count: 2,
+                    squadron: "RED",
                     status: "Two-ship patrol maintaining coverage"
                 });
 
@@ -8345,6 +8392,7 @@ body.sd-active.sd-light #theme-toggle {
 
                 ops.openRecord({
                     kind: "tie",
+                    purpose: "IMPERIAL",
                     status: "Imperial patrol tracked by remote relay"
                 });
 
@@ -8422,6 +8470,8 @@ body.sd-active.sd-light #theme-toggle {
 
         $("sd-message-text").textContent = message.text;
 
+        base.showEffect(message.effect);
+
         $("sd-message-number").textContent =
             "TRANSMISSION " +
             String(entry.sequence).padStart(3, "0") +
@@ -8471,50 +8521,28 @@ body.sd-active.sd-light #theme-toggle {
         syncComms();
     }
 
-    function refillTransmissionBag() {
-
-        mission.bag = shuffle(
-            eventGroups.map((_, index) => index)
-        );
-
-        if (
-            mission.bag.length > 1 &&
-            mission.bag[0] === mission.lastGroup
-        ) {
-
-            [
-                mission.bag[0],
-                mission.bag[1]
-            ] = [
-                mission.bag[1],
-                mission.bag[0]
-            ];
-        }
-    }
-
     function nextTransmission() {
 
         if (mission.mode !== "active") return;
 
-        const stageMessage = mission.queue.length
-            ? null : ops.dueStageMessage();
+        if (mission.queue.length === 0) {
 
-        if (stageMessage) {
+            const stageMessage = ops.dueStageMessage();
 
-            mission.queue = [stageMessage];
+            const conversation = stageMessage
+                ? [stageMessage]
+                : base.nextConversation(ops.stage, ops.timeToStage());
 
-        } else if (mission.queue.length === 0) {
+            /* Nothing fits before the next schematic update, so
+               the channel stays quiet for a moment. */
 
-            if (mission.bag.length === 0) {
-                refillTransmissionBag();
+            if (!conversation) {
+
+                mission.nextSignal = mission.time + 2;
+                return;
             }
 
-            const index = mission.bag.shift();
-
-            mission.lastGroup = index;
-
-            mission.queue =
-                [...eventGroups[index]];
+            mission.queue = conversation;
         }
 
         const id = mission.queue.shift();
@@ -8522,17 +8550,14 @@ body.sd-active.sd-light #theme-toggle {
         deliverTransmission(id);
 
         /*
-           Connected messages follow more quickly.
-           Unrelated events use a longer cooldown.
+           Replies follow once the line has been readable.
+           New conversations wait longer.
         */
 
-        mission.nextSignal =
-            mission.time +
-            (
-                mission.queue.length
-                    ? random(7, 10)
-                    : random(15, 23)
-            );
+        const reading = base.hold(library.get(id).text);
+
+        mission.nextSignal = mission.time + reading +
+            (mission.queue.length ? 0 : random(5, 10));
     }
 
     function renderHistory() {
@@ -8940,10 +8965,6 @@ body.sd-active.sd-light #theme-toggle {
 
         mission.queue = [];
 
-        mission.bag = [];
-
-        mission.lastGroup = null;
-
         mission.transmissionCount = 0;
 
         mission.highlighted = false;
@@ -8971,8 +8992,7 @@ body.sd-active.sd-light #theme-toggle {
         makeStars();
 
         ops.reset();
-
-        refillTransmissionBag();
+        base.reset();
 
 
 
@@ -9087,8 +9107,6 @@ mission.time = 0;
 
         mission.queue = [];
 
-        mission.bag = [];
-
         mission.flightUntil = 0;
 
         ops.clearShips();
@@ -9169,6 +9187,7 @@ mission.time = 0;
         }
 
         ops.clock(dt);
+        base.clock(dt);
 
         if (mission.paused ||
             reducedMotion.matches) return;
@@ -9200,6 +9219,8 @@ mission.time = 0;
             drawRadar();
 
             drawFlight();
+
+            base.drawGauges();
 
         } else {
 
