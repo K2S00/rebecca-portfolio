@@ -52,7 +52,8 @@ window.createStardustOperations = function (api) {
        for the Rebellion until after Scarif.
 
        Story clock: Scarif handover at 4:00, vulnerability
-       analysis complete at 6:00 (both arrive in Step 4).
+       analysis complete at 6:00 (both arrive in Step 4). The
+       channel is already kept clear for the handover.
        ===================================================== */
 
     const stages = [
@@ -99,6 +100,7 @@ window.createStardustOperations = function (api) {
     ];
 
     const lastStage = stages.length - 1;
+    const handoverAt = 240;
 
     const intel = {
         stage: 1,
@@ -548,6 +550,11 @@ window.createStardustOperations = function (api) {
 
     const shipLimit = () => desktop.matches ? 16 : 6;
 
+    /* One limit for every ship on every feed. */
+
+    const hasRoom = count =>
+        mission.ships.length + count <= shipLimit();
+
     const onFeed = feed =>
         mission.ships.filter(ship => ship.feed === feed);
 
@@ -568,7 +575,7 @@ window.createStardustOperations = function (api) {
             squadron = null;
         }
 
-        if (onFeed(feed).length + count > shipLimit()) return null;
+        if (!hasRoom(count)) return null;
 
         const record = {
             kind, feed, status, count, squadron, purpose, unknown,
@@ -702,7 +709,7 @@ window.createStardustOperations = function (api) {
             : hangar ? "HANGAR DECK" : "FLIGHT CORRIDOR");
 
         if (hangar) {
-            setText("sd-flight-status", "Ground crew at work, west pad");
+            setText("sd-flight-status", "Camera on the west pad");
         }
 
         setText("sd-ops-feed-source", feed === "remote"
@@ -841,15 +848,16 @@ window.createStardustOperations = function (api) {
                 ? stages[next].message : null;
     }
 
-    /* Seconds until the next schematic message is due. */
+    /* Seconds until the next fixed story moment: a schematic
+       message or the handover. Conversations must end by then. */
 
     function timeToStage() {
 
         const next = intel.stage + 1;
+        const at = next > lastStage ? handoverAt : stages[next].at;
+        const left = at / storySpeed - mission.time;
 
-        return next > lastStage
-            ? Infinity
-            : stages[next].at / storySpeed - mission.time;
+        return next > lastStage && left < -1 ? Infinity : left;
     }
 
     /* Runs even when motion is paused. */
@@ -933,7 +941,7 @@ window.createStardustOperations = function (api) {
 
     return {
         testing, schematic, drawAnnotations, drawSection,
-        setStage, dueStageMessage, timeToStage, openRecord, moveShips,
+        setStage, dueStageMessage, timeToStage, hasRoom, openRecord, moveShips,
         ambientTraffic, clock, refresh, reset, clearShips,
         drawSky, drawFeed,
         get stage() { return intel.stage; },

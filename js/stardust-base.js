@@ -36,6 +36,12 @@ window.createStardustBase = function (api) {
 
     const hold = text => clamp(3.6 + text.length * .052, 6.5, 10);
 
+    /* A conversation is only offered when every one of its lines
+       passed the page's approval check. */
+
+    const complete = conversation =>
+        conversation.ids.every(id => library().has(id));
+
     const lengthOf = ids => ids.reduce(
         (sum, id) => sum + hold(library().get(id).text), 0
     );
@@ -48,7 +54,8 @@ window.createStardustBase = function (api) {
 
         const eligible = index => {
             const c = conversations[index];
-            return stage >= c.from && stage <= c.to && index !== last;
+            return complete(c) &&
+                stage >= c.from && stage <= c.to && index !== last;
         };
 
         const all = conversations.map((_, i) => i).filter(eligible);
@@ -58,7 +65,7 @@ window.createStardustBase = function (api) {
         }
 
         const ready = all.filter(i => !played.has(i) &&
-            lengthOf(conversations[i].ids) <= timeLeft + 5);
+            lengthOf(conversations[i].ids) <= timeLeft + 2);
 
         /* A flight cannot be ordered while departures are held or
            while its own squadron is still in the air. */
@@ -71,7 +78,7 @@ window.createStardustBase = function (api) {
         if (!open.length) {
 
             open.push(...all.filter(i =>
-                lengthOf(conversations[i].ids) <= timeLeft + 5 &&
+                lengthOf(conversations[i].ids) <= timeLeft + 2 &&
                 conversations[i].ids.every(id => canRun(library().get(id)))));
         }
 
@@ -88,17 +95,30 @@ window.createStardustBase = function (api) {
         "return-red": "RED", "xwing": "PHOENIX", "fleet": "RED"
     };
 
+    const flightSize = {
+        "depart-blue": 3, "patrol-blue": 2,
+        "return-red": 2, "xwing": 3, "fleet": 2
+    };
+
     function canRun(message) {
 
         const squadron = flights[message.event];
 
         if (squadron) {
             return state.hold === 0 &&
+                ops.hasRoom(flightSize[message.event]) &&
                 !ops.records.some(r => r.squadron === squadron) &&
                 ops.records.filter(r => r.feed === "yavin").length < 2;
         }
 
         if (["unknown", "imperial"].includes(message.event)) {
+            return ops.hasRoom(1) &&
+                !ops.records.some(r => r.feed === "remote");
+        }
+
+        /* The camera is announced, so it must be free to show. */
+
+        if (message.event === "hangar") {
             return !ops.records.some(r => r.feed === "remote");
         }
 
@@ -130,6 +150,7 @@ window.createStardustBase = function (api) {
             pinnedUntil: 0,
             hangarFrom: 0,
             hangarUntil: 0,
+            hangarCalled: 0,
             nextHangar: 26,
             flights: [],
             log: [],
@@ -223,12 +244,21 @@ window.createStardustBase = function (api) {
 
     /* =====================================================
        03. EVENTS
-       Returns true when the event belongs to this module.
+       Returns undefined when the event is not handled here,
+       true when it happened and false when it could not.
        ===================================================== */
 
-    function applyEvent(event, api2) {
+    /* A flight is only announced if it really launched. */
 
-        const {setStatus} = api2;
+    function launch(flight, announce, setStatus) {
+
+        if (!ops.openRecord(flight)) return false;
+
+        setStatus(announce);
+        return true;
+    }
+
+    function applyEvent(event, {setStatus}) {
 
         switch (event) {
 
@@ -236,34 +266,34 @@ window.createStardustBase = function (api) {
                 return true;
 
             case "depart-blue":
-                ops.openRecord({
+                return launch({
                     kind: "xwing", count: 3, squadron: "BLUE",
                     purpose: "DEPARTING",
                     status: "Blue flight departing, three ships"
-                });
-                setStatus("Blue flight cleared for departure.");
-                return true;
+                }, "Blue flight cleared for departure.", setStatus);
 
             case "patrol-blue":
-                ops.openRecord({
+                return launch({
                     kind: "xwing", count: 2, squadron: "BLUE",
                     purpose: "PATROL",
                     status: "Blue patrol on the perimeter"
-                });
-                setStatus("Perimeter patrol under discussion.");
-                return true;
+                }, "Perimeter patrol under discussion.", setStatus);
 
             case "return-red":
-                ops.openRecord({
+                return launch({
                     kind: "xwing", count: 2, squadron: "RED",
                     purpose: "RETURNING",
                     status: "Red flight returning, two ships"
-                });
-                setStatus("Red flight cleared to approach.");
-                return true;
+                }, "Red flight cleared to approach.", setStatus);
 
             case "hangar":
-                state.nextHangar = mission.time;
+                /* Cuts to the hangar at once, even while the flight
+                   it is waiting for is still in the sky. */
+
+                if (ops.records.some(r => r.feed === "remote")) return false;
+
+                state.hangarCalled = mission.time + 12;
+                state.nextHangar = mission.time + random(34, 55);
                 setStatus("West pad being cleared.");
                 return true;
 
@@ -300,13 +330,11 @@ window.createStardustBase = function (api) {
                 return true;
 
             case "unknown":
-                ops.openRecord({
+                return launch({
                     kind: "tie", unknown: true,
                     purpose: "UNIDENTIFIED",
                     status: "Unidentified contact, relay 04"
-                });
-                setStatus("Unidentified contact in the outer sector.");
-                return true;
+                }, "Unidentified contact in the outer sector.", setStatus);
 
             case "hold":
                 state.hold = mission.time + 30;
@@ -343,7 +371,19 @@ window.createStardustBase = function (api) {
                 return true;
         }
 
-        return false;
+        return undefined;
+    }
+
+    /* Ends anything a conversation left open. Used when it is cut
+       short, and when the mission is aborted. */
+
+    function standDown() {
+
+        clearFault();
+        state.hold = 0;
+        state.course = null;
+        state.hangarCalled = 0;
+        state.hangarUntil = 0;
     }
 
     function startFault(kind, limit) {
@@ -565,8 +605,13 @@ window.createStardustBase = function (api) {
         {x: .27, y: .50, rx: .13, ry: .40, pace: -.10, from: 5.2, tone: "#b9b3a0"}
     ];
 
+    /* Called by a message: shown at once. Otherwise only while the
+       sky is empty. The remote feed always comes first. */
+
     const hangarOpen = () =>
-        state.hangarUntil > mission.time && !ops.records.length;
+        !ops.records.some(r => r.feed === "remote") &&
+        (state.hangarCalled > mission.time ||
+            (state.hangarUntil > mission.time && !ops.records.length));
 
     /* An overhead camera, because the approved X-wing artwork is
        drawn from above. */
@@ -826,6 +871,17 @@ window.createStardustBase = function (api) {
 
         const t = mission.time;
 
+        /* Pause Motion also stops these countdowns. The lines that
+           end them still arrive. Reduced motion is not a pause, so
+           there they run as normal. */
+
+        if (mission.paused && !reducedMotion.matches) {
+
+            state.faultUntil += dt;
+            state.courseUntil += dt;
+            if (state.hold) state.hold += dt;
+        }
+
         /* A fault or hold can never outlive its limit, even if the
            conversation that would clear it is interrupted. */
 
@@ -859,7 +915,7 @@ window.createStardustBase = function (api) {
 
     return {
         connect(value) { ops = value; },
-        nextConversation, hold, canRun, applyEvent, reset, clock,
+        nextConversation, hold, canRun, applyEvent, standDown, reset, clock,
         flightOpened, flightClosed, drawGauges, drawHangar, hangarOpen,
         drawRadarFault, drawCourse,
 

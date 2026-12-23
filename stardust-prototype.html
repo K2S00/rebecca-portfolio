@@ -6226,6 +6226,10 @@ body.sd-active.sd-light #theme-toggle {
 
         lastSignal: 0,
 
+        lastReading: 0,
+
+        waited: 0,
+
         nextAmbientShip: 0,
 
         history: [],
@@ -8247,10 +8251,12 @@ body.sd-active.sd-light #theme-toggle {
 
     function applyEvent(event) {
 
-        if (base.applyEvent(event, {setStatus})) {
+        const handled = base.applyEvent(event, {setStatus});
+
+        if (handled !== undefined) {
 
             ops.refresh();
-            return;
+            return handled;
         }
 
         switch (event) {
@@ -8277,12 +8283,12 @@ body.sd-active.sd-light #theme-toggle {
 
             case "xwing":
 
-                ops.openRecord({
+                if (!ops.openRecord({
                     kind: "xwing",
                     count: 3,
                     purpose: "DEPARTING",
                     status: "Three friendly starfighters in corridor"
-                });
+                })) return false;
 
                 setStatus(
                     "Phoenix reconnaissance flight deployed."
@@ -8366,12 +8372,12 @@ body.sd-active.sd-light #theme-toggle {
 
             case "fleet":
 
-                ops.openRecord({
+                if (!ops.openRecord({
                     kind: "xwing",
                     count: 2,
                     squadron: "RED",
                     status: "Two-ship patrol maintaining coverage"
-                });
+                })) return false;
 
                 setStatus(
                     "Fleet support vessels ready."
@@ -8383,18 +8389,18 @@ body.sd-active.sd-light #theme-toggle {
 
             case "imperial":
 
+                if (!ops.openRecord({
+                    kind: "tie",
+                    purpose: "IMPERIAL",
+                    status: "Imperial patrol tracked by remote relay"
+                })) return false;
+
                 mission.alertUntil =
                     mission.time + 12;
 
                 $("sd-alert").textContent = "ELEVATED";
 
                 $("sd-alert").style.color = "#df937f";
-
-                ops.openRecord({
-                    kind: "tie",
-                    purpose: "IMPERIAL",
-                    status: "Imperial patrol tracked by remote relay"
-                });
 
                 setStatus(
                     "Imperial traffic intercepted. Monitor channel."
@@ -8421,6 +8427,8 @@ body.sd-active.sd-light #theme-toggle {
         }
 
         ops.refresh();
+
+        return true;
     }
 
     /* =====================================================
@@ -8470,8 +8478,6 @@ body.sd-active.sd-light #theme-toggle {
 
         $("sd-message-text").textContent = message.text;
 
-        base.showEffect(message.effect);
-
         $("sd-message-number").textContent =
             "TRANSMISSION " +
             String(entry.sequence).padStart(3, "0") +
@@ -8513,7 +8519,11 @@ body.sd-active.sd-light #theme-toggle {
             "New intelligence transmission from " +
             message.sender;
 
-        applyEvent(message.event);
+        /* The note under a message appears only if it happened. */
+
+        const happened = applyEvent(message.event) !== false;
+
+        base.showEffect(happened ? message.effect : "");
 
 
 
@@ -8521,9 +8531,32 @@ body.sd-active.sd-light #theme-toggle {
         syncComms();
     }
 
-    function nextTransmission() {
+    /* force is used only by the TEST NEXT review button. It never
+       waits, so every press delivers a line. */
+
+    function nextTransmission(force = false) {
 
         if (mission.mode !== "active") return;
+
+        /* A line that needs a clear corridor waits briefly for it.
+           If that takes too long, the conversation is dropped and
+           whatever it left open is tidied up. */
+
+        if (mission.queue.length &&
+            !base.canRun(library.get(mission.queue[0]))) {
+
+            if (!force && mission.waited < 6 && ops.timeToStage() > 12) {
+
+                mission.waited += 1;
+                mission.nextSignal = mission.time + 1;
+                return;
+            }
+
+            mission.queue = [];
+            base.standDown();
+        }
+
+        mission.waited = 0;
 
         if (mission.queue.length === 0) {
 
@@ -8531,7 +8564,9 @@ body.sd-active.sd-light #theme-toggle {
 
             const conversation = stageMessage
                 ? [stageMessage]
-                : base.nextConversation(ops.stage, ops.timeToStage());
+                : base.nextConversation(
+                    ops.stage, force ? Infinity : ops.timeToStage()
+                );
 
             /* Nothing fits before the next schematic update, so
                the channel stays quiet for a moment. */
@@ -8555,6 +8590,8 @@ body.sd-active.sd-light #theme-toggle {
         */
 
         const reading = base.hold(library.get(id).text);
+
+        mission.lastReading = reading;
 
         mission.nextSignal = mission.time + reading +
             (mission.queue.length ? 0 : random(5, 10));
@@ -9109,6 +9146,8 @@ mission.time = 0;
 
         mission.flightUntil = 0;
 
+        base.standDown();
+
         ops.clearShips();
 
         mission.lastFrame = 0;
@@ -9149,7 +9188,7 @@ mission.time = 0;
 
         const stageReady =
             mission.queue.length === 0 &&
-            mission.time - mission.lastSignal >= 9 &&
+            mission.time - mission.lastSignal >= mission.lastReading &&
             ops.dueStageMessage();
 
         if (mission.time >= mission.nextSignal || stageReady) {
@@ -9343,7 +9382,9 @@ mission.time = 0;
         $("sd-log-button").focus({preventScroll: true});
     });
 
-    $("sd-next-signal").addEventListener("click", nextTransmission);
+    $("sd-next-signal").addEventListener(
+        "click", () => nextTransmission(true)
+    );
 
     /* STARDUST SABER SOUND V1 START */
 function stardustSoundIsMuted() {

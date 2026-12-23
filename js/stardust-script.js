@@ -52,7 +52,7 @@ window.stardustScript = (() => {
             "Flight Operations", "BASE NOTICE",
             "Ground crew to the west pad. And whoever parked a loader " +
             "on it, please unpark it.",
-            {event: "hangar", effect: "Hangar camera on standby"}),
+            {event: "hangar", effect: "Hangar camera on the west pad"}),
 
         /* Relay fault */
 
@@ -161,7 +161,7 @@ window.stardustScript = (() => {
 
         line("CHOPPER-010", "Chopper / C1-10P", "General Hera Syndulla",
             "Flight Deck", "UNSCHEDULED TELEMETRY",
-            "[WOMP-BRRRT] Inventory adjusted. Explanation not included.",
+            "[WOMP—BRRRT—WOP] Inventory adjusted. Explanation not included.",
             {event: "fault-clear", effect: "Fuel reserve corrected"}),
 
         /* Probable, not confirmed */
