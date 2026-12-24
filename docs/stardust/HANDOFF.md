@@ -1,6 +1,6 @@
 # Project Stardust: handoff
 
-Last updated: December 23, 2026
+Last updated: December 24, 2026
 
 ## Status
 
@@ -17,15 +17,25 @@ Step 2 is built on top of Step 1, so its branch contains both. The code ChatGPT 
 
 ## Before merging
 
-- [ ] Independent review of commits `872e64f` and `aa014f6`
-- [ ] Real Spotify playback in a real browser, on desktop and iPhone:
+- [ ] ChatGPT and Google AI sign-off on the test results below
+- [ ] Becks listens to real Spotify playback, signed in, on desktop and iPhone:
   - music plays from the B-Side
   - it moves to the next track by itself
   - it keeps playing through Stardust activation, intro skip, side switch, Pause Motion and Abort Mission
   - the desktop boombox floats and docks correctly
 - [ ] Becks's final approval
 
-Automated tests used a stand-in player, because the test browser blocks Spotify. The stand-in was never reloaded, removed or interrupted. Real playback is still unverified.
+## Test results, December 24, 2026 (code commit `aa014f6`)
+
+- **Flight fix:** each flight closes exactly once on resize, reduced motion, abort and normal exit. The resize checks fail on the code before the fix.
+- **Repeated use:** 30 start and abort cycles left no Stardust animation loop, timer, flight, ship or open intro audio behind. Listeners, page elements and memory stayed steady.
+- **Living Zine loop:** one animation loop always runs on this page, including while the tab is hidden. It belongs to `js/living-zine.js` and is the same on `main`. It is not a Stardust leak.
+- **Real Spotify player** (Chromium, signed out, 30-second clips): the position advanced, pause and resume worked while floating, the next track started by itself, and entering and leaving Stardust did not restart the song.
+- **Lightsaber:** plays once per tap and reuses one sound. Tested with a stand-in player, which kept running.
+- **Phone sizes** (390 x 844, 320 x 568, 844 x 390, touch, Chromium with a stand-in player): the player was never reloaded.
+- **Boombox overlap at 1440 x 900:** same size, position and covered text as `main` at `0b08b4d`. Existing behavior, left alone.
+
+Not verified: audible sound, full-length tracks, signed-in playback, and Safari on a real iPhone.
 
 On phones, the floating player is hidden while Stardust is active. `main` does the same.
 
@@ -52,6 +62,8 @@ New names start with `sd-ops-`. Add `?sd-test` to the page address to show TEST 
 - **Speakers:** living characters who are part of the Rebellion at that moment. The exclusion list from the original handoff applies. Kleya, Vel and Wilmon may speak in both phases.
 - **Krennic's message:** credited to an unnamed Imperial relay.
 - **Intro:** timing, text and audio unchanged. No new sound button.
+- **Lightsaber:** keep the original sound when switching sides, including while Spotify plays. Volume, timing and behavior unchanged. Closed December 24, 2026.
+- **Review order:** Claude, then ChatGPT, then Google AI, then back to Claude, until all four team members agree. Becks makes the final decision.
 
 ## Do not change without evidence of a regression and Becks's approval
 
@@ -68,7 +80,3 @@ Spotify, the B-Side player, Living Zine, navigation, journal text, the cinematic
 
 - Pink sender names score 4.36 against a 4.5 contrast target. This is the existing brand pink.
 - At 1280 x 720, the longest messages can need up to 24 px of scrolling in the right column.
-
-## Open question for Becks
-
-- The lightsaber sound plays when switching sides in Stardust, as it does on `main`. Keep it?
