@@ -9,15 +9,15 @@ Last updated: December 24, 2026
 | 1. Foundation | Live | `stardust-step-1-foundation` | `fe76175` |
 | 2. Living base | Live since December 24, 2026 | `stardust-step-2-living-base` | `b359ee8` on `main` |
 | 3. Encounters | Live since December 24, 2026 | `stardust-step-3-encounters` | `0589da3` on `main` |
-| 4. Final analysis | Built, waiting for Becks to test the preview. Not merged | `stardust-step-4-final-analysis` | See the branch |
+| 4. Final analysis | Live since December 24, 2026 | `stardust-step-4-final-analysis` | The merge "Release Project Stardust Step 4" on `main` |
 
-**Nothing merges into `main` without Becks's explicit yes.** Pushing to `main` publishes automatically. `main` is at `0589da3`. To undo Step 3 alone, revert that merge.
+**Nothing merges into `main` without Becks's explicit yes.** Pushing to `main` publishes automatically. To undo Step 4 alone, revert its merge on `main`. Undo Step 3 (`0589da3`) only after Step 4, because Step 4 builds on it.
 
 Reviews now go between ChatGPT and Claude through Becks. Google AI makes the images.
 
 ## Step 4 in short
 
-- **Timing:** Becks chose a 2-minute story on December 24, 2026, replacing 2:30. She will review it after seeing the whole animation. Change `storyClock` in `js/stardust-operations.js`, and `windows` in `js/stardust-fleet.js` for the ships.
+- **Timing:** Becks chose a 2-minute story on December 24, 2026, replacing 2:30. She approved it for release the same day, after seeing the preview. Change `storyClock` in `js/stardust-operations.js`, and `windows` in `js/stardust-fleet.js` for the ships.
 - **Order:** the sketch grows at 0:14, 0:28, 0:42 and 0:56. Star Destroyer at 0:15. Dogfight at 0:57. Stolen plans arrive at 1:28 and fill the model from the bottom up. Complete at 2:00, with the weakness marked.
 - **After 2:00:** the Ghost (about one visit in three) or the Hammerhead crosses after its message, at about 2:20.
 - **Phones:** the model also shows in the sky strip from 1:28 until about 2:20, because the schematic can be scrolled out of sight.
