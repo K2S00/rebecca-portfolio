@@ -105,9 +105,8 @@ window.createStardustBase = function (api) {
         const squadron = flights[message.event];
 
         if (squadron) {
-            return state.hold === 0 &&
+            return readiness(squadron) === "READY" &&
                 ops.hasRoom(flightSize[message.event]) &&
-                !ops.records.some(r => r.squadron === squadron) &&
                 ops.records.filter(r => r.feed === "yavin").length < 2;
         }
 
@@ -923,6 +922,10 @@ window.createStardustBase = function (api) {
 
         /* No routine launch while departures are held, or while a
            conversation is about to order a flight of its own. */
+
+        /* Not airborne, holding or refueling. */
+
+        squadronReady: name => readiness(name) === "READY",
 
         skyReserved: () => state.hold > 0 ||
             mission.queue.some(id => flights[library().get(id).event]),

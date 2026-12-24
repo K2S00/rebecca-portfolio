@@ -896,10 +896,14 @@ window.createStardustOperations = function (api) {
 
         /* Only a squadron that is on the ground can launch. */
 
-        const ready = ["RED", "BLUE", "PHOENIX"].filter(name =>
-            !records.some(record => record.squadron === name));
+        const ready = ["RED", "BLUE", "PHOENIX"]
+            .filter(base.squadronReady);
 
-        if (!ready.length) return;
+        if (!ready.length) {
+
+            mission.nextAmbientShip = mission.time + 2;
+            return;
+        }
 
         const pair = Math.random() > .6;
         const returning = Math.random() > .6;

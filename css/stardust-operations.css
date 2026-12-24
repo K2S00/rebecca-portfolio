@@ -571,3 +571,11 @@ body.sd-motion-paused .sd-ops-light.sd-ops-fault::before {
         line-height: 1.36;
     }
 }
+
+/* The cover caption and issue line kept their dark-mode cream in
+   Light Side, so they could not be read on the cream paper. */
+
+body.sd-active.sd-light .j005-cover figcaption,
+body.sd-active.sd-light .j005-issue-strip {
+    color: #645b53;
+}
