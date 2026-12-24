@@ -572,10 +572,13 @@ body.sd-motion-paused .sd-ops-light.sd-ops-fault::before {
     }
 }
 
-/* The cover caption and issue line kept their dark-mode cream in
-   Light Side, so they could not be read on the cream paper. */
+/* Light Side: the issue line was cream on cream paper, and the
+   cover caption was dark on its own dark strip. */
 
-body.sd-active.sd-light .j005-cover figcaption,
 body.sd-active.sd-light .j005-issue-strip {
     color: #645b53;
+}
+
+body.sd-active.sd-light .j005-cover figcaption {
+    color: #f4efe2;
 }
