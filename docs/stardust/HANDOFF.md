@@ -7,17 +7,17 @@ Last updated: December 23, 2026
 | Step | State | Branch | Code commit |
 | --- | --- | --- | --- |
 | 1. Foundation | Pushed, not merged | `stardust-step-1-foundation` | `fe76175` |
-| 2. Living base | In independent review, not merged | `stardust-step-2-living-base` | `872e64fc86ed10ace9391900c272537f94727e2f` |
+| 2. Living base | In independent review, not merged | `stardust-step-2-living-base` | `aa014f6e4c8c925f0ebaf53f89062c7fb806c146` |
 | 3. Encounters | Not started, needs Becks's go-ahead | | |
 | 4. Final analysis | Not started | | |
 
-Step 2 is built on top of Step 1, so its branch contains both. The code ChatGPT inspected first was `6e46bb5`. The only code change since is `872e64f`, which closes open flights on the boards when ships are cleared by a resize, reduced motion or an abort.
+Step 2 is built on top of Step 1, so its branch contains both. The code ChatGPT inspected first was `6e46bb5`. Code changes since: `872e64f` closes open flights on the boards when ships are cleared by a resize, reduced motion or an abort, and `aa014f6` speeds up the story clock.
 
 **Do not merge into `main` or deploy until Becks approves.** `main` is still at `0b08b4d`.
 
 ## Before merging
 
-- [ ] Independent review of the fix in commit `872e64f`
+- [ ] Independent review of commits `872e64f` and `aa014f6`
 - [ ] Real Spotify playback in a real browser, on desktop and iPhone:
   - music plays from the B-Side
   - it moves to the next track by itself
@@ -43,7 +43,7 @@ New names start with `sd-ops-`. Add `?sd-test` to the page address to show TEST 
 
 ## Decisions
 
-- **Story clock:** schematic stages at 0:00, 0:50, 1:40, 2:30 and 3:20. Scarif handover at 4:00 and finished analysis at 6:00, both built in Step 4.
+- **Story clock:** schematic stages at 0:00, 0:20, 0:40, 1:00 and 1:20. Scarif handover at 1:45 and finished analysis at 2:30, both built in Step 4. Becks chose these times on December 23, 2026, because she expects visits of about 3 minutes. A stage can land up to 2 seconds late so the message before it stays readable.
 - **Schematic:** never complete before Scarif. It stops at 90 of 96 sections.
 - **Combat:** Imperial ships appear only on a labeled remote feed, never over Yavin IV.
 - **Ships:** only the original X-wing and TIE fighter fly. Their `drawShip()` code is unchanged from `f3327ff` and `e94736c`.
