@@ -7,17 +7,17 @@ Last updated: December 23, 2026
 | Step | State | Branch | Code commit |
 | --- | --- | --- | --- |
 | 1. Foundation | Pushed, not merged | `stardust-step-1-foundation` | `fe76175` |
-| 2. Living base | Approved for independent review, not merged | `stardust-step-2-living-base` | `6e46bb54efcaf934f376dc8944d1920e8271379d` |
+| 2. Living base | In independent review, not merged | `stardust-step-2-living-base` | `872e64fc86ed10ace9391900c272537f94727e2f` |
 | 3. Encounters | Not started, needs Becks's go-ahead | | |
 | 4. Final analysis | Not started | | |
 
-Step 2 is built on top of Step 1, so its branch contains both. Commits after `6e46bb5` on the Step 2 branch change documentation only.
+Step 2 is built on top of Step 1, so its branch contains both. The code ChatGPT inspected first was `6e46bb5`. The only code change since is `872e64f`, which closes open flights on the boards when ships are cleared by a resize, reduced motion or an abort.
 
 **Do not merge into `main` or deploy until Becks approves.** `main` is still at `0b08b4d`.
 
 ## Before merging
 
-- [ ] Independent review of commit `6e46bb5`
+- [ ] Independent review of the fix in commit `872e64f`
 - [ ] Real Spotify playback in a real browser, on desktop and iPhone:
   - music plays from the B-Side
   - it moves to the next track by itself
