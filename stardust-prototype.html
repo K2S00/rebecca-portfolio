@@ -4918,6 +4918,7 @@ body.sd-active.sd-light #theme-toggle {
 <link rel="stylesheet" href="css/style.css">
 <script src="js/living-zine.js" defer></script>
 <link rel="stylesheet" href="css/journal-navigation.css">
+<link rel="stylesheet" href="css/stardust-operations.css">
 <script src="js/journal-navigation.js" defer></script>
 </head>
 
@@ -5112,6 +5113,7 @@ body.sd-active.sd-light #theme-toggle {
 
 <div id="sd-world" hidden aria-hidden="true">
     <canvas id="sd-stars"></canvas>
+    <canvas id="sd-ops-traffic"></canvas>
 </div>
 
 <!-- =====================================================
@@ -5168,17 +5170,22 @@ body.sd-active.sd-light #theme-toggle {
 
         <canvas id="sd-hologram"
                 class="sd-canvas sd-holo-canvas"
-                aria-label="Rotating Death Star intelligence reconstruction">
+                aria-label="Incomplete wireframe of an unidentified Imperial structure">
         </canvas>
 
         <div class="sd-data-row">
             <span>DATA INTEGRITY</span>
-            <span id="sd-integrity">38%</span>
+            <span id="sd-integrity">12%</span>
         </div>
 
         <div class="sd-data-row">
             <span>MODEL STATUS</span>
-            <span>INCOMPLETE</span>
+            <span id="sd-ops-model">UNIDENTIFIED</span>
+        </div>
+
+        <div class="sd-data-row">
+            <span>DIAMETER</span>
+            <span id="sd-ops-diameter">UNKNOWN</span>
         </div>
 
         <div class="sd-data-row">
@@ -5187,8 +5194,22 @@ body.sd-active.sd-light #theme-toggle {
         </div>
     </section>
 
+    <section id="sd-ops-corridor" class="sd-panel">
+        <div class="sd-eyebrow" id="sd-ops-feed-source">External observation // 02</div>
+        <div class="sd-heading" id="sd-ops-feed">FLIGHT CORRIDOR</div>
+
+        <canvas id="sd-flight"
+                class="sd-canvas sd-flight-canvas"
+                aria-label="Spacecraft crossing the flight corridor">
+        </canvas>
+
+        <div class="sd-small" id="sd-flight-status">
+            Monitoring Yavin sector
+        </div>
+    </section>
+
     <section class="sd-panel">
-        <div class="sd-eyebrow">Flight operations // 02</div>
+        <div class="sd-eyebrow">Flight operations // 03</div>
         <div class="sd-heading">TACTICAL TRACKING</div>
 
         <canvas id="sd-radar"
@@ -5198,26 +5219,12 @@ body.sd-active.sd-light #theme-toggle {
 
         <div class="sd-data-row">
             <span>CONTACTS</span>
-            <span id="sd-contacts">03</span>
+            <span id="sd-contacts">00</span>
         </div>
 
         <div class="sd-data-row">
             <span>ALERT STATUS</span>
             <span id="sd-alert">NORMAL</span>
-        </div>
-    </section>
-
-    <section class="sd-panel">
-        <div class="sd-eyebrow">External observation // 03</div>
-        <div class="sd-heading">FLIGHT CORRIDOR</div>
-
-        <canvas id="sd-flight"
-                class="sd-canvas sd-flight-canvas"
-                aria-label="Spacecraft crossing the flight corridor">
-        </canvas>
-
-        <div class="sd-small" id="sd-flight-status">
-            Monitoring Yavin sector
         </div>
     </section>
 
@@ -5253,6 +5260,8 @@ body.sd-active.sd-light #theme-toggle {
             Awaiting intelligence traffic.
         </div>
 
+        <div id="sd-ops-effect" class="sd-ops-effect"></div>
+
         <div class="sd-signal-bars" aria-hidden="true">
             <span style="height:14px"></span>
             <span style="height:22px"></span>
@@ -5274,13 +5283,15 @@ body.sd-active.sd-light #theme-toggle {
 
     </section>
 
-    <section class="sd-panel">
+    <section class="sd-panel" id="sd-ops-desk">
         <div class="sd-eyebrow">Operations desk</div>
-        <div class="sd-heading">MISSION STATUS</div>
+        <div class="sd-heading" id="sd-ops-desk-title">MISSION STATUS</div>
 
         <div class="sd-mission-state" id="sd-mission-state">
             Intelligence gathering underway.
         </div>
+
+        <div id="sd-ops-page-0" class="sd-ops-page">
 
         <div class="sd-data-row">
             <span>BASE</span>
@@ -5303,6 +5314,25 @@ body.sd-active.sd-light #theme-toggle {
 
         <div class="sd-meter">
             <span id="sd-network-meter"></span>
+        </div>
+
+        </div>
+
+        <div id="sd-ops-page-1" class="sd-ops-page" hidden>
+            <div id="sd-ops-flights" class="sd-ops-board"></div>
+        </div>
+
+        <div id="sd-ops-page-2" class="sd-ops-page" hidden>
+            <div id="sd-ops-squadrons" class="sd-ops-board"></div>
+        </div>
+
+        <div id="sd-ops-page-3" class="sd-ops-page" hidden>
+            <canvas id="sd-ops-gauges" aria-hidden="true"></canvas>
+            <div id="sd-ops-lights"></div>
+        </div>
+
+        <div id="sd-ops-page-4" class="sd-ops-page" hidden>
+            <div id="sd-ops-log" class="sd-ops-board"></div>
         </div>
     </section>
 
@@ -5428,7 +5458,7 @@ body.sd-active.sd-light #theme-toggle {
 
                 <canvas id="sd-mini-holo"
                         class="sd-canvas"
-                        aria-label="Compact Death Star hologram">
+                        aria-label="Incomplete wireframe of an unidentified Imperial structure">
                 </canvas>
 
                 <div>
@@ -5857,7 +5887,7 @@ body.sd-active.sd-light #theme-toggle {
 
         <button id="sd-next-signal"
                 class="sd-button"
-                type="button">
+                type="button" hidden>
             TEST NEXT
         </button>
 
@@ -5867,6 +5897,13 @@ body.sd-active.sd-light #theme-toggle {
             CLOSE
         </button>
 
+    </div>
+
+    <div id="sd-ops-drawer" aria-label="Base status">
+        <div class="sd-eyebrow">Flight board</div>
+        <div id="sd-ops-drawer-flights" class="sd-ops-board"></div>
+        <div class="sd-eyebrow">Squadrons</div>
+        <div id="sd-ops-drawer-squadrons" class="sd-ops-board"></div>
     </div>
 
     <div id="sd-history-list"></div>
@@ -5989,7 +6026,7 @@ body.sd-active.sd-light #theme-toggle {
                     <canvas id="sd-intro-holo"
                             class="sd-canvas"
                             hidden
-                            aria-label="Death Star schematic assembly">
+                            aria-label="Damaged fragment of an unidentified schematic">
                     </canvas>
 
                     <svg id="sd-intro-diagram"
@@ -6107,6 +6144,9 @@ body.sd-active.sd-light #theme-toggle {
      aria-live="polite">
 </div>
 
+<script src="js/stardust-script.js"></script>
+<script src="js/stardust-base.js"></script>
+<script src="js/stardust-operations.js"></script>
 <script>
 
 /* =========================================================
@@ -6184,15 +6224,17 @@ body.sd-active.sd-light #theme-toggle {
 
         nextSignal: 0,
 
+        lastSignal: 0,
+
+        lastReading: 0,
+
+        waited: 0,
+
         nextAmbientShip: 0,
 
         history: [],
 
         queue: [],
-
-        bag: [],
-
-        lastGroup: null,
 
         ships: [],
 
@@ -6200,7 +6242,7 @@ body.sd-active.sd-light #theme-toggle {
 
         contacts: [],
 
-        integrity: 38,
+        integrity: 12,
 
         angle: .5,
 
@@ -6247,7 +6289,7 @@ body.sd-active.sd-light #theme-toggle {
     const restrictedRoster = new Set([
 
         "Galen Erso",
-        "Director Orson Krennic",
+        "Imperial Relay",
         "Grand Moff Tarkin",
         "Dedra Meero"
     ]);
@@ -6267,8 +6309,40 @@ body.sd-active.sd-light #theme-toggle {
        but will not be scheduled in this sample library.
     */
 
+    /* Phase A script: 35 further lines and the order in which
+       conversations may play. See js/stardust-script.js. */
+
+    const script = window.stardustScript;
+
+    script.speakers.forEach(name => activeRoster.add(name));
+    script.recipients.forEach(name => systemRecipients.add(name));
+
+    /* Boards, faults and the hangar camera.
+       See js/stardust-base.js. */
+
+    const base = window.createStardustBase({
+
+        mission, $, random, clamp, choose,
+        desktop, reducedMotion, canvasSurface,
+        drawFighter: drawShip,
+        conversations: script.conversations,
+        library: () => library
+    });
+
+    /* Shared event records, schematic stages and ship layer.
+       See js/stardust-operations.js. */
+
+    const ops = window.createStardustOperations({
+
+        mission, $, random, clamp,
+        desktop, reducedMotion, canvasSurface,
+        drawFighter: drawShip, base
+    });
+
+    base.connect(ops);
+
     /* =====================================================
-       03. TEN ORIGINAL SAMPLE TRANSMISSIONS
+       03. ORIGINAL TRANSMISSIONS
        ===================================================== */
 
     const transmissions = [
@@ -6367,6 +6441,7 @@ body.sd-active.sd-light #theme-toggle {
             type: "ENGINEERING INTELLIGENCE",
             phase: "recon",
             event: "engineering",
+            effect: "Cross-section added to schematic",
             text:
                 "Recovered another structural data fragment. " +
                 "The original transmission was damaged, " +
@@ -6389,7 +6464,7 @@ body.sd-active.sd-light #theme-toggle {
 
         {
             id: "IMPERIAL-001",
-            sender: "Director Orson Krennic",
+            sender: "Imperial Relay",
             recipient: "Imperial Security Channel",
             origin: "Intercepted Imperial Relay",
             type: "IMPERIAL INTERCEPT",
@@ -6413,6 +6488,54 @@ body.sd-active.sd-light #theme-toggle {
                 "Personnel and equipment are accounted for. " +
                 "The transport is ready whenever intelligence " +
                 "confirms our next assignment."
+        },
+
+        /* Schematic stages. Delivered by the story clock, never
+           by the shuffled rotation below. */
+
+        {
+            id: "KLEYA-002",
+            sender: "Kleya Marki",
+            recipient: "Rebel Intelligence",
+            origin: "Yavin IV",
+            type: "INTELLIGENCE VERIFIED",
+            phase: "recon",
+            event: "stage-2",
+            effect: "Schematic overlay updated",
+            portrait: "kleya",
+            text:
+                "Packet two is authentic. Same source, same cipher. " +
+                "I'm putting its sections on the table now."
+        },
+
+        {
+            id: "WILMON-002",
+            sender: "Wilmon Paak",
+            recipient: "Kleya Marki",
+            origin: "Technical Operations",
+            type: "ENGINEERING INTELLIGENCE",
+            phase: "recon",
+            event: "stage-3",
+            effect: "Dish outline added to schematic",
+            text:
+                "There's a depression in the northern half. " +
+                "I thought the file was damaged. " +
+                "It's in all three copies."
+        },
+
+        {
+            id: "KLEYA-003",
+            sender: "Kleya Marki",
+            recipient: "Rebel Intelligence",
+            origin: "Yavin IV",
+            type: "ENCRYPTED // RESTRICTED",
+            phase: "recon",
+            event: "stage-5",
+            effect: "Sources merged into one model",
+            portrait: "kleya",
+            text:
+                "It still isn't the plans. Treat it as a sketch " +
+                "drawn by people who were afraid."
         }
 
     ];
@@ -6450,34 +6573,11 @@ body.sd-active.sd-light #theme-toggle {
 
     const library = new Map(
 
-        transmissions
+        [...transmissions, ...script.transmissions]
             .filter(isApprovedTransmission)
             .map(message => [message.id, message])
 
     );
-
-    /*
-       Groups preserve connected conversations.
-       Draven's order always precedes Hera's response.
-       Chopper's telemetry always precedes K-2SO's complaint.
-    */
-
-    const eventGroups = [
-
-        ["DRAVEN-001", "HERA-001"],
-
-        ["CHOPPER-001", "K2-001"],
-
-        ["CASSIAN-001"],
-
-        ["WILMON-001"],
-
-        ["RADDUS-001"],
-
-        ["IMPERIAL-001"],
-
-        ["VEL-001"]
-    ];
 
     /* =====================================================
        04. WEB AUDIO — ORIGINAL PROCEDURAL SOUND DESIGN
@@ -6721,75 +6821,10 @@ body.sd-active.sd-light #theme-toggle {
        Rotating spherical mesh with a recessed dish
        ===================================================== */
 
-    const sphereMesh = [];
+    /* Wireframe geometry is built once per screen size, then
+       reused, instead of being rebuilt on every frame. */
 
-    const dishCenter = {
-        x: .46,
-        y: .44,
-        z: Math.sqrt(1 - .46 ** 2 - .44 ** 2)
-    };
-
-    function pointOnSphere(latitude, longitude) {
-
-        return {
-
-            x: Math.cos(latitude) * Math.sin(longitude),
-
-            y: Math.sin(latitude),
-
-            z: Math.cos(latitude) * Math.cos(longitude)
-        };
-    }
-
-    function insideDish(point) {
-
-        const dot =
-            point.x * dishCenter.x +
-            point.y * dishCenter.y +
-            point.z * dishCenter.z;
-
-        return dot > Math.cos(.32);
-    }
-
-    for (let lat = -75; lat <= 75; lat += 15) {
-
-        const ring = [];
-
-        for (let lon = 0; lon <= 360; lon += 5) {
-
-            ring.push(
-                pointOnSphere(
-                    lat * Math.PI / 180,
-                    lon * Math.PI / 180
-                )
-            );
-        }
-
-        sphereMesh.push({
-            points: ring,
-            equator: lat === 0
-        });
-    }
-
-    for (let lon = 0; lon < 360; lon += 15) {
-
-        const meridian = [];
-
-        for (let lat = -90; lat <= 90; lat += 5) {
-
-            meridian.push(
-                pointOnSphere(
-                    lat * Math.PI / 180,
-                    lon * Math.PI / 180
-                )
-            );
-        }
-
-        sphereMesh.push({
-            points: meridian,
-            equator: false
-        });
-    }
+    const holoGeometry = {};
 
 
     /* STARDUST-PATCH-1E — detailed holographic geometry */
@@ -6809,7 +6844,16 @@ body.sd-active.sd-light #theme-toggle {
         const cx = w/2;
         const cy = h/2;
 
-        const angle = mission.angle;
+        const isIntro = canvas === $("sd-intro-holo");
+        const info = ops.schematic(isIntro);
+
+        if (info.section) {
+
+            ops.drawSection(ctx,w,h);
+            return;
+        }
+
+        const angle = info.angle;
         const ca = Math.cos(angle);
         const sa = Math.sin(angle);
 
@@ -6868,8 +6912,14 @@ body.sd-active.sd-light #theme-toggle {
                 > Math.cos(.33);
         }
 
+        /* Sections nobody has recovered yet are left out. The
+           dish is only cut from the mesh once it is known. */
+
+        const omit = p => info.hidden(p) ||
+            (info.dish>0 && insideDish(p));
+
         function curve(points,front,back,width=.6,
-                       cutDish=false) {
+                       skip=null) {
 
             const projected=points.map(project);
 
@@ -6879,9 +6929,9 @@ body.sd-active.sd-light #theme-toggle {
 
                 for(let i=1;i<points.length;i++) {
 
-                    if(cutDish && (
-                        insideDish(points[i-1]) ||
-                        insideDish(points[i])
+                    if(skip && (
+                        skip(points[i-1]) ||
+                        skip(points[i])
                     )) continue;
 
                     const a=projected[i-1];
@@ -6930,7 +6980,7 @@ body.sd-active.sd-light #theme-toggle {
 
         /* Internal polar shaft */
 
-        if(assembly>.24) {
+        if(info.stage>=4 && assembly>.24) {
 
             ctx.setLineDash([3,4]);
 
@@ -6954,7 +7004,7 @@ body.sd-active.sd-light #theme-toggle {
 
         /* Internal reactor reconstruction */
 
-        if(assembly>.42) {
+        if(info.stage>=4 && assembly>.42) {
 
             const pulse=mission.highlighted
                 ? .65+.22*Math.sin(angle*12)
@@ -7012,38 +7062,47 @@ body.sd-active.sd-light #theme-toggle {
 
         /* Dense architectural surface mesh */
 
-        const mesh=[];
+        const geometry=holoGeometry[mobile] ||= (() => {
 
-        const spacing=mobile?15:10;
+            const mesh=[];
+            const spacing=mobile?15:10;
 
-        for(let lat=-80;lat<=80;lat+=10) {
+            for(let lat=-80;lat<=80;lat+=10) {
 
-            if(lat===0) continue;
+                if(lat===0) continue;
 
-            mesh.push({
-                points:ring(lat*Math.PI/180),
-                major:lat%30===0
-            });
-        }
+                mesh.push({
+                    points:ring(lat*Math.PI/180),
+                    major:lat%30===0
+                });
+            }
 
-        for(let lon=0;lon<360;lon+=spacing) {
+            for(let lon=0;lon<360;lon+=spacing) {
 
-            const a=lon*Math.PI/180;
-            const steps=mobile?48:72;
+                const a=lon*Math.PI/180;
+                const steps=mobile?48:72;
 
-            mesh.push({
+                mesh.push({
 
-                points:Array.from(
-                    {length:steps+1},
-                    (_,i)=>sphere(
-                        -Math.PI/2+
-                        i*Math.PI/steps,a
-                    )
-                ),
+                    points:Array.from(
+                        {length:steps+1},
+                        (_,i)=>sphere(
+                            -Math.PI/2+
+                            i*Math.PI/steps,a
+                        )
+                    ),
 
-                major:lon%30===0
-            });
-        }
+                    major:lon%30===0
+                });
+            }
+
+            return {
+                mesh,
+                trench:[ring(-.033),ring(.033)]
+            };
+        })();
+
+        const mesh=geometry.mesh;
 
         const visible=Math.floor(
             mesh.length*assembly
@@ -7065,7 +7124,7 @@ body.sd-active.sd-light #theme-toggle {
                     : "#77aaa01c",
 
                 item.major?.85:.52,
-                true
+                omit
             );
         }
 
@@ -7076,24 +7135,31 @@ body.sd-active.sd-light #theme-toggle {
             ctx.beginPath();
             ctx.arc(cx,cy,R,0,TAU);
 
-            ctx.strokeStyle="#b2ded1b0";
+            /* An estimate until the shape is confirmed. */
+
+            if(info.stage<2) ctx.setLineDash([5,9]);
+
+            ctx.strokeStyle=info.stage<2
+                ? "#b2ded166" : "#b2ded1b0";
             ctx.lineWidth=.9;
             ctx.stroke();
+            ctx.setLineDash([]);
         }
 
         /* Equatorial trench and structural ribs */
 
-        if(assembly>.48) {
+        if(info.stage>=2 && assembly>.48) {
 
             const trench=.033;
 
-            for(const lat of [-trench,trench]) {
+            for(const points of geometry.trench) {
 
                 curve(
-                    ring(lat),
+                    points,
                     "#c7ebdbed",
                     "#6eaba24d",
-                    1.25
+                    1.25,
+                    info.hidden
                 );
             }
 
@@ -7103,7 +7169,11 @@ body.sd-active.sd-light #theme-toggle {
 
                 const a=i/ribs*TAU;
 
-                const p=project(sphere(-trench,a));
+                const rib=geometry.trench[0][i];
+
+                if(info.hidden(rib)) continue;
+
+                const p=project(rib);
                 const q=project(sphere(trench,a));
 
                 segment(
@@ -7120,7 +7190,7 @@ body.sd-active.sd-light #theme-toggle {
 
         /* Concave superlaser dish */
 
-        if(assembly>.72 && project(n).z>.22) {
+        if(info.dish>0 && assembly>.72 && project(n).z>.22) {
 
             const len=Math.hypot(n.x,n.z);
 
@@ -7174,6 +7244,7 @@ body.sd-active.sd-light #theme-toggle {
             }
 
             ctx.save();
+            ctx.globalAlpha=info.dish;
 
             dishRing(.333);
 
@@ -7305,6 +7376,10 @@ body.sd-active.sd-light #theme-toggle {
             ctx.restore();
         }
 
+        ops.drawAnnotations(ctx,{
+            project,R,cx,cy,w,h,info,isIntro
+        });
+
         /* Readable technical identifiers */
 
         if(w>190 && h>145) {
@@ -7313,7 +7388,7 @@ body.sd-active.sd-light #theme-toggle {
             ctx.fillStyle="#f3d449";
 
             ctx.fillText(
-                "DS-01 / STRUCTURAL SCAN",
+                info.title,
                 5,13
             );
 
@@ -7324,32 +7399,19 @@ body.sd-active.sd-light #theme-toggle {
             ctx.font="10px monospace";
 
             ctx.fillText(
-                mission.highlighted
-                    ? "ENGINEERING UPDATE"
-                    : "PARTIAL RECONSTRUCTION",
+                info.state,
                 5,h-17
             );
 
             ctx.fillStyle="#f3d449";
 
             ctx.fillText(
-                "ASSEMBLY "+Math.round(assembly*100)+"%",
+                info.count,
                 5,h-5
             );
         }
 
         ctx.restore();
-    }
-    function resetContacts() {
-
-        mission.contacts = Array.from(
-            {length: 3},
-            () => ({
-                a: random(0, Math.PI * 2),
-                r: random(.25, .85),
-                hostile: false
-            })
-        );
     }
 
     function drawRadar() {
@@ -7360,9 +7422,11 @@ body.sd-active.sd-light #theme-toggle {
 
         const {ctx, w, h} = surface;
 
+        if (base.drawRadarFault(ctx, w, h)) return;
+
         const cx = w / 2;
         const cy = h / 2;
-        const r = Math.min(w, h) * .43;
+        const r = Math.min(w, h) * .47;
 
         ctx.strokeStyle = "#496e5c";
         ctx.lineWidth = .7;
@@ -7411,22 +7475,33 @@ body.sd-active.sd-light #theme-toggle {
             const y = cy +
                 Math.sin(contact.a) * contact.r * r;
 
-            ctx.fillStyle = contact.hostile
+            ctx.fillStyle = contact.unknown
+                ? "#f3d449"
+                : contact.hostile
                 ? "#df8f7c"
                 : "#b4e2bf";
 
             ctx.beginPath();
-            ctx.arc(x, y, 2.6, 0, Math.PI * 2);
+            ctx.arc(x, y, r < 80 ? 2.1 : 2.6, 0, Math.PI * 2);
             ctx.fill();
 
             ctx.strokeStyle = ctx.fillStyle;
 
-            ctx.strokeRect(x - 5, y - 5, 10, 10);
+            const box = r < 80 ? 7.5 : 10;
+
+            ctx.strokeRect(x - box / 2, y - box / 2, box, box);
         });
+
+        base.drawCourse(ctx, cx, cy, r);
 
         ctx.font = "8px monospace";
         ctx.fillStyle = "#9ab5a4";
-        ctx.fillText("SECTOR YV-04", 5, 10);
+        ctx.fillText(
+            $("sd-ops-corridor").classList.contains("sd-ops-remote")
+                ? "RELAY 04 / OUTER SECTOR"
+                : "SECTOR YV-04",
+            5, 10
+        );
     }
 
     /* =====================================================
@@ -7939,87 +8014,6 @@ body.sd-active.sd-light #theme-toggle {
 
     /* STARDUST-ZINE-PATCH-2B */
 
-    function spawnShips(type,count=1) {
-
-        if (!["xwing","tie"].includes(type)) return;
-
-        if (
-            mission.mode !== "active" ||
-            mission.paused ||
-            reducedMotion.matches ||
-            document.hidden
-        ) return;
-
-        const mobile = !desktop.matches;
-        const limit = mobile ? 2 : 9;
-
-        mission.ships = mission.ships.filter(
-            ship => ["xwing","tie"].includes(ship.type)
-        );
-
-        if (mobile) {
-
-            const previous = mission.lastMobileFlyby;
-
-            if (
-                Number.isFinite(previous) &&
-                mission.time >= previous &&
-                mission.time - previous < 25
-            ) return;
-
-            count = Math.min(
-                count,
-                Math.max(0,limit-mission.ships.length)
-            );
-
-            if (count < 1) return;
-
-            mission.lastMobileFlyby = mission.time;
-        }
-
-        const direction = Math.random() > .5 ? 1 : -1;
-
-        const baseY = mobile
-            ? random(.15,.42)
-            : random(.25,.75);
-
-        const speed = mobile
-            ? random(.040,.065)
-            : random(.055,.095);
-
-        const phase = random(0,Math.PI*2);
-        const side = Math.random() > .5 ? 1 : 0;
-
-        for(let i=0;i<count;i++) {
-
-            mission.ships.push({
-
-                type,
-                direction,
-                phase,
-                side,
-
-                x:direction===1
-                    ? -.18-i*.12
-                    : 1.18+i*.12,
-
-                y:clamp(
-                    baseY+(i-(count-1)/2)*.14,
-                    .10,.85
-                ),
-
-                speed,
-
-                size:mobile
-                    ? random(.65,.85)
-                    : random(.85,1.12),
-
-                hostile:type==="tie"
-            });
-        }
-
-        mission.ships = mission.ships.slice(-limit);
-    }
     function drawFlight() {
 
         const surface = canvasSurface($("sd-flight"));
@@ -8043,14 +8037,7 @@ body.sd-active.sd-light #theme-toggle {
             );
         });
 
-        mission.ships.forEach(ship => {
-
-            drawShip(
-                ctx, ship,
-                ship.x * w,
-                (ship.y + Math.sin(ship.x*4+(ship.phase||0))*.065)*h, ship.size * .88
-            );
-        });
+        ops.drawFeed(ctx, w, h);
 
         ctx.strokeStyle = "#789b8b66";
         // Open-space flight preview.
@@ -8205,61 +8192,11 @@ body.sd-active.sd-light #theme-toggle {
             );
         });
 
-        /* Mobile retains its quiet spacecraft-free sky. */
+        /* Ships are drawn on their own layer. */
 
+        ops.drawSky();
 
-        /* Mobile spacecraft remain behind the journal. */
-
-
-        /* Restrained mobile background encounters. */
-
-        if (!desktop.matches) {
-
-            if (
-                mission.paused ||
-                reducedMotion.matches ||
-                document.hidden
-            ) return;
-
-            ctx.save();
-
-            ctx.beginPath();
-            ctx.rect(0,0,w,h);
-            ctx.clip();
-
-            ctx.globalAlpha = .82;
-
-            mission.ships
-                .filter(ship =>
-                    ["xwing","tie"].includes(ship.type)
-                )
-                .slice(-2)
-                .forEach(ship => {
-
-                    const x = ship.x*w;
-
-                    const y = h*(
-                        ship.y+
-                        Math.sin(
-                            ship.x*3+(ship.phase||0)
-                        )*.025
-                    );
-
-                    drawShip(
-                        ctx,
-                        ship,
-                        x,
-                        y,
-                        ship.size
-                    );
-                });
-
-            ctx.restore();
-
-            return;
-        }
-
-
+        if (!desktop.matches) return;
 
         const gutter=Math.max(0,(w-700)/2);
 
@@ -8288,27 +8225,6 @@ body.sd-active.sd-light #theme-toggle {
 
         ctx.stroke();
 
-        /* Existing spacecraft renderer is unchanged. */
-
-        mission.ships.forEach((ship,index)=>{
-
-            const offset=
-                (ship.side ?? index%2)===0
-                    ? 0 : w-gutter;
-
-            const y=ship.y+
-                Math.sin(
-                    ship.x*4+(ship.phase||0)
-                )*.065;
-
-            drawShip(
-                ctx,ship,
-                offset+ship.x*gutter,
-                h*(.35+y*.58),
-                ship.size*1.45
-            );
-        });
-
         ctx.restore();
     }
 
@@ -8328,12 +8244,20 @@ body.sd-active.sd-light #theme-toggle {
 
     function setFlightStatus(text) {
 
-        $("sd-flight-status").textContent = text;
+        mission.flightNote = text;
 
         mission.flightUntil = mission.time + 16;
     }
 
     function applyEvent(event) {
+
+        const handled = base.applyEvent(event, {setStatus});
+
+        if (handled !== undefined) {
+
+            ops.refresh();
+            return handled;
+        }
 
         switch (event) {
 
@@ -8359,23 +8283,15 @@ body.sd-active.sd-light #theme-toggle {
 
             case "xwing":
 
-                spawnShips("xwing", 3);
-
-                mission.contacts = [
-
-                    {a: .3, r: .6, hostile: false},
-
-                    {a: .45, r: .72, hostile: false},
-
-                    {a: .6, r: .84, hostile: false}
-                ];
+                if (!ops.openRecord({
+                    kind: "xwing",
+                    count: 3,
+                    purpose: "DEPARTING",
+                    status: "Three friendly starfighters in corridor"
+                })) return false;
 
                 setStatus(
                     "Phoenix reconnaissance flight deployed."
-                );
-
-                setFlightStatus(
-                    "Three friendly starfighters in corridor"
                 );
 
 
@@ -8414,18 +8330,7 @@ body.sd-active.sd-light #theme-toggle {
 
             case "engineering":
 
-                mission.integrity = Math.min(
-                    72,
-                    mission.integrity + 7
-                );
-
-                mission.highlighted = true;
-
-                mission.highlightUntil =
-                    mission.time + 12;
-
-                $("sd-integrity").textContent =
-                    mission.integrity + "%";
+                ops.setStage(4);
 
                 setStatus(
                     "New structural data fragment integrated."
@@ -8435,13 +8340,44 @@ body.sd-active.sd-light #theme-toggle {
 
                 break;
 
+            case "stage-2":
+
+                ops.setStage(2);
+
+                setStatus(
+                    "Second packet verified. Overlay updated."
+                );
+
+                break;
+
+            case "stage-3":
+
+                ops.setStage(3);
+
+                setStatus(
+                    "Surface anomaly confirmed in three copies."
+                );
+
+                break;
+
+            case "stage-5":
+
+                ops.setStage(5);
+
+                setStatus(
+                    "Intelligence consolidated. Sections remain unresolved."
+                );
+
+                break;
+
             case "fleet":
 
-                // Intelligence report only; no spacecraft flyby.
-
-                setFlightStatus(
-                    "Fleet support vessel crossing sector"
-                );
+                if (!ops.openRecord({
+                    kind: "xwing",
+                    count: 2,
+                    squadron: "RED",
+                    status: "Two-ship patrol maintaining coverage"
+                })) return false;
 
                 setStatus(
                     "Fleet support vessels ready."
@@ -8453,31 +8389,23 @@ body.sd-active.sd-light #theme-toggle {
 
             case "imperial":
 
+                if (!ops.openRecord({
+                    kind: "tie",
+                    purpose: "IMPERIAL",
+                    status: "Imperial patrol tracked by remote relay"
+                })) return false;
+
                 mission.alertUntil =
                     mission.time + 12;
-
-                mission.contacts.push({
-
-                    a: 3.2,
-                    r: .88,
-                    hostile: true
-                });
 
                 $("sd-alert").textContent = "ELEVATED";
 
                 $("sd-alert").style.color = "#df937f";
 
-                spawnShips(
-                    "tie"
-                );
-
                 setStatus(
                     "Imperial traffic intercepted. Monitor channel."
                 );
 
-                setFlightStatus(
-                    "Possible Imperial contact"
-                );
 
 
 
@@ -8498,8 +8426,9 @@ body.sd-active.sd-light #theme-toggle {
                 break;
         }
 
-        $("sd-contacts").textContent =
-            String(mission.contacts.length).padStart(2, "0");
+        ops.refresh();
+
+        return true;
     }
 
     /* =====================================================
@@ -8514,6 +8443,8 @@ body.sd-active.sd-light #theme-toggle {
             mission.mode !== "active") return;
 
         mission.transmissionCount++;
+
+        mission.lastSignal = mission.time;
 
         const entry = {
 
@@ -8588,7 +8519,11 @@ body.sd-active.sd-light #theme-toggle {
             "New intelligence transmission from " +
             message.sender;
 
-        applyEvent(message.event);
+        /* The note under a message appears only if it happened. */
+
+        const happened = applyEvent(message.event) !== false;
+
+        base.showEffect(happened ? message.effect : "");
 
 
 
@@ -8596,43 +8531,53 @@ body.sd-active.sd-light #theme-toggle {
         syncComms();
     }
 
-    function refillTransmissionBag() {
+    /* force is used only by the TEST NEXT review button. It never
+       waits, so every press delivers a line. */
 
-        mission.bag = shuffle(
-            eventGroups.map((_, index) => index)
-        );
-
-        if (
-            mission.bag.length > 1 &&
-            mission.bag[0] === mission.lastGroup
-        ) {
-
-            [
-                mission.bag[0],
-                mission.bag[1]
-            ] = [
-                mission.bag[1],
-                mission.bag[0]
-            ];
-        }
-    }
-
-    function nextTransmission() {
+    function nextTransmission(force = false) {
 
         if (mission.mode !== "active") return;
 
-        if (mission.queue.length === 0) {
+        /* A line that needs a clear corridor waits briefly for it.
+           If that takes too long, the conversation is dropped and
+           whatever it left open is tidied up. */
 
-            if (mission.bag.length === 0) {
-                refillTransmissionBag();
+        if (mission.queue.length &&
+            !base.canRun(library.get(mission.queue[0]))) {
+
+            if (!force && mission.waited < 6 && ops.timeToStage() > 12) {
+
+                mission.waited += 1;
+                mission.nextSignal = mission.time + 1;
+                return;
             }
 
-            const index = mission.bag.shift();
+            mission.queue = [];
+            base.standDown();
+        }
 
-            mission.lastGroup = index;
+        mission.waited = 0;
 
-            mission.queue =
-                [...eventGroups[index]];
+        if (mission.queue.length === 0) {
+
+            const stageMessage = ops.dueStageMessage();
+
+            const conversation = stageMessage
+                ? [stageMessage]
+                : base.nextConversation(
+                    ops.stage, force ? Infinity : ops.timeToStage()
+                );
+
+            /* Nothing fits before the next schematic update, so
+               the channel stays quiet for a moment. */
+
+            if (!conversation) {
+
+                mission.nextSignal = mission.time + 2;
+                return;
+            }
+
+            mission.queue = conversation;
         }
 
         const id = mission.queue.shift();
@@ -8640,17 +8585,16 @@ body.sd-active.sd-light #theme-toggle {
         deliverTransmission(id);
 
         /*
-           Connected messages follow more quickly.
-           Unrelated events use a longer cooldown.
+           Replies follow once the line has been readable.
+           New conversations wait longer.
         */
 
-        mission.nextSignal =
-            mission.time +
-            (
-                mission.queue.length
-                    ? random(7, 10)
-                    : random(15, 23)
-            );
+        const reading = base.hold(library.get(id).text);
+
+        mission.lastReading = reading;
+
+        mission.nextSignal = mission.time + reading +
+            (mission.queue.length ? 0 : random(5, 10));
     }
 
     function renderHistory() {
@@ -9025,8 +8969,6 @@ body.sd-active.sd-light #theme-toggle {
 
     function initializeMission() {
 
-        mission.lastMobileFlyby = undefined;
-
         if (mission.mode !== "idle") return;
 
         clearTimeout(mission.toastTimer);
@@ -9060,15 +9002,7 @@ body.sd-active.sd-light #theme-toggle {
 
         mission.queue = [];
 
-        mission.bag = [];
-
-        mission.lastGroup = null;
-
-        mission.ships = [];
-
         mission.transmissionCount = 0;
-
-        mission.integrity = 38;
 
         mission.highlighted = false;
 
@@ -9078,16 +9012,11 @@ body.sd-active.sd-light #theme-toggle {
 
         mission.flightUntil = 0;
 
-        $("sd-integrity").textContent = "38%";
-
         $("sd-alert").textContent = "NORMAL";
 
         $("sd-alert").style.color = "";
 
         $("sd-network-meter").style.width = "83%";
-
-        $("sd-flight-status").textContent =
-            "Monitoring Yavin sector";
 
         $("sd-message-portrait").hidden = true;
 
@@ -9099,9 +9028,8 @@ body.sd-active.sd-light #theme-toggle {
 
         makeStars();
 
-        resetContacts();
-
-        refillTransmissionBag();
+        ops.reset();
+        base.reset();
 
 
 
@@ -9157,7 +9085,7 @@ mission.time = 0;
 
         mission.nextSignal = 7;
 
-        mission.nextAmbientShip = desktop.matches ? 11 : 24;
+        mission.nextAmbientShip = 11;
 
 
 
@@ -9214,13 +9142,13 @@ mission.time = 0;
 
         mission.history = [];
 
-        mission.ships = [];
-
         mission.queue = [];
 
-        mission.bag = [];
+        mission.flightUntil = 0;
 
-        mission.contacts = [];
+        base.standDown();
+
+        ops.clearShips();
 
         mission.lastFrame = 0;
 
@@ -9255,7 +9183,15 @@ mission.time = 0;
 
         mission.time += dt;
 
-        if (mission.time >= mission.nextSignal) {
+        /* A schematic stage that is due does not wait out the
+           full gap, but the last message still gets its time. */
+
+        const stageReady =
+            mission.queue.length === 0 &&
+            mission.time - mission.lastSignal >= mission.lastReading &&
+            ops.dueStageMessage();
+
+        if (mission.time >= mission.nextSignal || stageReady) {
 
             nextTransmission();
         }
@@ -9275,16 +9211,10 @@ mission.time = 0;
 
             mission.alertUntil = 0;
 
-            mission.contacts =
-                mission.contacts.filter(c => !c.hostile);
-
             $("sd-alert").textContent = "NORMAL";
 
             $("sd-alert").style.color = "";
 
-            $("sd-contacts").textContent =
-                String(mission.contacts.length)
-                    .padStart(2, "0");
         }
 
         if (
@@ -9293,10 +9223,10 @@ mission.time = 0;
         ) {
 
             mission.flightUntil = 0;
-
-            $("sd-flight-status").textContent =
-                "Monitoring Yavin sector";
         }
+
+        ops.clock(dt);
+        base.clock(dt);
 
         if (mission.paused ||
             reducedMotion.matches) return;
@@ -9312,54 +9242,9 @@ mission.time = 0;
             if (star.x > 1) star.x = 0;
         });
 
-        mission.ships.forEach(ship => {
+        ops.moveShips(dt);
 
-            ship.x +=
-                ship.speed *
-                ship.direction *
-                dt;
-        });
-
-        mission.ships = mission.ships.filter(ship =>
-
-            ship.x > -.65 &&
-            ship.x < 1.65
-
-        );
-
-
-        if (mission.time >= mission.nextAmbientShip) {
-
-            const mobile = !desktop.matches;
-
-            mission.nextAmbientShip = mission.time +
-                (mobile
-                    ? random(35,60)
-                    : random(18,32));
-
-            if (
-                !mission.paused &&
-                !reducedMotion.matches &&
-                !document.hidden
-            ) {
-
-                const limit = mobile ? 2 : 4;
-
-                if (mission.ships.length < limit) {
-
-                    const type = mobile &&
-                        Math.random() < .25
-                            ? "tie" : "xwing";
-
-                    const count = mobile
-                        ? 1
-                        : (Math.random() > .7 ? 2 : 1);
-
-                    spawnShips(type,count);
-                }
-            }
-        }
-
+        ops.ambientTraffic();
     }
 
     function drawActiveScene() {
@@ -9373,6 +9258,8 @@ mission.time = 0;
             drawRadar();
 
             drawFlight();
+
+            base.drawGauges();
 
         } else {
 
@@ -9495,7 +9382,9 @@ mission.time = 0;
         $("sd-log-button").focus({preventScroll: true});
     });
 
-    $("sd-next-signal").addEventListener("click", nextTransmission);
+    $("sd-next-signal").addEventListener(
+        "click", () => nextTransmission(true)
+    );
 
     /* STARDUST SABER SOUND V1 START */
 function stardustSoundIsMuted() {
@@ -9561,7 +9450,7 @@ function playLightsaberIgnition() {
 
     function handleMotionPreference() {
         if (reducedMotion.matches) {
-            mission.ships = [];
+            ops.clearShips();
             if (mission.mode === "intro") enterActiveMode();
         }
         updateControlLabels();
@@ -9695,7 +9584,7 @@ function playLightsaberIgnition() {
     function handleStardustViewport() {
 
         if (!desktop.matches) {
-            mission.ships = [];
+            ops.clearShips();
         }
 
         syncComms();
@@ -9777,10 +9666,6 @@ function playLightsaberIgnition() {
             mission.lastFrame = 0;
 
             return;
-        }
-
-        if (!desktop.matches) {
-            mission.ships = mission.ships.slice(-2);
         }
 
         stardustOriginalTick2B(now);

@@ -1,0 +1,584 @@
+/* =========================================================
+   PROJECT STARDUST - OPERATIONS MODULE
+   Step 1: Foundation. All new names start with sd-ops-.
+   ========================================================= */
+
+/* Ships sit above the stars and below the journal. */
+
+#sd-ops-traffic {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* The remote feed must never be mistaken for Yavin's sky. */
+
+#sd-left .sd-ops-remote {
+    border-color: #a8574c;
+    border-left-color: #df8f7c;
+}
+
+#sd-left .sd-ops-remote .sd-heading,
+#sd-left .sd-ops-remote .sd-eyebrow {
+    color: #f0aa9b;
+}
+
+/* Keep the flight view on screen at laptop height. */
+
+@media (min-width: 1180px) {
+
+    .sd-side #sd-hologram {
+        height: clamp(230px, 31vh, 350px);
+    }
+}
+
+/* =========================================================
+   LEFT COLUMN: all three panels share the window height.
+   The three displays divide whatever the text leaves over.
+   ========================================================= */
+
+@media (min-width: 1180px) {
+
+    #sd-left {
+        --sd-ops-free: calc(
+            100vh - var(--sd-top, var(--sd-bar)) - var(--sd-ops-text, 298px)
+        );
+        gap: 10px;
+        top: calc(var(--sd-top, var(--sd-bar)) + 12px);
+        bottom: 12px;
+        scrollbar-width: none;
+    }
+
+    #sd-left .sd-panel {
+        padding: 9px 12px;
+    }
+
+    #sd-left .sd-eyebrow {
+        font-size: 10px;
+        line-height: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    #sd-left .sd-heading {
+        font-size: 13px;
+        line-height: 17px;
+        letter-spacing: .6px;
+        margin: 1px 0 6px;
+        white-space: nowrap;
+    }
+
+    #sd-left #sd-hologram {
+        height: clamp(120px, calc(var(--sd-ops-free) * .43), 460px);
+    }
+
+    #sd-left #sd-flight {
+        height: clamp(58px, calc(var(--sd-ops-free) * .19), 190px);
+    }
+
+    #sd-left #sd-radar {
+        height: clamp(120px, calc(var(--sd-ops-free) * .38), 360px);
+    }
+
+    #sd-left #sd-flight-status {
+        line-height: 16px;
+        font-size: 11px;
+        margin-top: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* Readouts become compact label-over-value pairs. */
+
+    #sd-left .sd-data-row {
+        display: block;
+        padding: 3px 0 0;
+        border: 0;
+        font-size: 11px;
+        line-height: 13px;
+    }
+
+    #sd-left .sd-data-row > span {
+        display: block;
+        font-size: inherit;
+        line-height: inherit;
+        letter-spacing: 0;
+        white-space: nowrap;
+    }
+
+    #sd-left .sd-data-row > span:first-child {
+        font-size: 10px;
+        opacity: .72;
+    }
+
+    #sd-left .sd-panel:has(#sd-hologram) {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 10px;
+    }
+
+    #sd-left .sd-panel:has(#sd-hologram) > :not(.sd-data-row) {
+        grid-column: 1 / -1;
+    }
+
+    #sd-left .sd-panel:has(#sd-radar) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 78px;
+        column-gap: 8px;
+        align-content: start;
+    }
+
+    #sd-left .sd-panel:has(#sd-radar) > .sd-eyebrow,
+    #sd-left .sd-panel:has(#sd-radar) > .sd-heading {
+        grid-column: 1 / -1;
+    }
+
+    #sd-left #sd-radar {
+        grid-column: 1;
+        grid-row: 3 / span 3;
+    }
+
+    #sd-left .sd-panel:has(#sd-radar) > .sd-data-row {
+        grid-column: 2;
+    }
+}
+
+/* Short laptop windows: the radar gets the largest share. */
+
+@media (min-width: 1180px) and (max-height: 700px) {
+
+    #sd-left #sd-hologram {
+        height: max(84px, calc(var(--sd-ops-free) * .36));
+    }
+
+    #sd-left #sd-flight {
+        height: max(40px, calc(var(--sd-ops-free) * .17));
+    }
+
+    #sd-left #sd-radar {
+        height: max(104px, calc(var(--sd-ops-free) * .47));
+    }
+}
+
+@media (min-width: 1180px) and (max-width: 1339px) {
+
+    #sd-left #sd-flight-status {
+        font-size: 9.5px;
+    }
+}
+
+/* Narrow desktops: readouts go below the radar instead. */
+
+@media (min-width: 1180px) and (max-width: 1239px) {
+
+    #sd-left {
+        --sd-ops-text: 324px;
+    }
+
+    #sd-left .sd-panel:has(#sd-radar) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #sd-left #sd-radar {
+        grid-column: 1 / -1;
+        grid-row: 3;
+    }
+
+    #sd-left .sd-panel:has(#sd-radar) > .sd-data-row {
+        grid-column: auto;
+    }
+
+    #sd-left .sd-data-row {
+        font-size: 9.5px;
+    }
+}
+
+/* =========================================================
+   SEE-THROUGH JOURNAL (desktop only)
+   Only the paper is translucent. Text, images and borders keep
+   full strength. No blur, because blur would hide the ships.
+   ========================================================= */
+
+@media (min-width: 1180px) {
+
+    body.sd-active {
+        --sd-ops-paper: 80%;
+    }
+
+    body.sd-active:not(.sd-light) .journal-shell {
+        background-color: transparent !important;
+        background-image:
+            radial-gradient(
+                ellipse at 15% 0%, #71172b22, transparent 60%
+            ),
+            linear-gradient(
+                160deg,
+                color-mix(in srgb, #15151a var(--sd-ops-paper), transparent),
+                color-mix(in srgb, #0c1116 var(--sd-ops-paper), transparent)
+            ) !important;
+    }
+
+    body.sd-active.sd-light .journal-shell {
+        background-color: color-mix(
+            in srgb, #f4efe2 var(--sd-ops-paper), transparent
+        ) !important;
+    }
+}
+
+/* =========================================================
+   STEP 2: LIVING BASE
+   ========================================================= */
+
+.sd-ops-effect {
+    min-height: 16px;
+    margin: 0 0 6px;
+    color: #a8d4ad;
+    font: 11px/16px var(--sd-mono);
+}
+
+.sd-ops-effect:not(:empty)::before {
+    content: "\25B8\00A0";
+    color: var(--sd-gold);
+}
+
+.sd-ops-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding: 5px 0;
+    border-bottom: 1px solid #344e4666;
+    color: var(--sd-cream);
+    font: 11px/15px var(--sd-mono);
+}
+
+#sd-ops-flights .sd-ops-row,
+#sd-ops-drawer-flights .sd-ops-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1.25fr 1fr;
+}
+
+#sd-ops-flights .sd-ops-row span:last-child,
+#sd-ops-drawer-flights .sd-ops-row span:last-child {
+    text-align: right;
+    color: #a8d4ad;
+}
+
+.sd-ops-row.sd-ops-alert span {
+    color: #f0aa9b !important;
+}
+
+#sd-ops-log .sd-ops-row {
+    justify-content: flex-start;
+    gap: 10px;
+}
+
+#sd-ops-log .sd-ops-row span:first-child {
+    color: var(--sd-gold);
+}
+
+/* Status chips look like worn, painted indicator plates */
+
+.sd-ops-chip {
+    min-width: 82px;
+    padding: 0 7px;
+    text-align: center;
+    border: 1px solid currentColor;
+    color: #a8d4ad;
+    font-size: 10px;
+}
+
+[data-status="AIRBORNE"] .sd-ops-chip { color: #8ecfe0; }
+[data-status="REFUELING"] .sd-ops-chip { color: #f3d449; }
+[data-status="HOLDING"] .sd-ops-chip { color: #f0aa9b; }
+
+#sd-ops-gauges {
+    display: block;
+    width: 100%;
+    height: 74px;
+}
+
+#sd-ops-lights {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px 8px;
+    margin-top: 9px;
+}
+
+.sd-ops-light {
+    color: var(--sd-cream);
+    font: 10px/12px var(--sd-mono);
+}
+
+.sd-ops-light::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #8fcf9b;
+    box-shadow: 0 0 6px #8fcf9b88;
+}
+
+.sd-ops-light.sd-ops-fault {
+    color: #f3d449;
+}
+
+.sd-ops-light.sd-ops-fault::before {
+    background: #f0a35c;
+    box-shadow: 0 0 7px #f0a35c;
+    animation: sd-ops-blink 1.6s ease-in-out infinite;
+}
+
+/* The page's own motion rules use "*", which does not reach
+   ::before, so the lamp needs rules of its own. */
+
+body.sd-motion-paused .sd-ops-light.sd-ops-fault::before {
+    animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .sd-ops-light.sd-ops-fault::before {
+        animation: none;
+    }
+}
+
+@keyframes sd-ops-blink {
+    50% { opacity: .35; }
+}
+
+#sd-ops-drawer {
+    display: none;
+}
+
+@media (max-width: 1179px) {
+
+    #sd-ops-drawer {
+        display: block;
+        margin: 10px 0 4px;
+        padding: 10px 12px;
+        border: 1px solid #54737c;
+        background: #0a1a1f;
+    }
+
+    #sd-ops-drawer-squadrons {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 14px;
+    }
+
+    #sd-ops-drawer-squadrons .sd-ops-chip {
+        min-width: 0;
+        padding: 0 4px;
+        font-size: 10px;
+    }
+
+    #sd-ops-drawer .sd-eyebrow:not(:first-child) {
+        margin-top: 9px;
+    }
+}
+
+@media (min-width: 1180px) {
+
+    /* The desk keeps one height, so turning a page never moves
+       anything else in the column. */
+
+    #sd-right #sd-ops-desk {
+        height: 252px;
+    }
+
+    #sd-right #sd-mission-state {
+        padding: 2px 0 6px;
+        line-height: 17px;
+        height: 25px;
+    }
+
+    #sd-right .sd-ops-page .sd-data-row {
+        padding: 4px 0;
+    }
+}
+
+/* Keep the message and the desk together on shorter screens. */
+
+@media (min-width: 1180px) and (max-height: 1000px) {
+
+    #sd-right .sd-message-portrait {
+        height: 66px;
+    }
+
+    #sd-right .sd-message {
+        min-height: 0;
+    }
+
+    #sd-right .sd-message-text {
+        margin: 7px 0;
+        line-height: 1.55;
+    }
+
+    #sd-right .sd-signal-bars {
+        height: 20px;
+        margin: 3px 0;
+    }
+}
+
+@media (min-width: 1180px) and (max-height: 820px) {
+
+    #sd-right #sd-ops-desk .sd-divider {
+        margin: 6px 0;
+    }
+
+    #sd-right #sd-message-panel {
+        padding-block: 10px;
+    }
+}
+
+/* Narrow side columns: status text may need a second line, so the
+   room for it is always reserved. */
+
+@media (min-width: 1180px) and (max-width: 1499px) {
+
+    #sd-right #sd-ops-desk {
+        height: 269px;
+    }
+
+    #sd-right #sd-mission-state {
+        height: 42px;
+    }
+}
+
+
+/* Small laptops: tighter rows, so no board or message is cut. */
+
+@media (min-width: 1180px) and (max-height: 820px) {
+
+    #sd-right {
+        gap: 9px;
+        top: calc(var(--sd-top, var(--sd-bar)) + 12px);
+    }
+
+    #sd-right .sd-panel {
+        padding: 8px 12px;
+    }
+
+    #sd-right .sd-eyebrow {
+        font-size: 11px;
+        line-height: 14px;
+    }
+
+    #sd-right .sd-heading {
+        font-size: 14px;
+        line-height: 18px;
+        margin: 2px 0 4px;
+    }
+
+    #sd-right .sd-channel {
+        font-size: 11px;
+        line-height: 15px;
+    }
+
+    #sd-right .sd-message-text {
+        margin: 5px 0;
+        font-size: 13px;
+        line-height: 1.45;
+    }
+
+    #sd-right .sd-message-portrait {
+        height: 46px;
+    }
+
+    #sd-right .sd-signal-bars {
+        height: 13px;
+        margin: 2px 0;
+        overflow: hidden;
+    }
+
+    #sd-right .sd-ops-effect {
+        margin-bottom: 2px;
+    }
+
+    #sd-right #sd-message-number {
+        line-height: 15px;
+    }
+
+    #sd-right #sd-ops-desk {
+        height: 200px;
+    }
+
+    #sd-right #sd-mission-state {
+        height: 36px;
+        line-height: 15px;
+        padding: 1px 0 3px;
+    }
+
+    #sd-right .sd-ops-row {
+        padding: 2px 0;
+        font-size: 10.5px;
+        white-space: nowrap;
+    }
+
+    #sd-right #sd-ops-flights .sd-ops-row {
+        font-size: 9.5px;
+        gap: 5px;
+    }
+
+    #sd-right .sd-ops-page .sd-data-row {
+        padding: 2px 0;
+        line-height: 16px;
+    }
+
+    #sd-right #sd-ops-gauges {
+        height: 58px;
+    }
+
+    #sd-right #sd-ops-lights {
+        margin-top: 5px;
+        gap: 5px 8px;
+    }
+}
+
+@media (max-width: 1179px) {
+
+    #sd-ops-drawer-squadrons .sd-ops-chip {
+        font-size: 10px;
+        padding: 0 3px;
+    }
+}
+
+@media (min-width: 1180px) and (max-height: 740px) {
+
+    #sd-right .sd-message-portrait {
+        height: 36px;
+    }
+
+    #sd-right .sd-signal-bars {
+        display: none;
+    }
+
+    #sd-right .sd-channel {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    #sd-right .sd-message-text {
+        line-height: 1.36;
+    }
+}
+
+/* Light Side: the issue line was cream on cream paper, and the
+   cover caption was dark on its own dark strip. */
+
+body.sd-active.sd-light .j005-issue-strip {
+    color: #645b53;
+}
+
+body.sd-active.sd-light .j005-cover figcaption {
+    color: #f4efe2;
+}
