@@ -936,10 +936,17 @@ window.createStardustOperations = function (api) {
         refresh();
     }
 
+    /* Every open flight is closed on the boards too, once each,
+       so none is left listed after its ships are gone. */
+
     function clearShips() {
 
-        records.length = 0;
         mission.ships = [];
+
+        records.splice(0).forEach(
+            record => base.flightClosed(record)
+        );
+
         refresh();
     }
 
