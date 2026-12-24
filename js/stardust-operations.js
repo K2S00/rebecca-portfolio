@@ -45,16 +45,25 @@ window.createStardustOperations = function (api) {
     }
 
     /* =====================================================
-       01. PHASE A SCHEMATIC STAGES
+       01. SCHEMATIC STAGES
 
-       coverage is the share of surface sections resolved.
-       It never reaches 1: the complete plans do not exist
-       for the Rebellion until after Scarif.
+       coverage is the share of surface sections resolved. In
+       stages 1 to 5 it never reaches 1: the complete plans do
+       not exist for the Rebellion until Scarif.
 
-       Story clock: Scarif handover at 1:45, vulnerability
-       analysis complete at 2:30 (both arrive in Step 4). The
-       channel is already kept clear for the handover.
+       THE STORY CLOCK, in seconds. To make the whole story
+       faster or slower, change these numbers and the ship times
+       at the top of section 03 in js/stardust-fleet.js.
        ===================================================== */
+
+    const storyClock = {
+        shape: 14,
+        weapon: 28,
+        inside: 42,
+        sketch: 56,
+        plans: 88,
+        complete: 120
+    };
 
     const stages = [
         null,
@@ -66,7 +75,7 @@ window.createStardustOperations = function (api) {
             describe: "Incomplete wireframe of an unidentified Imperial structure"
         },
         {
-            at: 20, coverage: .56, integrity: 27,
+            at: storyClock.shape, coverage: .56, integrity: 27,
             message: "KLEYA-002",
             title: "SPHERICAL STRUCTURE",
             model: "SHAPE CONFIRMED",
@@ -74,7 +83,7 @@ window.createStardustOperations = function (api) {
             describe: "Partial wireframe of a large spherical Imperial structure"
         },
         {
-            at: 40, coverage: .74, integrity: 41,
+            at: storyClock.weapon, coverage: .74, integrity: 41,
             message: "WILMON-002",
             title: "SURFACE ANOMALY",
             model: "WEAPON SUSPECTED",
@@ -82,7 +91,7 @@ window.createStardustOperations = function (api) {
             describe: "Partial wireframe showing a large dish in the northern hemisphere"
         },
         {
-            at: 60, coverage: .86, integrity: 56,
+            at: storyClock.inside, coverage: .86, integrity: 56,
             message: "WILMON-001",
             title: "INTERNAL ANALYSIS",
             model: "PARTLY INFERRED",
@@ -90,17 +99,46 @@ window.createStardustOperations = function (api) {
             describe: "Partial wireframe with an unverified cross-section"
         },
         {
-            at: 80, coverage: .94, integrity: 68,
+            at: storyClock.sketch, coverage: .94, integrity: 68,
             message: "KLEYA-003",
             title: "CONSOLIDATED MODEL",
             model: "INCOMPLETE",
             diameter: "EST. 160 KM",
             describe: "Consolidated wireframe with some sections still unresolved"
+        },
+
+        /* The stolen plans replace the sketch, section by section. */
+
+        {
+            at: storyClock.plans, coverage: .94, integrity: 68,
+            message: ["DRAVEN-100", "KLEYA-100", "MOTHMA-100"],
+            title: "STOLEN PLANS",
+            model: "RECEIVING PLANS",
+            diameter: "EST. 160 KM",
+            describe: "Stolen plans arriving and replacing the partial wireframe"
+        },
+        {
+            at: storyClock.complete, coverage: 1, integrity: 100,
+            message: "WILMON-100",
+            title: "COMPLETE PLANS",
+            model: "COMPLETE",
+            diameter: "160 KM",
+            describe: "Complete wireframe of the Death Star, with a weakness marked"
         }
     ];
 
+    const RECEIVING = 6;
+    const COMPLETE = 7;
+
     const lastStage = stages.length - 1;
-    const handoverAt = 105;
+    const handoverAt = storyClock.plans;
+    const complete = () => intel.stage === COMPLETE;
+
+    /* Seconds into the handover when the first section lands, and
+       how long the plans take to arrive. */
+
+    const arrivesAfter = 3;
+    const arrivesOver = (storyClock.complete - storyClock.plans - 5);
 
     /* Seconds into stage 4 when the cross-section opens. */
 
@@ -212,6 +250,29 @@ window.createStardustOperations = function (api) {
         return order;
     }
 
+    /* Share of the stolen plans received. With motion off it moves
+       in quarters instead of sweeping. */
+
+    function received() {
+
+        if (intel.stage < RECEIVING) return 0;
+        if (complete()) return 1;
+
+        const share = clamp((stageAge() - arrivesAfter / storySpeed) /
+            (arrivesOver / storySpeed), 0, 1);
+
+        return still() ? Math.floor(share * 4) / 4 : share;
+    }
+
+    /* The plans fill the model from the south pole upwards. */
+
+    const levelOf = share => -1.01 + share * 2.02;
+
+    const verifiedCount = () => {
+        const level = levelOf(received());
+        return sections.filter(s => s.centre.y <= level).length;
+    };
+
     const resolvedCount = () =>
         sections.filter(s => s.order <= intel.coverage).length;
 
@@ -238,6 +299,12 @@ window.createStardustOperations = function (api) {
         const stage = stages[intel.stage];
 
         setText("sd-integrity", mission.integrity + "%");
+        /* The line under the phone schematic */
+
+        $("sd-compact").dataset.caption = intel.stage < RECEIVING
+            ? "PARTIAL INTELLIGENCE RECONSTRUCTION"
+            : complete() ? "COMPLETE PLANS // WEAKNESS FOUND"
+            : "STOLEN PLANS // RECEIVING";
         setText("sd-ops-model", stage.model);
         setText("sd-ops-diameter", stage.diameter);
 
@@ -247,13 +314,25 @@ window.createStardustOperations = function (api) {
     }
 
     /* The Rebels only have partial angles until stage 5, so the
-       model rocks in place. The consolidated model rotates. */
+       model rocks in place. The consolidated model rotates. The
+       finished one settles with its weakness facing the reader. */
 
     function viewAngle() {
 
-        return intel.stage < 5
-            ? -.42 + .5 * Math.sin(mission.angle * 1.1)
-            : intel.spinBase + mission.angle - intel.spinFrom;
+        const rocking = -.42 + .5 * Math.sin(mission.angle * 1.1);
+
+        if (intel.stage < 5) return rocking;
+
+        const turned = intel.spinBase + mission.angle - intel.spinFrom;
+
+        if (!complete()) return turned;
+
+        const share = still() ? 1 : clamp(stageAge() / 5, 0, 1);
+        const ease = share * share * (3 - 2 * share);
+        const from = intel.spinBase -
+            Math.round((intel.spinBase - rocking) / TAU) * TAU;
+
+        return from + (rocking - from) * ease;
     }
 
     const stageAge = () => mission.time - intel.stageAt;
@@ -280,7 +359,11 @@ window.createStardustOperations = function (api) {
 
         const cycle =
             intel.stage === 4 ? [age - sectionFrom, 32, 14] :
-            intel.stage === 5 ? [age - 10, 40, 12] : null;
+            intel.stage === 5 ? [age - 10, 40, 10] :
+            complete() ? [age - 16, 36, 12] : null;
+
+        const level = levelOf(received());
+        const arriving = intel.stage === RECEIVING;
 
         return {
             stage: intel.stage,
@@ -290,16 +373,25 @@ window.createStardustOperations = function (api) {
                   intel.stage > 3 || still() ? 1 :
                   clamp((age - 5) / 4, 0, 1),
 
-            hidden: p => orderOf(p) > intel.coverage,
+            hidden: p => orderOf(p) > intel.coverage &&
+                !(arriving && p.y <= level),
+
+            /* Points already confirmed by the stolen plans */
+
+            verified: arriving ? p => p.y <= level
+                : complete() ? () => true : null,
 
             title: stages[intel.stage].title,
 
-            state: mission.highlighted
+            state: complete() ? "WEAKNESS FOUND"
+                : arriving ? "RECEIVING FROM SCARIF"
+                : mission.highlighted
                 ? "INTELLIGENCE UPDATE"
                 : "PARTIAL RECONSTRUCTION",
 
-            count: "SECTIONS " + resolvedCount() +
-                "/" + sections.length,
+            count: arriving
+                ? "VERIFIED " + verifiedCount() + "/" + sections.length
+                : "SECTIONS " + resolvedCount() + "/" + sections.length,
 
             section: Boolean(cycle) &&
                 cycle[0] >= 0 && cycle[0] % cycle[1] < cycle[2]
@@ -325,10 +417,12 @@ window.createStardustOperations = function (api) {
 
             if (p.z < .3) return;
 
-            const gap = section.order > coverage;
+            const gap = section.order > coverage &&
+                !(info.verified && info.verified(section.centre));
 
             const fresh = !isIntro && !gap &&
-                mission.highlighted && intel.stage > 1 &&
+                mission.highlighted &&
+                intel.stage > 1 && intel.stage < RECEIVING &&
                 section.order > stages[intel.stage - 1].coverage;
 
             if (fresh) {
@@ -348,11 +442,11 @@ window.createStardustOperations = function (api) {
                 ctx.stroke();
 
                 if (w > 260 && p.z > .6 &&
-                    (info.stage === 5 || index % 3 === 0)) {
+                    (info.stage >= 5 || index % 3 === 0)) {
 
                     ctx.fillStyle = "#f3d449aa";
                     ctx.fillText(
-                        info.stage === 5 ? "UNRESOLVED" : "?",
+                        info.stage >= 5 ? "UNRESOLVED" : "?",
                         p.x + 6, p.y + 3
                     );
                 }
@@ -365,7 +459,7 @@ window.createStardustOperations = function (api) {
         const clock = isIntro ? mission.introTime / 1000 : mission.time;
         const sweep = (clock % period) / 2.2;
 
-        if (sweep < 1 && !still()) {
+        if (sweep < 1 && !still() && info.stage < RECEIVING) {
 
             const y = cy - R + sweep * R * 2;
             const half = Math.sqrt(
@@ -378,6 +472,45 @@ window.createStardustOperations = function (api) {
             ctx.moveTo(cx - half, y);
             ctx.lineTo(cx + half, y);
             ctx.stroke();
+        }
+
+        /* The edge of what has arrived so far */
+
+        if (info.stage === RECEIVING && !isIntro) {
+
+            const level = levelOf(received());
+
+            if (level > -1 && level < 1) {
+
+                const r = Math.sqrt(1 - level * level);
+
+                for (const near of [false, true]) {
+
+                    ctx.beginPath();
+
+                    for (let i = 1; i <= 72; i++) {
+
+                        const [a, b] = [i - 1, i].map(k => project({
+                            x: r * Math.sin(k / 72 * TAU),
+                            y: level,
+                            z: r * Math.cos(k / 72 * TAU)
+                        }));
+
+                        if ((a.z + b.z > 0) !== near) continue;
+
+                        ctx.moveTo(a.x, a.y);
+                        ctx.lineTo(b.x, b.y);
+                    }
+
+                    ctx.strokeStyle = near ? "#ee438a" : "#ee438a55";
+                    ctx.lineWidth = near ? 2 : 1;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        if (info.stage === COMPLETE && !isIntro) {
+            drawWeakness(ctx, view);
         }
 
         /* Measurement bracket once the shape is confirmed */
@@ -424,8 +557,60 @@ window.createStardustOperations = function (api) {
         ctx.restore();
     }
 
-    /* Flat cross-section. Everything inside is an estimate and
-       is labelled that way. It shows no exhaust port or shaft. */
+    /* One small opening and the shaft behind it. The marker
+       breathes slowly and never flashes. */
+
+    const port = sphere(-.42, .34);
+
+    function drawWeakness(ctx, {project, R, w, h}) {
+
+        const share = still() ? 1 : clamp((stageAge() - 4) / 3, 0, 1);
+
+        if (!share) return;
+
+        const mouth = project(port);
+        const core = project({x: 0, y: 0, z: 0});
+        const pulse = still() ? .5 : .5 + .5 * Math.sin(mission.time * 2);
+
+        ctx.save();
+        ctx.strokeStyle = "#ee438a";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(mouth.x, mouth.y);
+        ctx.lineTo(mouth.x + (core.x - mouth.x) * share,
+            mouth.y + (core.y - mouth.y) * share);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#ee438a";
+        ctx.beginPath();
+        ctx.arc(mouth.x, mouth.y, 2.6, 0, TAU);
+        ctx.fill();
+
+        ctx.lineWidth = 1.4;
+        ctx.beginPath();
+        ctx.arc(mouth.x, mouth.y, R * (.075 + .025 * pulse), 0, TAU);
+        ctx.stroke();
+
+        if (w > 190) {
+
+            const text = "EXHAUST PORT / 2 M";
+            const x = clamp(mouth.x + R * .16, 4, w - 104);
+            const y = Math.min(h - 32, mouth.y + R * .24);
+
+            ctx.fillStyle = "#050d10d9";
+            ctx.fillRect(x - 3, y - 9, 104, 13);
+            ctx.fillStyle = "#f4efe2";
+            ctx.fillText(text, x, y);
+        }
+
+        ctx.restore();
+    }
+
+    /* Flat cross-section. Until the plans arrive, everything inside
+       is an estimate, is labelled that way, and shows no exhaust
+       port or shaft. */
 
     function drawSection(ctx, w, h) {
 
@@ -433,8 +618,10 @@ window.createStardustOperations = function (api) {
         const cx = w / 2;
         const cy = h / 2;
         const roomy = w > 260;
+        const known = complete();
 
-        const draw = clamp((stageAge() - sectionFrom) / 3, 0, 1);
+        const draw = known ? 1 :
+            clamp((stageAge() - sectionFrom) / 3, 0, 1);
         const amount = still() ? 1 : draw;
 
         ctx.save();
@@ -455,7 +642,8 @@ window.createStardustOperations = function (api) {
         for (let i = 1; i < 16; i++) {
 
             const y = cy - R + i * R / 8;
-            const guessed = i % 3 === 0 || (i > 6 && i < 10);
+            const guessed = !known &&
+                (i % 3 === 0 || (i > 6 && i < 10));
 
             ctx.setLineDash(guessed ? [3, 6] : []);
             ctx.strokeStyle = guessed ? "#8fcac255" : "#8fcac299";
@@ -487,33 +675,62 @@ window.createStardustOperations = function (api) {
         ctx.fill();
         ctx.stroke();
 
-        /* Inferred power source */
+        /* Power source, inferred until the plans confirm it */
 
         ctx.fillStyle = "#0b1d23";
         ctx.fillRect(cx - R * .2, cy - R * .24, R * .4, R * .48);
 
-        ctx.setLineDash([4, 3]);
+        ctx.setLineDash(known ? [] : [4, 3]);
         ctx.strokeStyle = "#f3d449bb";
         ctx.strokeRect(cx - R * .2, cy - R * .24, R * .4, R * .48);
         ctx.setLineDash([]);
 
+        /* The shaft, drawn from the surface to the power source */
+
+        const mouth = [cx + R * .62, cy + R * .78];
+
+        if (known) {
+
+            ctx.strokeStyle = "#ee438a";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(...mouth);
+            ctx.lineTo(cx + R * .1, cy + R * .12);
+            ctx.stroke();
+        }
+
         ctx.restore();
+
+        if (known) {
+
+            ctx.strokeStyle = "#ee438a";
+            ctx.lineWidth = 1.4;
+            ctx.beginPath();
+            ctx.arc(...mouth, R * .08, 0, TAU);
+            ctx.stroke();
+        }
 
         ctx.save();
         ctx.font = "10px monospace";
         ctx.fillStyle = "#f3d449";
-        ctx.fillText("CROSS-SECTION / INFERRED", 5, 13);
+        ctx.fillText(known
+            ? "CROSS-SECTION / VERIFIED"
+            : "CROSS-SECTION / INFERRED", 5, 13);
         ctx.fillStyle = "#f4efe2";
-        ctx.fillText("INTERNAL LAYOUT UNVERIFIED", 5, h - 17);
+        ctx.fillText(known
+            ? "PORT LEADS TO THE REACTOR"
+            : "INTERNAL LAYOUT UNVERIFIED", 5, h - 17);
         ctx.fillStyle = "#f3d449";
-        ctx.fillText("3 SOURCES CROSS-REFERENCED", 5, h - 5);
+        ctx.fillText(known
+            ? "SOURCE: SCARIF ARCHIVE"
+            : "3 SOURCES CROSS-REFERENCED", 5, h - 5);
 
         if (roomy) {
 
             ctx.font = "9px monospace";
             ctx.fillStyle = "#f4efe2";
             ctx.textAlign = "center";
-            ctx.fillText("POWER?", cx, cy + 3);
+            ctx.fillText(known ? "REACTOR" : "POWER?", cx, cy + 3);
         }
 
         ctx.restore();
@@ -537,7 +754,7 @@ window.createStardustOperations = function (api) {
 
     const fleet = window.createStardustFleet({
         mission, $, random, clamp, desktop, base,
-        still, storySpeed, handoverAt, records,
+        still, storySpeed, handoverAt, complete, records,
         hasRoom: count => hasRoom(count),
         openRecord: flight => openRecord(flight)
     });
@@ -771,7 +988,10 @@ window.createStardustOperations = function (api) {
 
         const ships = onFeed("yavin");
 
-        if (!ships.length && (desktop.matches || !remoteActive())) return;
+        const reveal = desktop.matches ? 0 : phoneReveal();
+
+        if (!ships.length && !reveal &&
+            (desktop.matches || !remoteActive())) return;
 
         if (!desktop.matches) {
 
@@ -800,6 +1020,8 @@ window.createStardustOperations = function (api) {
                 top + strip * (.12 + (ship.y + sway(ship) * .5) * .76),
                 ship.size * Math.min(1, strip / 200)
             ));
+
+            if (reveal) drawPhoneReveal(ctx, w, top, strip, reveal);
 
             return;
         }
@@ -862,6 +1084,49 @@ window.createStardustOperations = function (api) {
         ctx.fillText("REMOTE / NOT YAVIN SECTOR", 6, 13);
     }
 
+    /* On phones the schematic sits inside the journal, where it can
+       be scrolled out of sight. While the plans arrive, and for a
+       moment after they are complete, the sky strip shows it too.
+       Returns its opacity. */
+
+    const revealFor = 20;
+
+    function phoneReveal() {
+
+        if (intel.stage < RECEIVING) return 0;
+
+        const age = stageAge();
+
+        if (!complete()) return still() ? 1 : clamp(age / 1.5, 0, 1);
+
+        return still() ? Number(age < revealFor)
+            : clamp((revealFor - age) / 1.5, 0, 1);
+    }
+
+    function drawPhoneReveal(ctx, w, top, strip, alpha) {
+
+        const source = $("sd-mini-holo");
+
+        if (!source.width || !source.height) return;
+
+        const height = strip - 12;
+        const width = Math.min(w - 24,
+            height * source.width / source.height);
+        const tall = width * source.height / source.width;
+        const x = (w - width) / 2;
+        const y = top + (strip - tall) / 2;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = "#050d10e6";
+        ctx.fillRect(x, y, width, tall);
+        ctx.drawImage(source, x, y, width, tall);
+        ctx.strokeStyle = "#8fc4b588";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(x, y, width, tall);
+        ctx.restore();
+    }
+
     /* Phones have no flight panel, so the remote feed opens in the
        strip of sky below the journal while something is on it. */
 
@@ -905,17 +1170,21 @@ window.createStardustOperations = function (api) {
                 ? stages[next].message : null;
     }
 
-    /* Seconds until the next fixed story moment: a schematic
-       message or the handover. Conversations must end by then. */
+    /* Seconds until the next schematic message. Conversations
+       must end by then. */
 
     function timeToStage() {
 
         const next = intel.stage + 1;
-        const at = next > lastStage ? handoverAt : stages[next].at;
-        const left = at / storySpeed - mission.time;
 
-        return next > lastStage && left < -1 ? Infinity : left;
+        return next > lastStage ? Infinity :
+            stages[next].at / storySpeed - mission.time;
     }
+
+    /* Quiet time after a conversation. Shorter while the story is
+       still building. */
+
+    const pause = () => complete() ? random(4, 8) : random(1.5, 3);
 
     /* Runs even when motion is paused. */
 
@@ -925,7 +1194,19 @@ window.createStardustOperations = function (api) {
 
         intel.coverage = still()
             ? target
-            : Math.min(target, intel.coverage + dt * .035);
+            : Math.min(target, intel.coverage + dt * .07);
+
+        /* Data integrity climbs as the plans arrive. */
+
+        if (intel.stage === RECEIVING) {
+
+            const from = stages[RECEIVING].integrity;
+
+            mission.integrity =
+                Math.round(from + (99 - from) * received());
+
+            setText("sd-integrity", mission.integrity + "%");
+        }
 
         clearFinished();
 
@@ -1052,7 +1333,7 @@ window.createStardustOperations = function (api) {
 
     return {
         testing, schematic, drawAnnotations, drawSection,
-        setStage, dueStageMessage, timeToStage, hasRoom, openRecord, moveShips,
+        setStage, dueStageMessage, timeToStage, pause, hasRoom, openRecord, moveShips,
         ambientTraffic, clock, refresh, reset, clearShips,
         drawSky, drawFeed, fleet,
         heard: fleet.heard, wanted: fleet.wanted,

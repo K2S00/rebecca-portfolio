@@ -8,14 +8,27 @@ Last updated: December 24, 2026
 | --- | --- | --- | --- |
 | 1. Foundation | Live | `stardust-step-1-foundation` | `fe76175` |
 | 2. Living base | Live since December 24, 2026 | `stardust-step-2-living-base` | `b359ee8` on `main` |
-| 3. Encounters | Built, waiting for Becks to test the preview. Not merged | `stardust-step-3-encounters` | See the branch |
-| 4. Final analysis | Not started | | |
+| 3. Encounters | Live since December 24, 2026 | `stardust-step-3-encounters` | `0589da3` on `main` |
+| 4. Final analysis | Built, waiting for Becks to test the preview. Not merged | `stardust-step-4-final-analysis` | See the branch |
 
-**Nothing merges into `main` without Becks's explicit yes.** Pushing to `main` publishes automatically. `main` is at `69337cc`. To undo Step 2 alone, revert the merge `b359ee8`.
+**Nothing merges into `main` without Becks's explicit yes.** Pushing to `main` publishes automatically. `main` is at `0589da3`. To undo Step 3 alone, revert that merge.
 
 Reviews now go between ChatGPT and Claude through Becks. Google AI makes the images.
 
+## Step 4 in short
+
+- **Timing:** Becks chose a 2-minute story on December 24, 2026, replacing 2:30. She will review it after seeing the whole animation. Change `storyClock` in `js/stardust-operations.js`, and `windows` in `js/stardust-fleet.js` for the ships.
+- **Order:** the sketch grows at 0:14, 0:28, 0:42 and 0:56. Star Destroyer at 0:15. Dogfight at 0:57. Stolen plans arrive at 1:28 and fill the model from the bottom up. Complete at 2:00, with the weakness marked.
+- **After 2:00:** the Ghost (about one visit in three) or the Hammerhead crosses after its message, at about 2:20.
+- **Phones:** the model also shows in the sky strip from 1:28 until about 2:20, because the schematic can be scrolled out of sight.
+- **Script:** 18 new lines, all original. Lines marked "after" may not use anyone who went to Scarif. The page checks this. Blue Squadron shows AWAY from 1:28.
+- **K-2SO:** always gets a conversation in the last stretch before the plans arrive.
+- **Trade-off:** the shorter first part leaves room for about 7 messages before the plans, mostly story ones, so many Phase A conversations are heard less often.
+- **Not yet tested:** Safari on a real iPhone.
+
 ## Step 3 in short
+
+Timing below was replaced by Step 4.
 
 - **Artwork:** eight images in `images/ships`, made by Google AI and approved by Becks. Lucasfilm owns the ship designs, so this is fan art.
 - **Original ships:** `drawShip()` is unedited. It flies only when the new X-wing or TIE image fails to load. Any other missing ship is skipped.
@@ -63,8 +76,8 @@ New names start with `sd-ops-`. Add `?sd-test` to the page address to show TEST 
 
 ## Decisions
 
-- **Story clock:** schematic stages at 0:00, 0:20, 0:40, 1:00 and 1:20. Scarif handover at 1:45 and finished analysis at 2:30, both built in Step 4. Becks chose these times on December 23, 2026, because she expects visits of about 3 minutes. A stage can land up to 2 seconds late so the message before it stays readable.
-- **Schematic:** never complete before Scarif. It stops at 90 of 96 sections.
+- **Story clock:** see Step 4 in short. The earlier version, chosen December 23, 2026, had the handover at 1:45 and the finish at 2:30. A stage can land up to 2 seconds late so the message before it stays readable.
+- **Schematic:** never complete before Scarif. It stops at 90 of 96 sections until the stolen plans arrive.
 - **Combat:** Imperial ships appear only on a labeled remote feed, never over Yavin IV.
 - **Ships:** Becks replaced the X-wing and TIE artwork on December 24, 2026, so the whole fleet matches. The original `drawShip()` code is unchanged and stays as the backup.
 - **Journal paper:** 80% opaque on desktop, solid on phones. Text is always 100%.

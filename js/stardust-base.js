@@ -55,7 +55,8 @@ window.createStardustBase = function (api) {
         const eligible = index => {
             const c = conversations[index];
             return complete(c) &&
-                stage >= c.from && stage <= c.to && index !== last;
+                stage >= c.from && stage <= c.to && index !== last &&
+                (!c.guest || ops.wanted(c.ids));
         };
 
         const all = conversations.map((_, i) => i).filter(eligible);
@@ -84,11 +85,22 @@ window.createStardustBase = function (api) {
 
         if (!open.length) return null;
 
-        /* One that brings an approaching ship comes first. */
+        /* One that brings an approaching ship comes first. In the
+           last stretch before the plans arrive, K-2SO always gets a
+           word in, because he has none afterwards. */
 
         const calling = open.filter(i => ops.wanted(conversations[i].ids));
 
-        last = choose(calling.length ? calling : open);
+        const droid = i => conversations[i].ids.some(
+            id => library().get(id).sender === "K-2SO");
+
+        const heardDroid = [...played].some(droid);
+
+        const parting = stage === 5 && !heardDroid
+            ? open.filter(droid) : [];
+
+        last = choose(calling.length ? calling
+            : parting.length ? parting : open);
         played.add(last);
 
         return [...conversations[last].ids];
@@ -189,6 +201,10 @@ window.createStardustBase = function (api) {
     function readiness(name) {
 
         if (ops.records.some(r => r.squadron === name)) return "AIRBORNE";
+
+        /* Blue Squadron went to Scarif. */
+
+        if (name === "BLUE" && ops.stage > 5) return "AWAY";
         if (state.hold) return "HOLDING";
         if ((state.rest[name] || 0) > mission.time) return "REFUELING";
         return "READY";
@@ -367,6 +383,25 @@ window.createStardustBase = function (api) {
                 log("Section 19: under review");
                 showPage(4, 10);
                 setStatus("Source comparison in progress.");
+                return true;
+
+            case "plans":
+                log("Scarif relay: plans incoming");
+                showPage(4, 12);
+                ops.setStage(6);
+                setStatus("Stolen plans incoming from Scarif.");
+                return true;
+
+            case "plans-real":
+                log("Source verified: Scarif archive");
+                setStatus("Plans verified against the archive.");
+                return true;
+
+            case "plans-complete":
+                log("All 96 sections complete");
+                showPage(4, 12);
+                ops.setStage(7);
+                setStatus("Plans complete. Weakness found.");
                 return true;
 
             case "verified":

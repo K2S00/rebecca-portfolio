@@ -296,6 +296,7 @@
 [data-status="AIRBORNE"] .sd-ops-chip { color: #8ecfe0; }
 [data-status="REFUELING"] .sd-ops-chip { color: #f3d449; }
 [data-status="HOLDING"] .sd-ops-chip { color: #f0aa9b; }
+[data-status="AWAY"] .sd-ops-chip { color: #b9b3a0; }
 
 #sd-ops-gauges {
     display: block;

@@ -19,7 +19,7 @@ window.createStardustFleet = function (api) {
 
     const {
         mission, $, random, clamp, desktop, base,
-        still, storySpeed, handoverAt, records, hasRoom, openRecord
+        still, storySpeed, handoverAt, complete, records, hasRoom, openRecord
     } = api;
 
     const TAU = Math.PI * 2;
@@ -358,8 +358,10 @@ window.createStardustFleet = function (api) {
 
     /* =====================================================
        03. LARGE MOMENTS
-       One at a time, and only when there is room to finish before
-       the handover. Times are in story seconds.
+       One at a time. The Star Destroyer and the dogfight finish
+       before the stolen plans arrive. The Ghost or the corvette
+       comes once the plans are complete. Times are in story
+       seconds.
        ===================================================== */
 
     /* A ship that crosses: how fast, how many, and its words */
@@ -384,12 +386,17 @@ window.createStardustFleet = function (api) {
         }
     };
 
+    const windows = {
+        destroyer: [15, 20],
+        fight: [57, 69]
+    };
+
     /* Which messages bring which ship */
 
     const callers = {
         uwing: ["VEL-001", "CASSIAN-001"],
-        hammerhead: ["RADDUS-001", "RADDUS-010"],
-        ghost: ["HERA-001", "CHOPPER-001", "HERA-010", "CHOPPER-010"]
+        hammerhead: ["FLIGHT-100"],
+        ghost: ["HERA-100"]
     };
 
     const plan = {};
@@ -398,17 +405,9 @@ window.createStardustFleet = function (api) {
 
         Object.assign(plan, {
 
-            /* On a lucky visit the Ghost takes the corvette's place.
-               It comes early, because the schematic updates leave
-               its messages no room later on. */
+            /* On a lucky visit the Ghost takes the corvette's place. */
 
             guest: Math.random() < ghostChance ? "ghost" : "hammerhead",
-            guestFrom: 5,
-            guestUntil: 30,
-            destroyerFrom: random(38, 44),
-            destroyerUntil: 54,
-            fightFrom: 78,
-            fightUntil: 86,
 
             called: {},
             seen: {},
@@ -450,9 +449,11 @@ window.createStardustFleet = function (api) {
         return (1.1 + span(kind, c.feed, size)) / c.speed;
     };
 
-    /* Real seconds left, less a margin, must cover the moment. */
+    /* Real seconds left before the handover, less a margin, must
+       cover the moment. Once the plans are complete there is no
+       limit. */
 
-    const fits = seconds => parade ||
+    const fits = seconds => parade || complete() ||
         mission.time + seconds + 2 < handoverAt / storySpeed;
 
     const large = () => records.some(r => r.large);
@@ -546,22 +547,16 @@ window.createStardustFleet = function (api) {
         });
     }
 
-    /* Conversations that would bring a ship are preferred while
-       that ship's window is open. */
+    /* The conversation that brings the guest. It is only offered
+       when that ship can really follow. */
 
     function wanted(ids) {
 
-        if (parade || still()) return false;
-
-        const now = storyTime();
         const guest = plan.guest;
 
-        if (now < plan.guestFrom - 6 || now > plan.guestUntil - 8 ||
-            plan.seen[guest] || plan.called[guest] || !ready(guest)) {
-            return false;
-        }
-
-        return ids.some(id => callers[guest].includes(id));
+        return !parade && !still() && complete() && ready(guest) &&
+            !plan.seen[guest] && !plan.called[guest] &&
+            ids.some(id => callers[guest].includes(id));
     }
 
     function runParade() {
@@ -609,7 +604,7 @@ window.createStardustFleet = function (api) {
             return "close";
         }
 
-        if (still() || plan.closed) return;
+        if (still() || (plan.closed && !complete())) return;
 
         if (parade) { runParade(); return; }
 
@@ -620,24 +615,20 @@ window.createStardustFleet = function (api) {
 
         const now = storyTime();
 
-        const due = (kind, from, until) => !plan.seen[kind] &&
-            now >= from && now <= until && mission.time >= plan.quietUntil;
+        const due = kind => !plan.seen[kind] && !plan.closed &&
+            now >= windows[kind][0] && now <= windows[kind][1] &&
+            mission.time >= plan.quietUntil && !feedBusy();
 
-        if (due("destroyer", plan.destroyerFrom, plan.destroyerUntil) &&
-            !feedBusy() && cross("destroyer")) return;
-
-        if (due("fight", plan.fightFrom, plan.fightUntil) &&
-            !feedBusy() && startFight()) return;
+        if (due("destroyer") && cross("destroyer")) return;
+        if (due("fight") && startFight()) return;
 
         const guest = plan.guest;
 
         if (plan.called[guest] && mission.time >= plan.called[guest]) {
 
-            if (due(guest, plan.guestFrom, plan.guestUntil + 6) &&
-                cross(guest)) return;
-
-            if (mission.time > plan.called[guest] + 14) {
+            if (cross(guest) || mission.time > plan.called[guest] + 14) {
                 delete plan.called[guest];
+                return;
             }
         }
 
