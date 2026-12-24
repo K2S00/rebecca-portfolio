@@ -1123,7 +1123,8 @@ body.light-mode .journal-bside .bside-link {
     }
 
     body:not(.sd-active) #reader:has(.bside-floating-iframe) {
-        bottom: calc(170px + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: 0 !important;
+        padding-bottom: calc(170px + env(safe-area-inset-bottom, 0px)) !important;
     }
 
     body.sd-active #the-bside iframe.bside-floating-iframe {
