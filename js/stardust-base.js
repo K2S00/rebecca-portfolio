@@ -84,7 +84,11 @@ window.createStardustBase = function (api) {
 
         if (!open.length) return null;
 
-        last = choose(open);
+        /* One that brings an approaching ship comes first. */
+
+        const calling = open.filter(i => ops.wanted(conversations[i].ids));
+
+        last = choose(calling.length ? calling : open);
         played.add(last);
 
         return [...conversations[last].ids];
@@ -107,7 +111,8 @@ window.createStardustBase = function (api) {
         if (squadron) {
             return readiness(squadron) === "READY" &&
                 ops.hasRoom(flightSize[message.event]) &&
-                ops.records.filter(r => r.feed === "yavin").length < 2;
+                ops.records.filter(
+                    r => r.feed === "yavin" && !r.large).length < 2;
         }
 
         if (["unknown", "imperial"].includes(message.event)) {
@@ -197,7 +202,8 @@ window.createStardustBase = function (api) {
 
         serial = serial >= 98 ? 11 : serial + random(1, 4) | 0;
 
-        record.code = record.feed === "remote"
+        record.code = record.name ? record.name
+            : record.feed === "remote"
             ? "CONTACT " + serial
             : record.squadron + " " + record.count;
 
@@ -215,7 +221,7 @@ window.createStardustBase = function (api) {
 
         record.closed = true;
 
-        if (record.feed === "yavin") {
+        if (record.feed === "yavin" && record.squadron) {
             state.rest[record.squadron] = mission.time + 14;
         }
 
@@ -722,8 +728,8 @@ window.createStardustBase = function (api) {
         crate(w * .04 + 5 * k, h * .12 + 15 * k, 15 * k, 11 * k, "#6e7b78");
         crate(w * .93, h * .74, 13 * k, 17 * k, "#8b7a55");
 
-        /* The approved X-wing, parked. Only its exhaust trail is
-           clipped away, because the engines are idling. */
+        /* The X-wing, parked with its engines off. When the original
+           artwork stands in, only its exhaust trail is clipped. */
 
         [[.27, 1, .06], [.73, -1, -.05]].forEach(([x, direction, turn]) => {
 
@@ -740,13 +746,18 @@ window.createStardustBase = function (api) {
             ctx.fillStyle = shade;
             ctx.fillRect(-50 * k, -48 * k, 105 * k, 105 * k);
 
+            const parked = ops.drawParked(ctx, size, direction);
+
             ctx.beginPath();
             ctx.rect((direction > 0 ? -33 : -48) * size, -45 * size,
                 81 * size, 90 * size);
             ctx.clip();
 
-            drawFighter(ctx, {type: "xwing", direction, x: 0, phase: 0},
-                0, 0, size);
+            if (!parked) {
+                drawFighter(ctx, {type: "xwing", direction, x: 0, phase: 0},
+                    0, 0, size);
+            }
+
             ctx.restore();
         });
 
@@ -922,6 +933,14 @@ window.createStardustBase = function (api) {
 
         /* No routine launch while departures are held, or while a
            conversation is about to order a flight of its own. */
+
+        /* A called hangar view, or a queued line that will need the
+           remote feed. */
+
+        feedPromised: () => state.hangarCalled > mission.time ||
+            state.hold > 0 ||
+            mission.queue.some(id => ["unknown", "identified", "imperial",
+                "hangar"].includes(library().get(id).event)),
 
         /* Not airborne, holding or refueling. */
 

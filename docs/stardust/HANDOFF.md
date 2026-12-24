@@ -6,24 +6,26 @@ Last updated: December 24, 2026
 
 | Step | State | Branch | Code commit |
 | --- | --- | --- | --- |
-| 1. Foundation | Pushed, not merged | `stardust-step-1-foundation` | `fe76175` |
-| 2. Living base | In independent review, not merged | `stardust-step-2-living-base` | `aa014f6e4c8c925f0ebaf53f89062c7fb806c146` |
-| 3. Encounters | Not started, needs Becks's go-ahead | | |
+| 1. Foundation | Live | `stardust-step-1-foundation` | `fe76175` |
+| 2. Living base | Live since December 24, 2026 | `stardust-step-2-living-base` | `b359ee8` on `main` |
+| 3. Encounters | Built, waiting for Becks to test the preview. Not merged | `stardust-step-3-encounters` | See the branch |
 | 4. Final analysis | Not started | | |
 
-Step 2 is built on top of Step 1, so its branch contains both. The code ChatGPT inspected first was `6e46bb5`. Code changes since: `872e64f` closes open flights on the boards when ships are cleared by a resize, reduced motion or an abort, and `aa014f6` speeds up the story clock.
+**Nothing merges into `main` without Becks's explicit yes.** Pushing to `main` publishes automatically. `main` is at `69337cc`. To undo Step 2 alone, revert the merge `b359ee8`.
 
-**Do not merge into `main` or deploy until Becks approves.** `main` is at `413960d`, which is the live site plus the player fix. Pushing to `main` publishes automatically.
+Reviews now go between ChatGPT and Claude through Becks. Google AI makes the images.
 
-## Before merging
+## Step 3 in short
 
-- [ ] ChatGPT and Google AI sign-off on the test results below
-- [ ] Becks listens to real Spotify playback, signed in, on desktop and iPhone:
-  - music plays from the B-Side
-  - it moves to the next track by itself
-  - it keeps playing through Stardust activation, intro skip, side switch, Pause Motion and Abort Mission
-  - the desktop boombox floats and docks correctly
-- [ ] Becks's final approval
+- **Artwork:** eight images in `images/ships`, made by Google AI and approved by Becks. Lucasfilm owns the ship designs, so this is fan art.
+- **Original ships:** `drawShip()` is unedited. It flies only when the new X-wing or TIE image fails to load. Any other missing ship is skipped.
+- **Loading:** ship images load when Stardust starts, never with the journal. About 330 KB in total.
+- **Large moments, one at a time, all finished before 1:45:** the Ghost or the Hammerhead first, then the Star Destroyer at about 0:40, then the dogfight at 1:18.
+- **Ghost:** about one visit in three, after Hera or Chopper speaks. It takes the Hammerhead's place. Change `ghostChance` in `js/stardust-fleet.js`. It is never on the feed with combat, so it can't be damaged.
+- **Remote feed only:** TIEs, the Star Destroyer and all combat.
+- **Phones:** the remote feed opens as a small labeled window in the sky below the journal. Before Step 3, phones never showed it.
+- **Handover:** at 1:45 anything large or remote is closed, even if Pause Motion held it up.
+- **Review address:** add `?sd-fleet` to see every ship one after another. Visitors never see it.
 
 ## Test results, December 24, 2026 (code commit `aa014f6`)
 
@@ -42,7 +44,7 @@ Step 2 is built on top of Step 1, so its branch contains both. The code ChatGPT 
 - Floating player outside Stardust: failed, then fixed. On phones `#reader` was shortened while the player floated, which left the player outside it, where Safari appears to clip it. `#reader` now keeps its full height and reserves the space as padding.
 - The fix is commit `413960d`. It was merged to `main` and published on December 24, 2026 with Becks's approval, and she confirmed it on the live site. It has since been merged into this branch, and the regression tests pass again.
 
-Still to check on the new Step 2 preview: abort and re-enter, the floating player after abort, a full-length track change, leaving Safari and returning, lightsaber volume comfort, and the desktop listening test.
+Also passed: abort and re-enter, leaving Safari and returning, the automatic next track, and the desktop test. Her iPhone plays 30-second Spotify clips, which she accepts. No complaint was reported about lightsaber volume.
 
 On phones, the floating player is hidden while Stardust is active. `main` does the same.
 
@@ -51,6 +53,7 @@ On phones, the floating player is hidden while Stardust is active. `main` does t
 | File | Purpose |
 | --- | --- |
 | `stardust-prototype.html` | The page: journal, intro, original ship art, comms engine |
+| `js/stardust-fleet.js` | Ship artwork, engine glow, large moments and the dogfight |
 | `js/stardust-operations.js` | Shared event records, schematic stages, ship layer, radar contacts |
 | `js/stardust-base.js` | Conversation order, operations desk, faults, hangar camera |
 | `js/stardust-script.js` | 35 of the 48 Phase A transmissions, and the conversation list |
@@ -63,7 +66,7 @@ New names start with `sd-ops-`. Add `?sd-test` to the page address to show TEST 
 - **Story clock:** schematic stages at 0:00, 0:20, 0:40, 1:00 and 1:20. Scarif handover at 1:45 and finished analysis at 2:30, both built in Step 4. Becks chose these times on December 23, 2026, because she expects visits of about 3 minutes. A stage can land up to 2 seconds late so the message before it stays readable.
 - **Schematic:** never complete before Scarif. It stops at 90 of 96 sections.
 - **Combat:** Imperial ships appear only on a labeled remote feed, never over Yavin IV.
-- **Ships:** only the original X-wing and TIE fighter fly. Their `drawShip()` code is unchanged from `f3327ff` and `e94736c`.
+- **Ships:** Becks replaced the X-wing and TIE artwork on December 24, 2026, so the whole fleet matches. The original `drawShip()` code is unchanged and stays as the backup.
 - **Journal paper:** 80% opaque on desktop, solid on phones. Text is always 100%.
 - **Shared events:** a flight is announced only if its ships really launched.
 - **Speakers:** living characters who are part of the Rebellion at that moment. The exclusion list from the original handoff applies. Kleya, Vel and Wilmon may speak in both phases.

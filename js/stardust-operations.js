@@ -529,30 +529,20 @@ window.createStardustOperations = function (api) {
 
     const records = [];
 
-    /* Approved ships. The X-wing and TIE fighter use the page's
-       original drawShip() artwork, which is never altered here.
+    /* Ship artwork and the large moments. See js/stardust-fleet.js.
+       The original drawShip() artwork is never altered. It flies
+       whenever the new X-wing or TIE image is not available. */
 
-       To add a ship later, save a transparent image that faces
-       right and add one line below, for example:
+    const imperial = new Set(["tie", "destroyer"]);
 
-           transport: {src: "images/ships/transport.webp", width: 120}
-
-       A ship with no working image is never launched. */
-
-    const builtIn = new Set(["xwing", "tie"]);
-
-    const shipArt = {
-    };
-
-    Object.values(shipArt).forEach(art => {
-        art.image = new Image();
-        art.image.src = art.src;
+    const fleet = window.createStardustFleet({
+        mission, $, random, clamp, desktop, base,
+        still, storySpeed, handoverAt, records,
+        hasRoom: count => hasRoom(count),
+        openRecord: flight => openRecord(flight)
     });
 
-    const canFly = kind => builtIn.has(kind) ||
-        Boolean(shipArt[kind] && shipArt[kind].image.naturalWidth);
-
-    const shipLimit = () => desktop.matches ? 16 : 6;
+    const shipLimit = () => desktop.matches ? 16 : 9;
 
     /* One limit for every ship on every feed. */
 
@@ -567,14 +557,17 @@ window.createStardustOperations = function (api) {
 
     function openRecord({
         kind, count = 1, feed = "yavin", status,
-        squadron = "PHOENIX", purpose = "PATROL", unknown = false
+        squadron = "PHOENIX", purpose = "PATROL", unknown = false,
+        name, large = false, fight = false, angled = false,
+        pilots, size, edge = .65, steady = false, height,
+        speed: pace, direction: heading, lead, spread
     }) {
 
         if (mission.mode !== "active" || document.hidden) return null;
 
-        if (!canFly(kind)) return null;
+        if (!fleet.canFly(kind)) return null;
 
-        if (kind === "tie") {
+        if (imperial.has(kind)) {
             feed = "remote";
             squadron = null;
         }
@@ -583,6 +576,7 @@ window.createStardustOperations = function (api) {
 
         const record = {
             kind, feed, status, count, squadron, purpose, unknown,
+            name, large, fight,
             opened: mission.time,
 
             /* With motion off, the radar contact and status
@@ -592,25 +586,34 @@ window.createStardustOperations = function (api) {
         };
 
         const mobile = !desktop.matches;
-        const direction = Math.random() > .5 ? 1 : -1;
+        const direction = heading || (Math.random() > .5 ? 1 : -1);
 
-        const speed = mobile ? random(.050, .075) : random(.045, .065);
+        const speed = pace ||
+            (mobile ? random(.050, .075) : random(.045, .065));
 
-        const baseY = random(.30, .70);
+        const look = fleet.lookFor(kind, angled);
+
+        /* The angled X-wing points down, so it flies down. */
+
+        const dive = look === "xwingAngled" ? .62 : 0;
+
+        const baseY = dive ? random(.02, .12) : height || random(.30, .70);
         const phase = random(0, TAU);
         const side = Math.random() > .5 ? 1 : 0;
 
         /* Loose spacing, height and banking, so a squadron never
            looks like one ship stamped several times. */
 
-        let trail = .2;
+        let trail = lead !== undefined ? lead
+            : edge < .65 ? edge - .01 : .2;
 
         for (let i = 0; i < count; i++) {
 
-            if (i) trail += random(.09, .16);
+            if (i) trail += kind === "ywing" ? .16 : random(.09, .16);
 
             mission.ships.push({
-                record, feed, type: kind,
+                record, feed, type: kind, look, dive, edge, steady,
+                pilot: pilots && pilots[i],
                 direction, side, speed,
                 phase: phase + (i ? random(-.55, .55) : 0),
                 still: record.still,
@@ -622,14 +625,19 @@ window.createStardustOperations = function (api) {
                         : 1 + trail,
 
                 y: clamp(
-                    baseY + (i - (count - 1) / 2) * .17 +
+                    baseY + (i - (count - 1) / 2) * (spread || .17) +
                         (count > 1 ? random(-.025, .025) : 0),
-                    .1, .9
+                    dive ? .02 : .1, .9
                 ),
 
-                size: mobile ? random(.62, .78) : random(.85, 1.12)
+                size: size ||
+                    (mobile ? random(.62, .78) : random(.85, 1.12))
             });
         }
+
+        /* Ships on a set path start on it. */
+
+        if (fight) fleet.movePilots(0);
 
         records.push(record);
 
@@ -644,17 +652,22 @@ window.createStardustOperations = function (api) {
 
         mission.ships.forEach(ship => {
 
-            if (!ship.still) {
-                ship.x += ship.speed * ship.direction * dt;
-            }
+            if (ship.still || ship.pilot) return;
+
+            ship.x += ship.speed * ship.direction * dt;
+            ship.y += ship.speed * ship.dive * dt;
         });
+
+        fleet.movePilots(dt);
     }
 
     function clearFinished() {
 
         mission.ships = mission.ships.filter(ship => ship.still
             ? mission.time - ship.record.opened < 18
-            : ship.x > -.65 && ship.x < 1.65
+            : ship.pilot ? !ship.gone
+            : ship.direction > 0
+                ? ship.x < 1 + ship.edge : ship.x > -ship.edge
         );
 
         for (let i = records.length - 1; i >= 0; i--) {
@@ -680,7 +693,7 @@ window.createStardustOperations = function (api) {
             return {
                 a: Math.atan2(y, x),
                 r: Math.hypot(x, y),
-                hostile: ship.type === "tie" && !ship.record.unknown,
+                hostile: imperial.has(ship.type) && !ship.record.unknown,
                 unknown: ship.record.unknown
             };
 
@@ -732,28 +745,16 @@ window.createStardustOperations = function (api) {
 
         if (ship.still) return;
 
-        const art = shipArt[ship.type];
-
-        if (!art) {
+        if (!fleet.drawVessel(ctx, ship, x, y, size)) {
             drawFighter(ctx, ship, x, y, size);
-            return;
         }
-
-        const height = art.width *
-            art.image.naturalHeight / art.image.naturalWidth;
-
-        ctx.save();
-        ctx.translate(x, y);
-        ctx.scale(size * ship.direction, size);
-        ctx.drawImage(
-            art.image, -art.width / 2, -height / 2,
-            art.width, height
-        );
-        ctx.restore();
     }
 
-    const sway = ship =>
-        Math.sin(ship.x * 4 + (ship.phase || 0)) * .065;
+    /* Heavy ships hold their line. Set paths carry their own. */
+
+    const sway = ship => ship.pilot ? 0 :
+        Math.sin(ship.x * 4 + (ship.phase || 0)) *
+            (ship.steady ? .012 : .065);
 
     /* Ships have their own layer so Light Side, which fades the
        stars, no longer fades the ships with them. */
@@ -770,7 +771,7 @@ window.createStardustOperations = function (api) {
 
         const ships = onFeed("yavin");
 
-        if (!ships.length) return;
+        if (!ships.length && (desktop.matches || !remoteActive())) return;
 
         if (!desktop.matches) {
 
@@ -788,6 +789,11 @@ window.createStardustOperations = function (api) {
             ctx.beginPath();
             ctx.rect(0, top, w, strip);
             ctx.clip();
+
+            if (remoteActive()) {
+                drawPhoneFeed(ctx, w, top, strip);
+                return;
+            }
 
             ships.forEach(ship => drawVessel(
                 ctx, ship, ship.x * w,
@@ -817,14 +823,27 @@ window.createStardustOperations = function (api) {
 
         const remote = remoteActive();
 
-        onFeed(remote ? "remote" : "yavin").forEach(ship =>
-            drawVessel(
-                ctx, ship, ship.x * w,
-                (ship.y + sway(ship)) * h, ship.size * .88
-            )
-        );
+        /* Fitted to the panel, so big ships stay in the picture. */
 
-        if (!remote) return;
+        if (!remote) {
+            onFeed("yavin").forEach(ship => drawVessel(
+                ctx, ship, ship.x * w, (ship.y + sway(ship)) * h,
+                ship.size * .88 * (ship.record.large ? .8 : 1)
+            ));
+            return;
+        }
+
+        drawRemote(ctx, w, h);
+    }
+
+    function drawRemote(ctx, w, h) {
+
+        onFeed("remote").forEach(ship => drawVessel(
+            ctx, ship, ship.x * w,
+            (ship.y + sway(ship)) * h, ship.size * .88
+        ));
+
+        fleet.drawFight(ctx, w, h);
 
         ctx.fillStyle = "#df8f7c10";
 
@@ -832,9 +851,43 @@ window.createStardustOperations = function (api) {
             ctx.fillRect(0, y, w, 1);
         }
 
+        /* Always readable, even with a warship behind it */
+
+        ctx.fillStyle = "#050d10d9";
+        ctx.fillRect(0, 0, 146, 18);
+
         ctx.font = "9px monospace";
         ctx.fillStyle = "#e9a090";
+        ctx.textAlign = "left";
         ctx.fillText("REMOTE / NOT YAVIN SECTOR", 6, 13);
+    }
+
+    /* Phones have no flight panel, so the remote feed opens in the
+       strip of sky below the journal while something is on it. */
+
+    function drawPhoneFeed(ctx, w, top, strip) {
+
+        const height = Math.min(120, strip - 16);
+
+        if (height < 60) return;
+
+        const width = w - 24;
+        const y = top + (strip - height) / 2;
+
+        ctx.save();
+        ctx.translate(12, y);
+        ctx.beginPath();
+        ctx.rect(0, 0, width, height);
+        ctx.fillStyle = "#050d10";
+        ctx.fill();
+        ctx.clip();
+
+        drawRemote(ctx, width, height);
+
+        ctx.strokeStyle = "#df8f7c88";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(0, 0, width, height);
+        ctx.restore();
     }
 
     /* =====================================================
@@ -875,10 +928,20 @@ window.createStardustOperations = function (api) {
             : Math.min(target, intel.coverage + dt * .035);
 
         clearFinished();
+
+        /* The channel is cleared at the handover, even if a flight
+           was held up by Pause Motion. */
+
+        if (fleet.clock() === "close") {
+            closeFlights(record => record.large || record.feed === "remote");
+        }
+
         refresh();
     }
 
     function ambientTraffic() {
+
+        if (fleet.parade) return;
 
         if (mission.time < mission.nextAmbientShip) return;
 
@@ -909,6 +972,30 @@ window.createStardustOperations = function (api) {
             return;
         }
 
+        const flight = fleet.routine();
+
+        if (flight === "flown") return;
+
+        if (flight === "ywing") {
+            openRecord({
+                kind: "ywing", count: 2, squadron: "GOLD",
+                purpose: "PATROL", steady: true,
+                speed: desktop.matches ? .044 : .055,
+                status: "Gold flight, two bombers in the corridor"
+            });
+            return;
+        }
+
+        if (flight === "flyby") {
+            openRecord({
+                kind: "xwing", count: 1, angled: true, steady: true,
+                squadron: ready[Math.floor(Math.random() * ready.length)],
+                purpose: "PATROL",
+                status: "Low pass over the canopy"
+            });
+            return;
+        }
+
         const pair = Math.random() > .6;
         const returning = Math.random() > .6;
 
@@ -936,6 +1023,7 @@ window.createStardustOperations = function (api) {
 
         mission.integrity = stages[1].integrity;
 
+        fleet.reset();
         showStage();
         refresh();
     }
@@ -945,20 +1033,30 @@ window.createStardustOperations = function (api) {
 
     function clearShips() {
 
-        mission.ships = [];
-
-        records.splice(0).forEach(
-            record => base.flightClosed(record)
-        );
-
+        closeFlights(() => true);
         refresh();
+    }
+
+    function closeFlights(ending) {
+
+        const closing = records.filter(ending);
+
+        mission.ships = mission.ships.filter(
+            ship => !closing.includes(ship.record));
+
+        closing.forEach(record => {
+            records.splice(records.indexOf(record), 1);
+            base.flightClosed(record);
+        });
     }
 
     return {
         testing, schematic, drawAnnotations, drawSection,
         setStage, dueStageMessage, timeToStage, hasRoom, openRecord, moveShips,
         ambientTraffic, clock, refresh, reset, clearShips,
-        drawSky, drawFeed,
+        drawSky, drawFeed, fleet,
+        heard: fleet.heard, wanted: fleet.wanted,
+        drawParked: fleet.drawParked,
         get stage() { return intel.stage; },
         get coverage() { return intel.coverage; },
         get records() { return records; }

@@ -6146,6 +6146,7 @@ body.sd-active.sd-light #theme-toggle {
 
 <script src="js/stardust-script.js"></script>
 <script src="js/stardust-base.js"></script>
+<script src="js/stardust-fleet.js"></script>
 <script src="js/stardust-operations.js"></script>
 <script>
 
@@ -8524,6 +8525,10 @@ body.sd-active.sd-light #theme-toggle {
         const happened = applyEvent(message.event) !== false;
 
         base.showEffect(happened ? message.effect : "");
+
+        /* Some messages are followed by a ship. */
+
+        ops.heard(id);
 
 
 
