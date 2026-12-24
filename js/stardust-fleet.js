@@ -566,9 +566,13 @@ window.createStardustFleet = function (api) {
 
     function runParade() {
 
-        if (records.length || mission.time < plan.quietUntil) return;
+        if (mission.time < plan.quietUntil || large() ||
+            records.includes(plan.showing)) return;
 
         const next = plan.order[0];
+
+        if (["destroyer", "fight"].includes(next) &&
+            records.some(r => r.feed === "remote")) return;
 
         const show = {
             fight: startFight,
@@ -584,6 +588,7 @@ window.createStardustFleet = function (api) {
 
         if (!next || (show[next] ? show[next]() : cross(next))) {
             plan.order.shift();
+            plan.showing = next && records[records.length - 1];
         }
 
         plan.quietUntil = mission.time + 1;
