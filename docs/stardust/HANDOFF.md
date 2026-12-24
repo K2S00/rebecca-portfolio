@@ -13,7 +13,7 @@ Last updated: December 24, 2026
 
 Step 2 is built on top of Step 1, so its branch contains both. The code ChatGPT inspected first was `6e46bb5`. Code changes since: `872e64f` closes open flights on the boards when ships are cleared by a resize, reduced motion or an abort, and `aa014f6` speeds up the story clock.
 
-**Do not merge into `main` or deploy until Becks approves.** `main` is still at `0b08b4d`.
+**Do not merge into `main` or deploy until Becks approves.** `main` is at `413960d`, which is the live site plus the player fix. Pushing to `main` publishes automatically.
 
 ## Before merging
 
@@ -35,7 +35,14 @@ Step 2 is built on top of Step 1, so its branch contains both. The code ChatGPT 
 - **Phone sizes** (390 x 844, 320 x 568, 844 x 390, touch, Chromium with a stand-in player): the player was never reloaded.
 - **Boombox overlap at 1440 x 900:** same size, position and covered text as `main` at `0b08b4d`. Existing behavior, left alone.
 
-Not verified: audible sound, full-length tracks, signed-in playback, and Safari on a real iPhone.
+## iPhone results from Becks, December 24, 2026 (Safari, real Spotify player)
+
+- Music keeps playing when Stardust starts: pass.
+- Lightsaber plays without interrupting Spotify: pass.
+- Floating player outside Stardust: failed, then fixed. On phones `#reader` was shortened while the player floated, which left the player outside it, where Safari appears to clip it. `#reader` now keeps its full height and reserves the space as padding.
+- The fix is commit `413960d`. It was merged to `main` and published on December 24, 2026 with Becks's approval, and she confirmed it on the live site. It has since been merged into this branch, and the regression tests pass again.
+
+Still to check on the new Step 2 preview: abort and re-enter, the floating player after abort, a full-length track change, leaving Safari and returning, lightsaber volume comfort, and the desktop listening test.
 
 On phones, the floating player is hidden while Stardust is active. `main` does the same.
 
