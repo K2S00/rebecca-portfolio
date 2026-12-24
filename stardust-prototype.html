@@ -1923,7 +1923,7 @@ body.sd-active #reader {
     }
 
     #sd-compact::after {
-        content: "PARTIAL INTELLIGENCE RECONSTRUCTION";
+        content: attr(data-caption);
         display: block;
         color: #8baea0;
         font: 9px/1.5 var(--sd-mono);
@@ -6543,7 +6543,12 @@ body.sd-active.sd-light #theme-toggle {
 
     function isApprovedTransmission(message) {
 
-        if (message.phase !== "recon") {
+        if (message.phase === "after") {
+
+            if (script.lost.includes(message.sender) ||
+                script.lost.includes(message.recipient)) return false;
+
+        } else if (message.phase !== "recon") {
             return false;
         }
 
@@ -7127,6 +7132,20 @@ body.sd-active.sd-light #theme-toggle {
                 item.major?.85:.52,
                 omit
             );
+
+            /* Confirmed by the stolen plans */
+
+            if(info.verified) {
+
+                curve(
+                    item.points,
+                    info.stage===7 ? "#d9f3e6a0" : "#f3d449c8",
+                    "#f3d44914",
+                    item.major?1.1:.6,
+                    p=>!info.verified(p) ||
+                       (info.dish>0 && insideDish(p))
+                );
+            }
         }
 
         /* Outer silhouette */
@@ -8568,7 +8587,7 @@ body.sd-active.sd-light #theme-toggle {
             const stageMessage = ops.dueStageMessage();
 
             const conversation = stageMessage
-                ? [stageMessage]
+                ? [].concat(stageMessage)
                 : base.nextConversation(
                     ops.stage, force ? Infinity : ops.timeToStage()
                 );
@@ -8599,7 +8618,7 @@ body.sd-active.sd-light #theme-toggle {
         mission.lastReading = reading;
 
         mission.nextSignal = mission.time + reading +
-            (mission.queue.length ? 0 : random(5, 10));
+            (mission.queue.length ? 0 : ops.pause());
     }
 
     function renderHistory() {
