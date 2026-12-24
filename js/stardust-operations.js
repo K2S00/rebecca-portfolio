@@ -51,8 +51,8 @@ window.createStardustOperations = function (api) {
        It never reaches 1: the complete plans do not exist
        for the Rebellion until after Scarif.
 
-       Story clock: Scarif handover at 4:00, vulnerability
-       analysis complete at 6:00 (both arrive in Step 4). The
+       Story clock: Scarif handover at 1:45, vulnerability
+       analysis complete at 2:30 (both arrive in Step 4). The
        channel is already kept clear for the handover.
        ===================================================== */
 
@@ -66,7 +66,7 @@ window.createStardustOperations = function (api) {
             describe: "Incomplete wireframe of an unidentified Imperial structure"
         },
         {
-            at: 50, coverage: .56, integrity: 27,
+            at: 20, coverage: .56, integrity: 27,
             message: "KLEYA-002",
             title: "SPHERICAL STRUCTURE",
             model: "SHAPE CONFIRMED",
@@ -74,7 +74,7 @@ window.createStardustOperations = function (api) {
             describe: "Partial wireframe of a large spherical Imperial structure"
         },
         {
-            at: 100, coverage: .74, integrity: 41,
+            at: 40, coverage: .74, integrity: 41,
             message: "WILMON-002",
             title: "SURFACE ANOMALY",
             model: "WEAPON SUSPECTED",
@@ -82,7 +82,7 @@ window.createStardustOperations = function (api) {
             describe: "Partial wireframe showing a large dish in the northern hemisphere"
         },
         {
-            at: 150, coverage: .86, integrity: 56,
+            at: 60, coverage: .86, integrity: 56,
             message: "WILMON-001",
             title: "INTERNAL ANALYSIS",
             model: "PARTLY INFERRED",
@@ -90,7 +90,7 @@ window.createStardustOperations = function (api) {
             describe: "Partial wireframe with an unverified cross-section"
         },
         {
-            at: 200, coverage: .94, integrity: 68,
+            at: 80, coverage: .94, integrity: 68,
             message: "KLEYA-003",
             title: "CONSOLIDATED MODEL",
             model: "INCOMPLETE",
@@ -100,7 +100,11 @@ window.createStardustOperations = function (api) {
     ];
 
     const lastStage = stages.length - 1;
-    const handoverAt = 240;
+    const handoverAt = 105;
+
+    /* Seconds into stage 4 when the cross-section opens. */
+
+    const sectionFrom = 4;
 
     const intel = {
         stage: 1,
@@ -275,8 +279,8 @@ window.createStardustOperations = function (api) {
         const age = stageAge();
 
         const cycle =
-            intel.stage === 4 ? [age - 7, 32, 15] :
-            intel.stage === 5 ? [age - 24, 40, 12] : null;
+            intel.stage === 4 ? [age - sectionFrom, 32, 14] :
+            intel.stage === 5 ? [age - 10, 40, 12] : null;
 
         return {
             stage: intel.stage,
@@ -284,7 +288,7 @@ window.createStardustOperations = function (api) {
 
             dish: intel.stage < 3 ? 0 :
                   intel.stage > 3 || still() ? 1 :
-                  clamp((age - 7) / 4, 0, 1),
+                  clamp((age - 5) / 4, 0, 1),
 
             hidden: p => orderOf(p) > intel.coverage,
 
@@ -430,7 +434,7 @@ window.createStardustOperations = function (api) {
         const cy = h / 2;
         const roomy = w > 260;
 
-        const draw = clamp((stageAge() - 7) / 3, 0, 1);
+        const draw = clamp((stageAge() - sectionFrom) / 3, 0, 1);
         const amount = still() ? 1 : draw;
 
         ctx.save();
