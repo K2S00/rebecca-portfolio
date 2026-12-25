@@ -59,6 +59,10 @@
 
             return {
                 timestamp,
+                image: row.getAttribute("data-image") || "",
+                imageAlt: row.getAttribute("data-image-alt") || "",
+                imageWidth: Number(row.getAttribute("data-image-width")),
+                imageHeight: Number(row.getAttribute("data-image-height")),
                 age: (today - timestamp) / 86400000,
                 isNew: /\bnew\b/i.test(time.textContent),
                 title: title.textContent.trim(),
@@ -111,6 +115,33 @@
             "href",
             "projects.html" + latest.href
         );
+
+        // Optional image. Without one, the tile stays text only.
+        if (/^images\/[\w.-]+$/.test(latest.image)) {
+            const imageLink = document.createElement("a");
+            const image = document.createElement("img");
+
+            imageLink.className = "home-project-image";
+            imageLink.href = "projects.html" + latest.href;
+
+            image.alt = latest.imageAlt || latest.title;
+            image.decoding = "async";
+
+            if (latest.imageWidth > 0 && latest.imageHeight > 0) {
+                image.width = latest.imageWidth;
+                image.height = latest.imageHeight;
+            }
+
+            image.addEventListener("error", () => {
+                imageLink.remove();
+                section.classList.remove("has-project-image");
+            });
+
+            image.src = latest.image;
+            imageLink.appendChild(image);
+            section.prepend(imageLink);
+            section.classList.add("has-project-image");
+        }
 
         section.hidden = false;
 
