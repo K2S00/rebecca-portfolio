@@ -5162,11 +5162,19 @@ body.sd-active.sd-light #theme-toggle {
      DESKTOP ENGINEERING / TACTICAL PANELS
      ===================================================== -->
 
+<!-- Phones: skip the simulation while it plays in the sky strip -->
+
+<button class="sd-button sd-ops-sim-sky" data-sd-briefing="sky"
+        type="button" hidden>SKIP SIM</button>
+
 <aside id="sd-left" class="sd-side sd-ui" hidden>
 
     <section class="sd-panel">
         <div class="sd-eyebrow">Engineering division // 01</div>
         <div class="sd-heading">STARDUST RECONSTRUCTION</div>
+
+        <button class="sd-button sd-ops-sim" data-sd-briefing="panel"
+                type="button" hidden>REPLAY SIM</button>
 
         <canvas id="sd-hologram"
                 class="sd-canvas sd-holo-canvas"
@@ -5449,6 +5457,9 @@ body.sd-active.sd-light #theme-toggle {
         <!-- Compact tactical panel for tablet and mobile -->
 
         <section id="sd-compact" class="sd-ui" hidden>
+
+            <button class="sd-button sd-ops-sim" data-sd-briefing="panel"
+                    type="button" hidden>REPLAY SIM</button>
 
             <div class="sd-eyebrow">
                 Secure intelligence channel
@@ -6147,6 +6158,7 @@ body.sd-active.sd-light #theme-toggle {
 <script src="js/stardust-script.js"></script>
 <script src="js/stardust-base.js"></script>
 <script src="js/stardust-fleet.js"></script>
+<script src="js/stardust-briefing.js"></script>
 <script src="js/stardust-operations.js"></script>
 <script>
 
@@ -6303,8 +6315,8 @@ body.sd-active.sd-light #theme-toggle {
 
     /*
        Prototype 002 A+B takes place in the initial
-       reconnaissance phase, before Jyn and Bodhi join
-       Rebel operations.
+       reconnaissance phase, before Bodhi joins Rebel
+       operations. Jyn is here early because Becks wants her.
 
        Later timeline-dependent characters are approved
        but will not be scheduled in this sample library.
@@ -6337,7 +6349,9 @@ body.sd-active.sd-light #theme-toggle {
 
         mission, $, random, clamp,
         desktop, reducedMotion, canvasSurface,
-        drawFighter: drawShip, base
+        drawFighter: drawShip, base,
+        briefing: script.briefing,
+        redraw: () => drawActiveScene()
     });
 
     base.connect(ops);
@@ -6548,6 +6562,14 @@ body.sd-active.sd-light #theme-toggle {
             if (script.lost.includes(message.sender) ||
                 script.lost.includes(message.recipient)) return false;
 
+        } else if (message.phase === "recorded") {
+
+            /* Recordings are the only way to hear someone who went
+               to Scarif once the plans are here. */
+
+            return activeRoster.has(message.sender) &&
+                message.type === "RECORDED BEFORE SCARIF";
+
         } else if (message.phase !== "recon") {
             return false;
         }
@@ -6573,8 +6595,8 @@ body.sd-active.sd-light #theme-toggle {
                 activeRoster.has(message.recipient) ||
                 systemRecipients.has(message.recipient)
             ) &&
-            !["Jyn Erso", "Bodhi Rook"].includes(message.sender) &&
-            !["Jyn Erso", "Bodhi Rook"].includes(message.recipient);
+            message.sender !== "Bodhi Rook" &&
+            message.recipient !== "Bodhi Rook";
     }
 
     const library = new Map(
@@ -6852,6 +6874,8 @@ body.sd-active.sd-light #theme-toggle {
 
         const isIntro = canvas === $("sd-intro-holo");
         const info = ops.schematic(isIntro);
+
+        if (!isIntro && ops.drawBriefing(ctx,w,h)) return;
 
         if (info.section) {
 
@@ -9105,11 +9129,11 @@ body.sd-active.sd-light #theme-toggle {
 
         reader.scrollTop = desktop.matches
             ? mission.savedScroll : 0;
-mission.time = 0;
+mission.time = ops.startAt;
 
-        mission.nextSignal = 7;
+        mission.nextSignal = mission.time + 7;
 
-        mission.nextAmbientShip = 11;
+        mission.nextAmbientShip = mission.time + 11;
 
 
 
@@ -9173,6 +9197,7 @@ mission.time = 0;
         base.standDown();
 
         ops.clearShips();
+        ops.endBriefing();
 
         mission.lastFrame = 0;
 
