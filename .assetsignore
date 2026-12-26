@@ -1,4 +1,10 @@
-.git
+﻿.git
 .wrangler
 node_modules
 docs
+backups/
+*.bak
+*.backup
+*.backup-*
+*.002-backup-*
+*.before-*
