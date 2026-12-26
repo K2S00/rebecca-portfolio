@@ -1,6 +1,6 @@
 # Project Stardust: handoff
 
-Last updated: December 24, 2026
+Last updated: December 26, 2026
 
 ## Status
 
@@ -10,9 +10,9 @@ Last updated: December 24, 2026
 | 2. Living base | Live since December 24, 2026 | `stardust-step-2-living-base` | `b359ee8` on `main` |
 | 3. Encounters | Live since December 24, 2026 | `stardust-step-3-encounters` | `0589da3` on `main` |
 | 4. Final analysis | Live since December 24, 2026 | `stardust-step-4-final-analysis` | The merge "Release Project Stardust Step 4" on `main` |
-| 5. Attack briefing | Built locally, waiting for Becks | `stardust-step-5-briefing` | Not merged |
+| 5. Attack briefing | Live since December 26, 2026 | `stardust-step-5-briefing` | The merge "Release Project Stardust Step 5" on `main` |
 
-**Nothing merges into `main` without Becks's explicit yes.** Pushing to `main` publishes automatically. To undo Step 4 alone, revert its merge on `main`. Undo Step 3 (`0589da3`) only after Step 4, because Step 4 builds on it.
+**Nothing merges into `main` without Becks's explicit yes.** Pushing to `main` publishes automatically. To undo Step 5 alone, revert its merge on `main`. Undo Step 4 only after Step 5. Undo Step 3 (`0589da3`) only after Step 4, because Step 4 builds on it.
 
 Reviews now go between ChatGPT and Claude through Becks. Google AI makes the images.
 
