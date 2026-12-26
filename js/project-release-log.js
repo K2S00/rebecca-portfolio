@@ -2,13 +2,13 @@
 
 /*
  * Portfolio publication log
- * Maximum six recent announcements.
+ * Maximum seven recent announcements.
  * Archive announcements older than 30 calendar days.
  * Preserve original content and project destinations.
  */
 
 (() => {
-    const MAX_VISIBLE = 6;
+    const MAX_VISIBLE = 7;
     const MAX_AGE_DAYS = 30;
     const DAY_MS = 86400000;
 
