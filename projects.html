@@ -113,7 +113,10 @@
             <section class="p-release-log" id="project-updates" aria-labelledby="release-title">
                 <h2 id="release-title">What's new / Project log</h2>
                 <a class="p-release-row" href="#brawlpark" data-image="images/brawlpark.png" data-image-alt="Screenshot of BrawlPark, a cartoon backyard baseball browser game." data-image-width="748" data-image-height="814">
-                    <span><time datetime="2026-12-24">December 24, 2026 &middot; New project</time><strong>BrawlPark</strong><small>A Perfectly Good Baseball Game with a Little Mayhem.</small></span><span aria-hidden="true">&darr;</span>
+                    <span><time datetime="2026-12-26">December 26, 2026 &middot; New major update</time><strong>BrawlPark</strong><small>A fourth park, buried mines and a break between innings that is mostly an excuse to cheat.</small></span><span aria-hidden="true">&darr;</span>
+                </a>
+                <a class="p-release-row" href="#project-stardust">
+                    <span><time datetime="2026-12-26">December 26, 2026 &middot; Interactive story</time><strong>Project Stardust</strong><small>A journal entry with a rebellion hiding inside it.</small></span><span aria-hidden="true">&darr;</span>
                 </a>
                 <a class="p-release-row" href="#ridleys-elevator-adventures">
                     <span><time datetime="2026-12-22">December 22, 2026 &middot; New project</time><strong>Ridley's Elevator Adventures</strong><small>Personalized exploration, sensory-conscious design and the joy of special interests.</small></span><span aria-hidden="true">&darr;</span>
@@ -281,6 +284,7 @@
             <a href="#ridley"><span>03</span> Ridley's Pranking Game</a>
             <a href="#ridleys-elevator-adventures"><span>11</span> Ridley's Elevator Adventures</a>
             <a href="#brawlpark"><span>12</span> BrawlPark</a>
+            <a href="#project-stardust"><span>13</span> Project Stardust</a>
             <a href="#moonfield"><span>05</span> Moonfield Stables</a>
             <a href="#saturday"><span>06</span> Saturday Secrets</a>
             <a href="#neon-meridian"><span>07</span> Neon Meridian</a>
@@ -1908,7 +1912,7 @@
                 <figcaption>FIG. 012 &mdash; Play Ball. Play Dirty.</figcaption>
             </figure>
 
-            <p class="p-project-intro">My adult friends wouldn't play backyard baseball with me, so I built my own game. Four hours later, I had a playable multiplayer sports prototype. It now has 21 neighborhood kids, three parks, a bribable umpire, questionable equipment, stealable bases and a riding lawnmower that absolutely does not belong on a baseball diamond.</p>
+            <p class="p-project-intro">My adult friends wouldn't play backyard baseball with me, so I built my own game. Four hours later, I had a playable multiplayer sports prototype. It now has 21 neighborhood kids, four parks, a bribable umpire, questionable equipment, stealable bases, between-inning sideshows and a riding lawnmower that absolutely does not belong on a baseball diamond.</p>
 
             <div class="p-tags">
                 <span>Game Development</span>
@@ -2015,8 +2019,9 @@
                     <p>The tools contributed different capabilities:</p>
                     <ul>
                         <li><strong>Rebecca Dearry:</strong> Project ownership, creative direction, product decisions and playtesting</li>
-                        <li><strong>ChatGPT:</strong> Initial concept development and design brief</li>
-                        <li><strong>Google AI / Gemini:</strong> Creative design, gameplay mechanics, character statistics, signature abilities, controls and camera planning</li>
+                        <li><strong>ChatGPT:</strong> Initial concept and design brief, announcer lines and award copy, sound direction, and 11 sound effects (OpenAI)</li>
+                        <li><strong>ElevenLabs:</strong> Five sound effects</li>
+                        <li><strong>Google AI / Gemini:</strong> Project and design management, creative design and gameplay planning</li>
                         <li><strong>Microsoft Designer:</strong> Character turnaround reference artwork</li>
                         <li><strong>Claude:</strong> Lead engineering, Three.js and TypeScript implementation, interface development and Cloudflare multiplayer infrastructure</li>
                     </ul>
@@ -2048,8 +2053,13 @@
                         <li>Skill-based batting, pitching, fielding, base running and rundowns</li>
                         <li>Stealable bases</li>
                         <li>Cartoon brawls, mound charges and tag clashes</li>
-                        <li>All 16 sabotage and equipment items, sold in the Backyard Market</li>
-                        <li>Three parks, each with its own vehicle and hazards</li>
+                        <li>28 pranks, mines, special balls and gear items, bought in the Backyard Market or found during play</li>
+                        <li>Four parks, each with its own hazards and something to drive</li>
+                        <li>Games of 2, 5 or 9 innings, with a between-inning break show, in-game betting and shopping</li>
+                        <li>Two hands and two safe pockets, a quick item wheel and a protected bat slot</li>
+                        <li>Easy, Normal and Hard skill levels</li>
+                        <li>Grabbing, throwing, stealing, heckling, grudges and fights that can spread between kids</li>
+                        <li>End-of-game awards</li>
                         <li>A two-person commentary booth and instant replays</li>
                         <li>Three chaos presets and custom team names</li>
                         <li>Keyboard and mouse, controller and touch input support, with changeable keyboard controls</li>
@@ -2058,7 +2068,7 @@
                     <p>The game is free to play and has no current monetization plans.</p>
 
                     <h3>Apparently, There Wasn't Enough Chaos Yet</h3>
-                    <p>The first playable version was only the beginning. All four phases of the original roadmap are now in the live game.</p>
+                    <p>The first playable version was only the beginning. The original four phases remain here as a record of the first roadmap; six additional stages of work have since expanded the live game.</p>
 
                     <h4>Phase 1 &mdash; Saturday Morning Makeover</h4>
                     <p><strong>Live.</strong> The approved character artwork is now on the field.</p>
@@ -2083,7 +2093,7 @@
                     <p>The game also remembers in-game cash, a favorite kid and a win-loss record. These are saved only in the player's own browser. A Dirty Underdog bonus helps teams that fall behind.</p>
 
                     <h4>Phase 3 &mdash; Taking the Chaos Elsewhere</h4>
-                    <p><strong>Live.</strong> Players can choose from three parks.</p>
+                    <p><strong>Live.</strong> The first three parks. A fourth arrived on Christmas Day.</p>
                     <ul>
                         <li><strong>Suburban Backyard:</strong> A breakable greenhouse, sprinklers and the riding lawnmower</li>
                         <li><strong>Neighborhood Cul-de-Sac:</strong> A drivable shopping cart, car alarms and a roaming ice cream truck</li>
@@ -2097,6 +2107,21 @@
                         <li><strong>Neighborhood Rivalry:</strong> A balanced combination of baseball and mischief.</li>
                         <li><strong>Absolute Mayhem:</strong> For players who have abandoned all reasonable expectations of an organized sporting event.</li>
                     </ul>
+
+                    <h3>Christmas Day: The Mayhem Update</h3>
+                    <p><strong>Live.</strong> The baseball was fun. The real fun was messing with your friends, so I spent Christmas Day building more ways to do it.</p>
+                    <ul>
+                        <li><strong>The Grass Island:</strong> A fourth park, where the street is in play and so is the traffic. A big pine tree has a habit of eating fly balls.</li>
+                        <li><strong>The break between innings:</strong> Sixty seconds of undrafted kids putting on a show. Players can bet with pretend in-game cash, shop, roam the field or use the distraction to set traps.</li>
+                        <li><strong>Eight break shows:</strong> Dizzy bat race, shell game, sack race, water-balloon hot potato, wheelbarrow relay, beach-ball bumper sumo, blindfolded tee whack and boombox freeze dance.</li>
+                        <li><strong>Hidden mines:</strong> Five varieties can be buried and are hidden from everyone, including the player who planted them. They can catch your own team, too.</li>
+                        <li><strong>Hired help:</strong> Pay another kid to sneak a trap onto the field. The cheap one trips a lot.</li>
+                        <li><strong>Grudges and trouble:</strong> Grab and throw, steal items from hands, heckle, start fights that spread, and occasionally trigger the Secret Bench Mob.</li>
+                        <li><strong>A yard you can wreck:</strong> Fences, flower beds, a kiddie pool and three garden gnomes who did nothing wrong.</li>
+                        <li><strong>Backyard Awards:</strong> End-of-game superlatives recognizing the memorable moments.</li>
+                    </ul>
+                    <p>There are 60-second breaks when teams switch sides, and matches can run for 2, 5 or 9 innings. The Market also offers special bats, balls, shoes, a cart, bribes for T-Bone and undercover helpers. A four-slot carry system gives players two hands and two pockets, while keeping the bat protected.</p>
+                    <p>Nobody gets hurt. Pranks slow you down, knock you over or cost you what you're holding. One hard rule: nobody can take your bat.</p>
 
                     <h4>What's Next</h4>
                     <p>I'm still playtesting, balancing and improving the graphics. Ideas on my list include livelier character animation, reactions from a grumpy neighbor and more detailed match statistics.</p>
@@ -2122,6 +2147,81 @@
             </details>
 
             <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
+
+        </article>
+
+
+        <!-- =============================================
+             PROJECT 13 — PROJECT STARDUST
+        ============================================== -->
+
+        <article class="p-project" id="project-stardust">
+
+            <div class="p-project-topline">
+                <span>PROJECT STUDY / 013</span>
+                <span>INTERACTIVE STORY</span>
+            </div>
+
+            <p class="p-category">INTERACTIVE STORYTELLING / CREATIVE DEVELOPMENT / FAN PROJECT</p>
+
+            <h2>Project Stardust</h2>
+
+            <h3 class="p-project-subtitle">A journal entry with a rebellion hiding inside it.</h3>
+
+            <p class="p-tagline">An optional interactive story unfolding behind a readable journal entry.</p>
+
+            <p class="p-status">Live, still evolving</p>
+
+            <p class="p-project-intro">I wrote a journal entry about why I love <em>Rogue One</em>. Then I hid a button in it. Press it and the page becomes a Rebel operations desk, with ships launching, messages coming in and a Death Star schematic slowly filling in while you read. It was supposed to be a small extra. It got out of hand.</p>
+
+            <div class="p-tags">
+                <span>Interactive Storytelling</span>
+                <span>JavaScript</span>
+                <span>Animation</span>
+                <span>Accessibility</span>
+                <span>Creative Direction</span>
+                <span>AI-Assisted Development</span>
+                <span>Fan Project</span>
+            </div>
+
+            <div class="p-project-actions">
+                <a class="p-button" href="stardust-prototype.html">Enter Project Stardust &#8599;</a>
+            </div>
+
+            <details class="p-case-study">
+                <summary>
+                    <span>Explore the complete case study</span>
+                    <span class="p-expand" aria-hidden="true"></span>
+                </summary>
+                <div class="p-case-content">
+                    <h3>It Was Only Supposed to Be a Button</h3>
+                    <p>I wanted the journal to feel as though you were reading it from inside the Rebellion. The rule from the start was that the story could never get in the way of the reading. Nothing to win, nothing to click, nothing covering the words.</p>
+                    <p>Everything runs on one story clock. The schematic can't be finished until the stolen plans arrive, because that's the point of the story. Once they do, an old-school wireframe simulation shows how the attack works, and the droids have opinions about it.</p>
+                    <p>Five build steps are live. The experience contains 185 written transmissions and 69 conversations. A Death Star schematic develops over a two-minute story, the stolen plans arrive, and an eight-image fleet spanning seven ship types supports launches, radar contacts and a remote battle feed.</p>
+                    <p>After the plans are complete, a 67-second wireframe simulation demonstrates the attack run while the droids argue about the odds. Return visits change the experience: previously heard conversations wait their turn, and the simulation's odds improve.</p>
+                    <p>Most visitors won't see all of it. That's fine. I made this one because I love it.</p>
+
+                    <h3>Designing Around the Reader</h3>
+                    <ul>
+                        <li>The experience is optional and can be paused.</li>
+                        <li>Reduced-motion preferences are respected.</li>
+                        <li>The operations layer is designed not to block the article or its music.</li>
+                        <li>Story timing, transmissions and returning-visitor state are coordinated through a shared narrative clock.</li>
+                    </ul>
+
+                    <h3>Creative and Technical Collaboration</h3>
+                    <ul>
+                        <li><strong>Rebecca Dearry:</strong> Concept, creative direction, story decisions, testing and final approval</li>
+                        <li><strong>Claude:</strong> Engineering, animation and script implementation</li>
+                        <li><strong>ChatGPT:</strong> Creative and technical review</li>
+                        <li><strong>Google AI:</strong> Ship artwork</li>
+                    </ul>
+
+                    <p class="p-notice">An unofficial, noncommercial fan project. Star Wars and Rogue One, including their characters and ship designs, belong to Lucasfilm Ltd. This project is not affiliated with or endorsed by Lucasfilm or Disney. A notice does not grant permission to use third-party intellectual property.</p>
+                </div>
+            </details>
+
+            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Star Wars, Rogue One, their characters and ship designs remain the property of their respective rights holders. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
 
         </article>
 
