@@ -583,3 +583,60 @@ body.sd-active.sd-light .j005-issue-strip {
 body.sd-active.sd-light .j005-cover figcaption {
     color: #f4efe2;
 }
+
+/* =========================================================
+   STEP 5: ATTACK BRIEFING BUTTONS
+   ========================================================= */
+
+#sd-left .sd-panel:has(#sd-hologram),
+#sd-compact {
+    position: relative;
+}
+
+.sd-ops-sim:not([hidden]) {
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    z-index: 2;
+    min-height: 0;
+    padding: 5px 9px;
+    font-size: 11px;
+    line-height: 14px;
+}
+
+.sd-ops-sim-sky {
+    display: none;
+}
+
+/* Small laptops: the title needs the full width, so the button
+   moves to the corner of the picture. */
+
+@media (min-width: 1180px) and (max-width: 1339px) {
+
+    .sd-ops-sim:not([hidden]) {
+        top: auto;
+        bottom: 74px;
+        right: 16px;
+    }
+}
+
+@media (max-width: 1179px) {
+
+    /* Fingers need more room than a mouse. */
+
+    .sd-ops-sim:not([hidden]) {
+        position: static;
+        display: block;
+        min-height: 44px;
+        margin: 0 0 10px auto;
+    }
+
+    .sd-ops-sim-sky:not([hidden]) {
+        display: block;
+        position: fixed;
+        right: 20px;
+        bottom: calc(74px + env(safe-area-inset-bottom));
+        z-index: 40;
+        min-height: 44px;
+    }
+}

@@ -10,10 +10,23 @@ Last updated: December 24, 2026
 | 2. Living base | Live since December 24, 2026 | `stardust-step-2-living-base` | `b359ee8` on `main` |
 | 3. Encounters | Live since December 24, 2026 | `stardust-step-3-encounters` | `0589da3` on `main` |
 | 4. Final analysis | Live since December 24, 2026 | `stardust-step-4-final-analysis` | The merge "Release Project Stardust Step 4" on `main` |
+| 5. Attack briefing | Built locally, waiting for Becks | `stardust-step-5-briefing` | Not merged |
 
 **Nothing merges into `main` without Becks's explicit yes.** Pushing to `main` publishes automatically. To undo Step 4 alone, revert its merge on `main`. Undo Step 3 (`0589da3`) only after Step 4, because Step 4 builds on it.
 
 Reviews now go between ChatGPT and Claude through Becks. Google AI makes the images.
+
+## Step 5 in short
+
+- **What:** a watch-only wireframe simulation of the attack, plus a droid channel with K-2SO, Chopper, C-3PO, R2-D2 and Princess Leia.
+- **When:** the story before 2:00 is unchanged. Then a recording from Cassian, K-2SO wakes up as a backup, and the simulation starts at about 2:52. It runs 67 seconds, ending with the names of the Scarif team.
+- **Where:** in the existing schematic. Phones also show it with captions in the sky strip.
+- **Replay:** Chopper flies the first replay and crashes. Odds start at 2.4% and rise with each proper run.
+- **Jyn and Cassian:** one short scene can play before Scarif. Afterwards only recordings, at most two in a visit.
+- **Repeats:** conversations heard on earlier visits wait until the others have played (`localStorage`).
+- **Rules kept:** no new sound, nothing playable, Luke is never named.
+- **Files:** `js/stardust-briefing.js` is new. Review address: `?sd-briefing` starts at the finished plans.
+- **Not yet tested:** Safari on a real iPhone, and the real Spotify player with this step.
 
 ## Step 4 in short
 

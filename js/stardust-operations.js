@@ -759,6 +759,14 @@ window.createStardustOperations = function (api) {
         openRecord: flight => openRecord(flight)
     });
 
+    /* The attack briefing. See js/stardust-briefing.js. */
+
+    const sim = window.createStardustBriefing({
+        mission, clamp, still, storySpeed, complete,
+        age: () => stageAge(),
+        briefing: api.briefing, redraw: api.redraw
+    });
+
     const shipLimit = () => desktop.matches ? 16 : 9;
 
     /* One limit for every ship on every feed. */
@@ -990,7 +998,7 @@ window.createStardustOperations = function (api) {
 
         const reveal = desktop.matches ? 0 : phoneReveal();
 
-        if (!ships.length && !reveal &&
+        if (!ships.length && !reveal && !sim.running &&
             (desktop.matches || !remoteActive())) return;
 
         if (!desktop.matches) {
@@ -1009,6 +1017,11 @@ window.createStardustOperations = function (api) {
             ctx.beginPath();
             ctx.rect(0, top, w, strip);
             ctx.clip();
+
+            if (sim.running) {
+                drawPhoneBriefing(ctx, w, top, strip);
+                return;
+            }
 
             if (remoteActive()) {
                 drawPhoneFeed(ctx, w, top, strip);
@@ -1127,6 +1140,56 @@ window.createStardustOperations = function (api) {
         ctx.restore();
     }
 
+    /* The attack briefing, drawn at full size in the sky strip. */
+
+    function drawPhoneBriefing(ctx, w, top, strip) {
+
+        const width = Math.min(w - 24, 620);
+
+        /* The current line sits under the picture, because the comms
+           box may be scrolled out of sight. */
+
+        const message = mission.history[0];
+        const words = message ? message.text.split(" ") : [];
+        const lines = [""];
+
+        ctx.font = "12px monospace";
+
+        words.forEach(word => {
+            const longer = (lines[lines.length - 1] + " " + word).trim();
+            if (ctx.measureText(longer).width > width - 16) lines.push(word);
+            else lines[lines.length - 1] = longer;
+        });
+
+        const caption = 60;
+        const height = strip - 12 - caption;
+
+        if (height < 60) return;
+
+        ctx.save();
+        ctx.translate((w - width) / 2, top + 6);
+        sim.draw(ctx, width, height, true);
+
+        ctx.fillStyle = "#050d10f2";
+        ctx.fillRect(0, height, width, caption);
+
+        if (message) {
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#f3d449";
+            ctx.font = "10px monospace";
+            ctx.fillText(message.sender.toUpperCase(), 8, height + 13);
+            ctx.fillStyle = "#f4efe2";
+            ctx.font = "12px monospace";
+            lines.slice(0, 3).forEach((text, i) =>
+                ctx.fillText(text, 8, height + 27 + i * 14));
+        }
+
+        ctx.strokeStyle = "#7df5a088";
+        ctx.lineWidth = 1;
+        ctx.strokeRect(.5, .5, width - 1, height + caption - 1);
+        ctx.restore();
+    }
+
     /* Phones have no flight panel, so the remote feed opens in the
        strip of sky below the journal while something is on it. */
 
@@ -1167,7 +1230,7 @@ window.createStardustOperations = function (api) {
 
         return next <= lastStage &&
             mission.time * storySpeed >= stages[next].at
-                ? stages[next].message : null;
+                ? stages[next].message : sim.cue();
     }
 
     /* Seconds until the next schematic message. Conversations
@@ -1177,14 +1240,16 @@ window.createStardustOperations = function (api) {
 
         const next = intel.stage + 1;
 
-        return next > lastStage ? Infinity :
+        return next > lastStage ? sim.timeLeft() :
             stages[next].at / storySpeed - mission.time;
     }
 
     /* Quiet time after a conversation. Shorter while the story is
        still building. */
 
-    const pause = () => complete() ? random(4, 8) : random(1.5, 3);
+    const pause = () => sim.running ? random(.5, 1.2)
+        : base.lastRecorded() ? random(10, 13)
+        : complete() ? random(4, 8) : random(1.5, 3);
 
     /* Runs even when motion is paused. */
 
@@ -1209,6 +1274,7 @@ window.createStardustOperations = function (api) {
         }
 
         clearFinished();
+        sim.clock();
 
         /* The channel is cleared at the handover, even if a flight
            was held up by Pause Motion. */
@@ -1297,14 +1363,15 @@ window.createStardustOperations = function (api) {
         mission.ships = [];
         mission.contacts = [];
 
-        intel.stage = 1;
-        intel.stageAt = 0;
-        intel.coverage = reducedMotion.matches
-            ? stages[1].coverage : .12;
+        intel.stage = sim.review ? COMPLETE : 1;
+        intel.stageAt = sim.review ? storyClock.complete : 0;
+        intel.coverage = reducedMotion.matches || sim.review
+            ? stages[intel.stage].coverage : .12;
 
-        mission.integrity = stages[1].integrity;
+        mission.integrity = stages[intel.stage].integrity;
 
         fleet.reset();
+        sim.reset();
         showStage();
         refresh();
     }
@@ -1336,7 +1403,16 @@ window.createStardustOperations = function (api) {
         setStage, dueStageMessage, timeToStage, pause, hasRoom, openRecord, moveShips,
         ambientTraffic, clock, refresh, reset, clearShips,
         drawSky, drawFeed, fleet,
-        heard: fleet.heard, wanted: fleet.wanted,
+        heard: id => { fleet.heard(id); sim.heard(id); },
+
+        /* Guest ships wait until the simulation is over. */
+
+        wanted: ids => sim.settled && fleet.wanted(ids),
+        drawBriefing: sim.draw,
+        endBriefing: sim.reset,
+        startAt: sim.review ? storyClock.complete : 0,
+        get simulating() { return sim.running && !sim.ended; },
+        get simulation() { return sim.running; },
         drawParked: fleet.drawParked,
         get stage() { return intel.stage; },
         get coverage() { return intel.coverage; },

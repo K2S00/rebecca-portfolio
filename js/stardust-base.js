@@ -52,10 +52,16 @@ window.createStardustBase = function (api) {
 
     function nextConversation(stage, timeLeft) {
 
+        /* Nobody talks over the names. */
+
+        if (ops.simulation && !ops.simulating) return null;
+
         const eligible = index => {
             const c = conversations[index];
             return complete(c) &&
                 stage >= c.from && stage <= c.to && index !== last &&
+                Boolean(c.sim) === ops.simulation &&
+                (!c.recorded || mayRecord()) &&
                 (!c.guest || ops.wanted(c.ids));
         };
 
@@ -86,25 +92,66 @@ window.createStardustBase = function (api) {
         if (!open.length) return null;
 
         /* One that brings an approaching ship comes first. In the
-           last stretch before the plans arrive, K-2SO always gets a
-           word in, because he has none afterwards. */
+           last stretch before the plans arrive, K-2SO and Chopper or
+           Jyn always get a word in. */
 
         const calling = open.filter(i => ops.wanted(conversations[i].ids));
 
-        const droid = i => conversations[i].ids.some(
-            id => library().get(id).sender === "K-2SO");
+        const key = i => conversations[i].key;
 
-        const heardDroid = [...played].some(droid);
+        const parting = stage === 5 && ![...played].some(key)
+            ? open.filter(key) : [];
 
-        const parting = stage === 5 && !heardDroid
-            ? open.filter(droid) : [];
-
-        last = choose(calling.length ? calling
-            : parting.length ? parting : open);
+        last = choose(unheard(calling.length ? calling
+            : parting.length ? parting : open));
         played.add(last);
+        remember(last);
 
         return [...conversations[last].ids];
     }
+
+    /* Conversations heard on earlier visits wait until the others
+       have had a turn. Works without storage too. */
+
+    const HEARD = "stardust-heard";
+    let past = new Set();
+
+    try {
+        past = new Set(JSON.parse(localStorage.getItem(HEARD)) || []);
+    } catch (e) {}
+
+    const nameOf = i => conversations[i].ids[0];
+
+    function unheard(list) {
+
+        const fresh = list.filter(i => !past.has(nameOf(i)));
+
+        if (fresh.length) return fresh;
+
+        list.forEach(i => past.delete(nameOf(i)));
+        return list;
+    }
+
+    function remember(i) {
+
+        past.add(nameOf(i));
+
+        try {
+            localStorage.setItem(HEARD, JSON.stringify([...past]));
+        } catch (e) {}
+    }
+
+    /* One more recording in a visit, after the channel has been
+       busy for a while. */
+
+    const recordings = () =>
+        [...played].filter(i => conversations[i].recorded).length;
+
+    const mayRecord = () => !recordings() && [...played].filter(i =>
+        conversations[i].from === 7 && !conversations[i].sim).length >= 3;
+
+    const lastRecorded = () =>
+        last >= 0 && Boolean(conversations[last].recorded);
 
     const flights = {
         "depart-blue": "BLUE", "patrol-blue": "BLUE",
@@ -960,7 +1007,7 @@ window.createStardustBase = function (api) {
 
     return {
         connect(value) { ops = value; },
-        nextConversation, hold, canRun, applyEvent, standDown, reset, clock,
+        nextConversation, lastRecorded, hold, canRun, applyEvent, standDown, reset, clock,
         flightOpened, flightClosed, drawGauges, drawHangar, hangarOpen,
         drawRadarFault, drawCourse,
 
