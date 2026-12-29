@@ -14,6 +14,14 @@
 
     const soundtracks = {
 
+        "007": {
+            title: "Built on Grit",
+            readingMinutes: 15,
+            spotifyUrl: "https://open.spotify.com/playlist/4JvV7ck0pmZwzV5fwKQRgd",
+            durationSeconds: 1022,
+            note: ""
+        },
+
         "006": {
             title: "Ambition Beyond the Job Description",
             readingMinutes: 6,
