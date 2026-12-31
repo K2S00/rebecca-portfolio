@@ -44,7 +44,150 @@
         .p-development-note { margin: 1rem 0; padding: 1rem 1.1rem; border-left: 3px solid currentColor; background: color-mix(in srgb, currentColor 5%, transparent); }
         @media (max-width: 600px) { .p-workspace-grid { grid-template-columns: 1fr; } }
 
-    </style>
+
+/* Two independent project announcement columns */
+.p-release-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    align-items: start;
+}
+.p-release-columns > h2 {
+    grid-column: 1 / -1;
+}
+.p-release-column {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+    border-radius: 9px;
+}
+.p-release-column h3 {
+    margin: 0 0 .45rem;
+    font-size: 1rem;
+}
+.p-release-column > p {
+    margin: 0 0 .8rem;
+    font-size: .85rem;
+    opacity: .78;
+}
+.p-release-column .p-release-row:first-of-type {
+    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+.p-release-column details {
+    border-top: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    padding-top: .7rem;
+}
+@media (max-width: 700px) {
+    .p-release-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Expandable portfolio collections */
+.p-collection {
+    margin: 1.5rem 0;
+    border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    border-radius: 12px;
+    overflow: hidden;
+}
+.p-collection > summary {
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.2rem;
+    list-style: none;
+}
+.p-collection > summary::-webkit-details-marker {
+    display: none;
+}
+.p-collection > summary strong {
+    font-size: 1.05rem;
+}
+.p-collection > summary span {
+    font-size: .85rem;
+    opacity: .7;
+}
+.p-collection > summary::after {
+    content: "+";
+    font-size: 1.3rem;
+}
+.p-collection[open] > summary::after {
+    content: "−";
+}
+.p-collection-content {
+    padding: 0 1.2rem 1.2rem;
+}
+
+/* High-contrast, consistent expandable portfolio navigation */
+.p-collection {
+    display: block;
+    margin: 1.5rem 0;
+    border: 1px solid #82775e;
+    border-radius: 13px;
+    overflow: hidden;
+    background: #292720;
+    color: #ffffff;
+    box-shadow: 0 5px 18px rgba(0,0,0,.16);
+}
+.p-collection > summary {
+    min-height: 76px;
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    cursor: pointer;
+    list-style: none;
+    background: #353128;
+    color: #ffffff;
+    border-left: 5px solid #b5a47b;
+    transition: background .2s ease;
+}
+.p-collection > summary::-webkit-details-marker {
+    display: none;
+}
+.p-collection > summary:hover {
+    background: #413a2e;
+}
+.p-collection > summary strong {
+    font-size: 1.1rem;
+    font-weight: 650;
+}
+.p-collection > summary span {
+    font-size: .85rem;
+    color: #e1d8c5;
+}
+.p-collection > summary::after {
+    content: "+";
+    font-size: 1.65rem;
+    font-weight: 400;
+    flex-shrink: 0;
+}
+.p-collection[open] > summary {
+    background: #40382b;
+    border-bottom: 1px solid #82775e;
+}
+.p-collection[open] > summary::after {
+    content: "−";
+}
+.p-collection-content {
+    padding: 1.25rem;
+}
+.p-collection-content > .p-section-heading {
+    margin-top: 0;
+}
+@media (max-width: 600px) {
+    .p-collection > summary {
+        padding: 1rem;
+        min-height: 68px;
+    }
+    .p-collection > summary strong {
+        font-size: .98rem;
+    }
+}
+</style>
 </head>
 
 <body class="projects-body">
@@ -110,36 +253,76 @@
             <div class="p-rule"></div>
 
             <!-- Publication log: add future dated entries newest first. -->
-            <section class="p-release-log" id="project-updates" aria-labelledby="release-title">
-                <h2 id="release-title">What's new / Project log</h2>
-                <a class="p-release-row" href="#brawlpark" data-image="images/brawlpark.png" data-image-alt="Screenshot of BrawlPark, a cartoon backyard baseball browser game." data-image-width="748" data-image-height="814">
-                    <span><time datetime="2026-12-26">December 26, 2026 &middot; New major update</time><strong>BrawlPark</strong><small>A fourth park, buried mines and a break between innings that is mostly an excuse to cheat.</small></span><span aria-hidden="true">&darr;</span>
-                </a>
-                <a class="p-release-row" href="#project-stardust">
-                    <span><time datetime="2026-12-26">December 26, 2026 &middot; Interactive story</time><strong>Project Stardust</strong><small>A journal entry with a rebellion hiding inside it.</small></span><span aria-hidden="true">&darr;</span>
-                </a>
-                <a class="p-release-row" href="#ridleys-elevator-adventures">
-                    <span><time datetime="2026-12-22">December 22, 2026 &middot; New project</time><strong>Ridley's Elevator Adventures</strong><small>Personalized exploration, sensory-conscious design and the joy of special interests.</small></span><span aria-hidden="true">&darr;</span>
-                </a>
-                <a class="p-release-row" href="#juniper">
-                    <span><time datetime="2026-12-15">December 15, 2026 Â· New career workspace</time><strong>Juniper / CLEO</strong><small>A more complete, personalized career-management workspace, evolved from PINO.</small></span><span aria-hidden="true">â†“</span>
-                </a>
-                <a class="p-release-row" href="#moonfield">
-                    <span><time datetime="2026-12-15">December 15, 2026 Â· Interface update</time><strong>Moonfield Stables</strong><small>Navigation, department dashboards and a clearer banking experience.</small></span><span aria-hidden="true">â†“</span>
-                </a>
-                <a class="p-release-row" href="#case-manager-copilot">
-                    <span><time datetime="2026-12-11">December 11, 2026 Â· New project</time><strong>Case Manager Copilot</strong><small>Intelligent resource discovery and clinical workflow support.</small></span><span aria-hidden="true">â†“</span>
-                </a>
-                <a class="p-release-row" href="#chronic-care-companion-2">
-                    <span><time datetime="2026-12-10">December 10, 2026 Â· New project</time><strong>Chronic Care Companion 2.0</strong><small>Accessible connected care, patient independence and caregiver support.</small></span><span aria-hidden="true">â†“</span>
-                </a>
-                <details>
-                    <summary>Earlier announcements &amp; investigations</summary>
-                    <div class="p-release-archive">
-                        <a href="#little-companion">Little Companion</a><a href="#clinical-learning">Clinical Learning Studio</a><a href="#pino">PINO</a><a href="#ridley">Ridley's Pranking Game</a><a href="#moonfield">Moonfield Stables</a><a href="#saturday">Saturday Secrets</a><a href="#neon-meridian">Neon Meridian</a>
-                    </div>
-                </details>
-            </section>
+            <section class="p-release-log p-release-columns" id="project-updates" aria-labelledby="release-title">
+    <h2 id="release-title">What's new / Recent work</h2>
+
+    <div class="p-release-column">
+        <h3>Professional &amp; Creative Tools</h3>
+        <p>Systems, software and ideas built to solve problems and explore possibilities.</p>
+
+        <a class="p-release-row" href="#case-manager-copilot">
+            <span><time datetime="2026-12-11">December 11, 2026</time><strong>Case Manager Copilot</strong><small>Intelligent resource discovery and clinical workflow support.</small></span>
+            <span aria-hidden="true">&darr;</span>
+        </a>
+
+        <a class="p-release-row" href="#chronic-care-companion-2">
+            <span><time datetime="2026-12-10">December 10, 2026</time><strong>Chronic Care Companion 2.0</strong><small>Accessible connected care, patient independence and caregiver support.</small></span>
+            <span aria-hidden="true">&darr;</span>
+        </a>
+
+        <details>
+            <a class="p-release-row" href="#clinical-learning">
+    <span><time>Earlier project</time><strong>Clinical Learning Studio</strong><small>An interactive learning environment exploring clinical education and accessible knowledge.</small></span>
+    <span aria-hidden="true">&darr;</span>
+</a>
+<summary>Explore earlier professional projects</summary>
+            <div class="p-release-archive">
+                <a href="#little-companion">Little Companion</a>
+                <a href="#clinical-learning">Clinical Learning Studio</a>
+                <a href="#pino">PINO</a>
+                <a href="#moonfield">Moonfield Stables</a>
+            </div>
+        </details>
+    </div>
+
+    <div class="p-release-column">
+        <h3>Games &amp; Interactive Experiences</h3>
+        <p>Playful experiments, storytelling and personalized digital experiences.</p>
+<a class="p-release-row" href="#project-014" data-image="images/ridleys-adventure-hero.png" data-image-alt="Ridley's Combined Adventure showing the elevator lobby and interactive game worlds." >
+            <span><time datetime="2026-12-31">December 31, 2026 &middot; New project</time><strong>Ridley's Combined Adventure</strong><small>A connected elevator experience and a growing collection of favorite activities.</small></span>
+            <span aria-hidden="true">&darr;</span>
+        </a>
+<a class="p-release-row" href="#brawlpark">
+            <span><time datetime="2026-12-26">December 26, 2026</time><strong>BrawlPark</strong><small>A backyard baseball world with multiple parks, surprises and plenty of mischief.</small></span>
+            <span aria-hidden="true">&darr;</span>
+        </a>
+<a class="p-release-row" href="#project-stardust">
+            <span><time datetime="2026-12-26">December 26, 2026</time><strong>Project Stardust</strong><small>A journal entry with a rebellion hiding inside it.</small></span>
+            <span aria-hidden="true">&darr;</span>
+        </a>
+
+
+
+
+
+
+
+        <details>
+            <summary>Explore earlier creative projects</summary>
+            <div class="p-release-archive">
+
+
+
+
+
+
+
+                <a href="#saturday">Saturday Secrets</a>
+                <a href="#neon-meridian">Neon Meridian</a>
+            </div>
+        </details>
+    </div>
+</section>
 
 
             <p>
@@ -274,29 +457,34 @@
             <a href="#future-inventions">Future Investigations</a>
         </nav>
         <section class="p-index" aria-labelledby="index-title">
-            <h2 class="p-kicker" id="index-title">INDEX OF INVESTIGATIONS</h2>
-            <a href="#juniper"><span>10</span> Juniper / CLEO</a>
-            <a href="#chronic-care-companion-2"><span>08</span> Chronic Care Companion 2.0</a>
-            <a href="#case-manager-copilot"><span>09</span> Case Manager Copilot</a>
-            <a href="#little-companion"><span>01</span> Little Companion</a>
-            <a href="#clinical-learning"><span>02</span> Clinical Learning Studio</a>
-            <a href="#pino"><span>04</span> PINO</a>
-            <a href="#ridley"><span>03</span> Ridley's Pranking Game</a>
-            <a href="#ridleys-elevator-adventures"><span>11</span> Ridley's Elevator Adventures</a>
-            <a href="#brawlpark"><span>12</span> BrawlPark</a>
-            <a href="#project-stardust"><span>13</span> Project Stardust</a>
-            <a href="#moonfield"><span>05</span> Moonfield Stables</a>
-            <a href="#saturday"><span>06</span> Saturday Secrets</a>
-            <a href="#neon-meridian"><span>07</span> Neon Meridian</a>
-            <a href="#future-inventions">Future Investigations</a>
-        </section>
+    <h2 class="p-kicker" id="index-title">INDEX OF INVESTIGATIONS</h2>
+
+    <a href="#chronic-care-companion-2"><span>08</span> Chronic Care Companion 2.0</a>
+    <a href="#case-manager-copilot"><span>09</span> Case Manager Copilot</a>
+    <a href="#little-companion"><span>01</span> Little Companion</a>
+    <a href="#clinical-learning"><span>02</span> Clinical Learning Studio</a>
+    <a href="#pino"><span>04</span> PINO</a>
+
+    <a href="#project-014"><span>14</span> Ridley's Combined Adventure</a>
+    <a href="#brawlpark"><span>12</span> BrawlPark</a>
+    <a href="#project-stardust"><span>13</span> Project Stardust</a>
+    <a href="#ridley"><span>03</span> Ridley's Pranking Game</a>
+    <a href="#ridleys-elevator-adventures"><span>11</span> Ridley's Elevator Adventures</a>
+
+    <a href="#moonfield"><span>05</span> Moonfield Stables</a>
+    <a href="#saturday"><span>06</span> Saturday Secrets</a>
+    <a href="#neon-meridian"><span>07</span> Neon Meridian</a>
+    <a href="#future-inventions">Future Investigations</a>
+</section>
 
 
         <!-- =============================================
              COLLECTION I
         ============================================== -->
 
-        <section id="working-inventions" class="p-section-heading">
+        <details class="p-collection" id="collection-healthcare">
+<summary><strong>Healthcare &amp; Clinical Innovation</strong><span>Explore clinical projects</span></summary>
+<section id="working-inventions" class="p-section-heading">
             <span id="healthcare-technology" aria-hidden="true"></span>
 
             <p class="p-kicker">COLLECTION I / HEALTHCARE &amp; CLINICAL INNOVATION</p>
@@ -959,7 +1147,11 @@
         </article>
 
 
-        <section class="p-section-heading" id="professional-tools">
+        </details>
+
+<details class="p-collection" id="collection-professional">
+<summary><strong>Professional Tools &amp; Technology</strong><span>Explore professional projects</span></summary>
+<section class="p-section-heading" id="professional-tools">
             <p class="p-kicker">COLLECTION II / DIGITAL PRODUCTIVITY</p>
             <h2>Professional tools.</h2>
             <p>Practical digital experiences for everyday professional challenges.</p>
@@ -968,18 +1160,16 @@
         <!-- =============================================
              PROJECT 10 â€” JUNIPER / CLEO
         ============================================== -->
-        <article class="p-project p-featured" id="juniper">
+        <article class="p-project" id="juniper">
             <div class="p-project-topline"><span>PROJECT STUDY / 010</span><span>ACTIVE CAREER WORKSPACE</span></div>
             <p class="p-category">CAREER TECHNOLOGY / PERSONALIZED WORKFLOW</p>
             <h2>Juniper</h2>
-            <h3 class="p-project-subtitle">CLEO â€” Career Linkage &amp; Engagement Organizer</h3>
+            <h3 class="p-project-subtitle">CLEO &mdash; Career Linkage &amp; Engagement Organizer</h3>
             <p class="p-tagline">A little progress. Meaningful connections. Your career journey, organized at your pace.</p>
-            <p class="p-status">Active development â€” primary career-management workspace</p>
+            <p class="p-status">In development — public demonstration forthcoming</p>
 
             <figure class="p-project-image">
-                <a href="https://juniper-cleo.pages.dev/" target="_blank" rel="noopener noreferrer">
-                    <img src="images/juniper-cleo.png" width="1833" height="1125" alt="Juniper career workspace home screen showing CLEO Quick Entry, profile progress, workspace navigation and quick-access actions." loading="lazy">
-                </a>
+                <img src="images/juniper-cleo.png" width="1833" height="1125" alt="Juniper career workspace home screen showing CLEO Quick Entry, profile progress, workspace navigation and quick-access actions." loading="lazy">
                 <figcaption>FIG. 010 â€” Juniper's career workspace, featuring CLEO's guided Quick Entry and profile experience.</figcaption>
             </figure>
 
@@ -990,39 +1180,10 @@
             </div>
 
             <div class="p-project-actions">
-                <a class="p-button" href="https://juniper-cleo.pages.dev/" target="_blank" rel="noopener noreferrer">Launch Juniper â†—</a>
-                <a class="p-button p-button-outline" href="https://github.com/K2S00/Juniper-CLEO" target="_blank" rel="noopener noreferrer">View source on GitHub â†—</a>
-                <button class="p-button p-button-outline" id="juniper-demo-toggle" type="button" aria-expanded="false" aria-controls="demo-juniper">Interactive demonstration</button>
-            </div>
-            <div class="p-demo" id="demo-juniper" hidden>
-                <p class="p-small">Explore the live workspace below. For the best experience, open Juniper in a separate tab. Use sample information only.</p>
-                <div id="juniper-demo-frame"></div>
-            </div>
-            <script>
-                (() => {
-                    const button = document.getElementById('juniper-demo-toggle');
-                    const panel = document.getElementById('demo-juniper');
-                    const host = document.getElementById('juniper-demo-frame');
-                    if (!button || !panel || !host) return;
-                    button.addEventListener('click', () => {
-                        const opening = panel.hidden;
-                        panel.hidden = !opening;
-                        button.setAttribute('aria-expanded', String(opening));
-                        button.textContent = opening ? 'Close interactive demonstration' : 'Interactive demonstration';
-                        if (opening && !host.firstElementChild) {
-                            const frame = document.createElement('iframe');
-                            frame.src = 'https://juniper-cleo.pages.dev/';
-                            frame.title = 'Juniper interactive demonstration';
-                            frame.loading = 'lazy';
-                            frame.referrerPolicy = 'strict-origin-when-cross-origin';
-                            frame.allow = 'microphone';
-                            frame.style.cssText = 'display:block;width:100%;height:min(78vh,820px);min-height:420px;border:0;';
-                            host.appendChild(frame);
-                        }
-                    });
-                })();
-            </script>
 
+                <a class="p-button p-button-outline" href="https://github.com/K2S00/Juniper-CLEO" target="_blank" rel="noopener noreferrer">View source on GitHub â†—</a>
+
+            </div>
             <p class="p-notice">Proof of concept for career organization. The current version stores records in the user's browser and does not provide secure cloud accounts, cross-device synchronization or a live AI research service. Do not enter highly sensitive personal information.</p>
 
             <details class="p-case-study">
@@ -1351,7 +1512,11 @@
             <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
         </article>
 
-        <section class="p-section-heading" id="games-simulations">
+        </details>
+
+<details class="p-collection" id="collection-games">
+<summary><strong>Games &amp; Interactive Experiences</strong><span>Explore games and creative projects</span></summary>
+<section class="p-section-heading" id="games-simulations">
             <p class="p-kicker">COLLECTION III / PLAY &amp; EXPLORATION</p>
             <h2>Games &amp; inclusive experiences.</h2>
             <p>Personalized technology, creative experiments and interactive simulations.</p>
@@ -1361,86 +1526,96 @@
              PROJECT 03 â€” RIDLEY'S PRANKING GAME
         ============================================== -->
 
-        <article class="p-project" id="ridley">
+
+
+<article class="p-project" id="project-014">
 
             <div class="p-project-topline">
-                <span>PROJECT STUDY / 003</span>
-                <span>INCLUSIVE TECHNOLOGY</span>
+                <span>PROJECT STUDY / 014</span>
+                <span>PERSONALIZED INTERACTIVE DESIGN</span>
             </div>
 
             <p class="p-category">
-                ACCESSIBILITY / PERSONALIZED INTERACTIVE EXPERIENCES
+                GAME DESIGN / ACCESSIBILITY / ITERATIVE DEVELOPMENT / PRODUCT OWNERSHIP
             </p>
 
-            <h2>Ridley's Pranking Game</h2>
+            <h2>Ridley's Combined Adventure</h2>
+
+            <h3 class="p-project-subtitle">
+                One elevator. A whole world of possibilities.
+            </h3>
 
             <p class="p-tagline">
-                Exploring the intersection of accessibility,
-                imagination, emotional connection and
-                personalized technology.
+                Built around what he loves. Refined around what he enjoys.
             </p>
 
             <p class="p-status">
-                Functional prototype â€” active development
+                Functional browser game &mdash; ongoing development
             </p>
 
             <figure class="p-project-image">
-
-                <a href="https://odd-bonus-1863.rdearry.workers.dev/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-
-                    <img src="images/ridleys-pranking-game.webp.png" width="2217" height="1162"
-                         alt="Ridley's Pranking Game showing a personalized character, colorful 3D garden, companion bird and accessible controls."
-                         loading="lazy">
-
+                <a href="images/ridleys-adventure-hero.png">
+                    <img src="images/ridleys-adventure-hero.png"
+                         alt="Actual screenshot of Ridley's Combined Adventure showing its interactive elevator lobby."
+                         loading="lazy" decoding="async">
                 </a>
-
-                <figcaption>
-                    FIG. 003 â€” An individualized interactive environment.
-                </figcaption>
-
+                <figcaption>FIG. 014-A &mdash; The elevator lobby connects the different activities.</figcaption>
             </figure>
 
             <p class="p-project-intro">
-                A personalized gaming experience inspired by
-                my son's interests, personality and individual
-                abilities, exploring how technology can support
-                independence, accessibility and meaningful
-                emotional connection.
+                Two earlier games became one connected experience. Ridley's
+                Combined Adventure brings together an elevator environment
+                and a collection of activities inspired by the things Ridley
+                enjoys most. He controls his own character, chooses an
+                elevator, selects a destination and explores a different
+                activity on each floor.
             </p>
 
             <div class="p-tags">
+                <span>Product Ownership</span>
+                <span>Game Design</span>
                 <span>Human-Centered Design</span>
                 <span>Accessibility</span>
-                <span>3D Experimentation</span>
-                <span>Personalization</span>
+                <span>Iterative Testing</span>
+                <span>AI-Assisted Development</span>
             </div>
 
             <div class="p-project-actions">
-
                 <a class="p-button"
-                   href="https://odd-bonus-1863.rdearry.workers.dev/"
-                   target="_blank"
-                   rel="noopener noreferrer">
-                    Launch game â†—
+                   href="https://ridleys-adventure.rdearry.workers.dev/"
+                   target="_blank" rel="noopener noreferrer">
+                    Play Ridley's Adventure &#8599;
                 </a>
+                <a class="p-button p-button-outline"
+                   href="https://ridleys-adventure.rdearry.workers.dev/wash/"
+                   target="_blank" rel="noopener noreferrer">
+                    Explore the Car Wash &#8599;
+                </a>
+            </div>
 
-                <button class="p-button p-button-outline p-demo-button"
-                        type="button"
-                        hidden
-                        aria-expanded="false"
-                        aria-controls="demo-ridley"
-                        data-url="https://odd-bonus-1863.rdearry.workers.dev/">
-                    Interactive demonstration
-                </button>
+            <div class="p-gallery">
+
+                <figure class="p-project-image">
+                    <a href="images/ridleys-adventure-workshop.png">
+                        <img src="images/ridleys-adventure-workshop.png"
+                             alt="Actual screenshot of the interactive prank workshop."
+                             loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>FIG. 014-B &mdash; Activities designed around Ridley's interests.</figcaption>
+                </figure>
+
+                <figure class="p-project-image">
+                    <a href="images/ridleys-combined-adventure-overview.jpg">
+                        <img src="images/ridleys-combined-adventure-overview.jpg"
+                             alt="Overview of Ridley's Combined Adventure game screens."
+                             loading="lazy" decoding="async">
+                    </a>
+                    <figcaption>FIG. 014-C &mdash; The combined experience and its different environments.</figcaption>
+                </figure>
 
             </div>
 
-            <div class="p-demo" id="demo-ridley" hidden></div>
-
             <details class="p-case-study">
-
                 <summary>
                     <span>Explore the complete case study</span>
                     <span class="p-expand" aria-hidden="true"></span>
@@ -1451,151 +1626,654 @@
                     <h3>Origin &amp; Inspiration</h3>
 
                     <p>
-                        As a mother of children with autism,
-                        I wanted to create a digital experience
-                        that celebrated my son's individuality
-                        rather than expecting him to adapt to
-                        conventional gaming environments.
+                        This project started with a simple objective:
+                        create something Ridley would genuinely enjoy
+                        playing. His interests have always provided
+                        inspiration, particularly elevators, hand dryers,
+                        washing cars, imaginative play and opportunities
+                        to explore familiar activities in his own way.
                     </p>
 
                     <p>
-                        Ridley's Pranking Game incorporates his
-                        favorite activities, his mischievous sense
-                        of humor and familiar family experiences.
-                        From racing go-karts with his brothers
-                        to virtually pranking family members,
-                        the game is designed around the things
-                        that bring him joy.
+                        I had already developed two separate games for him:
+                        Ridley's Pranking Game and Ridley's Elevator
+                        Adventures. Each explored a different part of
+                        what he enjoyed. As I continued watching how
+                        he interacted with them, I started thinking
+                        about how those experiences could work together.
+                    </p>
+
+                    <h3>The Evolution of an Idea</h3>
+
+                    <p>
+                        I felt that integrating the elevator experience
+                        into one game, where Ridley could travel to
+                        different activities he enjoys, was the best
+                        way to create a more accessible experience.
+                        He could have the elevator sensory experience
+                        he loves while also choosing what he wanted
+                        to do next.
                     </p>
 
                     <p>
-                        Perhaps its most meaningful feature is the
-                        inclusion of Buddy, his beloved dog who
-                        passed away. By incorporating Buddy into
-                        the virtual environment, I wanted to create
-                        another way for Ridley to revisit cherished
-                        memories.
+                        The original concept involved a house environment
+                        where he would walk around a map to find different
+                        activities. As development progressed, I realized
+                        that this navigation system introduced more
+                        complexity than was necessary for the immediate
+                        experience I wanted to create.
                     </p>
 
                     <p>
-                        The game also explores a simulated social
-                        media experience, allowing him to enjoy
-                        the excitement of content creation and
-                        gaining followers without participating
-                        in public social media.
+                        The elevator offered a natural alternative.
+                        Rather than navigating a larger environment,
+                        Ridley could enter an elevator, choose a floor
+                        and arrive at an activity. The result was a
+                        simpler navigation system without removing
+                        the variety or possibilities of the game.
                     </p>
 
                     <p>
-                        And, admittedly, I hoped that giving him
-                        a virtual environment in which to prank
-                        his mother might reduce the frequency of
-                        his real-world pranks.
+                        Simplifying the navigation was never about
+                        assuming Ridley could not learn a more complex
+                        game. It was about increasing his enjoyment
+                        of this particular experience. I have not
+                        abandoned the larger game concept. This
+                        version is a practical way to introduce
+                        activities, observe what he enjoys and learn
+                        which mechanics work well before expanding
+                        the bigger idea.
                     </p>
 
-                    <h3>Design &amp; Accessibility</h3>
+                    <h3>The Opportunity: Design Through Observation</h3>
 
                     <p>
-                        The project incorporates individualized
-                        design principles, including:
+                        This project gave me an opportunity to explore
+                        how individualized design changes the way
+                        someone interacts with technology. Instead
+                        of expecting the player to adapt to a fixed
+                        game structure, I could change the structure
+                        around the player.
+                    </p>
+
+                    <p>
+                        I was interested in more than whether a feature
+                        technically worked. I wanted to understand
+                        whether Ridley wanted to use it, whether he
+                        could navigate it comfortably and whether
+                        the mechanics encouraged him to continue
+                        exploring.
+                    </p>
+
+                    <h3>Four Perspectives. One Design Process.</h3>
+
+                    <h4>1. Ridley as the Player</h4>
+                    <p>
+                        The game is designed around Ridley's interests
+                        and his ability to make choices independently.
+                        He controls his own character through touch,
+                        chooses destinations and decides which
+                        activities to explore. Large controls,
+                        limited text and familiar visual environments
+                        help make the experience approachable.
+                    </p>
+
+                    <h4>2. The Parent and Observer</h4>
+                    <p>
+                        My role is not simply to decide what should
+                        be entertaining. It is to watch how Ridley
+                        actually interacts with the experience.
+                        His choices, engagement and responses provide
+                        information that helps me decide what to
+                        change, expand or reconsider.
+                    </p>
+
+                    <h4>3. The Product Owner and Builder</h4>
+                    <p>
+                        I established the concept, chose the design
+                        direction, prioritized features, tested
+                        changes and made the product decisions.
+                        AI-assisted development helped translate
+                        those decisions into a functioning browser
+                        game. The responsibility for deciding
+                        what the product should do remained mine.
+                    </p>
+
+                    <h4>4. The Inclusive Design Perspective</h4>
+                    <p>
+                        The broader design question is how technology
+                        can accommodate different preferences without
+                        unnecessarily restricting what someone can
+                        learn or experience. Accessibility should
+                        create opportunities, not assumptions about
+                        someone's capabilities.
+                    </p>
+
+                    <h3>Inside the Adventure</h3>
+
+                    <p>
+                        The elevator lobby connects five distinct
+                        elevators with different appearances and
+                        interactive details. One includes a glass
+                        city view, and the elevators provide
+                        different visual and sensory experiences.
                     </p>
 
                     <ul>
-                        <li>Intuitive touchscreen controls and tablet accessibility.</li>
-                        <li>Reduced reliance on written instructions.</li>
-                        <li>Familiar characters, environments and sensory experiences.</li>
-                        <li>Forgiving gameplay and positive reinforcement.</li>
-                        <li>Opportunities for independent exploration and decision-making.</li>
-                        <li>Personalized difficulty and activities.</li>
-                        <li>Private, simulated social media experiences.</li>
+                        <li><strong>Floor 2: Find It.</strong> Thirteen illustrated hidden-picture scenes.</li>
+                        <li><strong>Floor 3: Principal's Office.</strong> Ridley takes the principal's role and chooses rewards or punishments for visitors.</li>
+                        <li><strong>Floor 4: Hand Dryers.</strong> Ten individual dryers that begin switched off and can be activated independently.</li>
+                        <li><strong>Floor 5: Go-Karts.</strong> A racing activity carried forward from the earlier game.</li>
+                        <li><strong>Floor 6: Prank Workshop.</strong> Six silly items and six hiding locations create 36 possible combinations.</li>
+                        <li><strong>Floor 7: Car Wash.</strong> Eight cars, adjustable dirt levels, a sprayer, bubble brush, seven brush colors, rinsing, drying and an animated ride-through.</li>
                     </ul>
 
                     <p>
-                        Accessibility is treated as a foundational
-                        design consideration rather than an
-                        accommodation introduced afterward.
+                        A mystery ride can choose a destination
+                        automatically. The game also includes
+                        an interactive elevator fan and separate
+                        sound, music and volume controls.
                     </p>
 
-                    <h3>Development &amp; Discovery</h3>
+                    <h3>Four Design Priorities</h3>
 
+                    <h4>Choice Without Unnecessary Pressure</h4>
                     <p>
-                        Developing an interactive 3D environment
-                        has presented numerous technical challenges,
-                        including character design, camera movement,
-                        environmental interactions, touchscreen
-                        controls, racing mechanics and device
-                        performance.
+                        Most activities do not impose timers or
+                        losing conditions. The player can explore
+                        at an individual pace. Go-Karts retains
+                        its lap-based gameplay because racing
+                        is a different kind of activity.
+                    </p>
+
+                    <h4>Sensory-Conscious Interaction</h4>
+                    <p>
+                        Sound levels are kept low, sudden effects
+                        are avoided and sound and music have
+                        separate controls. Real elevator and
+                        hand dryer recordings contribute to
+                        the experience.
+                    </p>
+
+                    <h4>Accessible Navigation</h4>
+                    <p>
+                        Touch controls were prioritized for iPad,
+                        with consideration for iPhone and Fire
+                        tablets. Keyboard controls are also
+                        available. Large buttons and limited
+                        written instructions reduce unnecessary
+                        navigation demands.
+                    </p>
+
+                    <h4>Flexibility Over Forced Sequences</h4>
+                    <p>
+                        One of the most useful design changes
+                        came from observing Ridley use the
+                        car wash. The original version required
+                        him to complete each step in sequence.
+                        I saw that he was only using the sprayer.
                     </p>
 
                     <p>
-                        Through AI-assisted development, iterative
-                        testing and direct observation of Ridley's
-                        experiences, I have learned to break
-                        complex problems into manageable components
-                        and refine the application around the needs
-                        of its intended user.
+                        Instead of repeatedly directing him
+                        through the intended sequence, I changed
+                        the design so every tool could be used
+                        whenever he wanted. The sprayer, brush,
+                        rinse and dryer became independently
+                        available. The experience changed to
+                        accommodate the way he wanted to play.
+                    </p>
+
+                    <h3>Development, Testing &amp; Iteration</h3>
+
+                    <p>
+                        The combined game was developed using
+                        HTML, CSS, JavaScript and Three.js.
+                        The car wash uses canvas rendering,
+                        while Web Audio supports its interactive
+                        sound experience. The application
+                        requires a browser with WebGL support.
                     </p>
 
                     <p>
-                        The project has strengthened my interest
-                        in inclusive technology and demonstrated
-                        how digital experiences can extend beyond
-                        entertainment to become deeply personal
-                        and meaningful.
+                        Automated play-throughs were completed
+                        in simulated iPad and iPhone dimensions,
+                        with Fire tablet dimensions tested for
+                        most floors. Ridley also played and
+                        provided feedback during earlier
+                        development.
+                    </p>
+
+                    <p>
+                        The finished version still requires
+                        testing on physical iPad and Fire
+                        hardware, a comprehensive accessibility
+                        review and performance testing on
+                        slower devices. Those remain open
+                        development tasks.
+                    </p>
+
+                    <h3>What This Prototype Is Teaching Me</h3>
+
+                    <p>
+                        This is not the end of the larger game
+                        concept. It is a testing ground.
+                        A smaller, easier-to-extend environment
+                        gives me a way to introduce new activities,
+                        observe what Ridley enjoys and evaluate
+                        which interactions are successful
+                        before investing in a much larger world.
+                    </p>
+
+                    <p>
+                        I can test navigation, transitions,
+                        sensory settings, touch interactions,
+                        activity structure and different
+                        game mechanics independently. The
+                        lessons can then inform the larger
+                        experience rather than relying on
+                        assumptions about what might work.
                     </p>
 
                     <h3>Future Development</h3>
 
                     <p>
-                        My immediate objective is to continue
-                        expanding the game according to Ridley's
-                        interests and feedback.
+                        I want to continue adding activities
+                        based on Ridley's interests while
+                        retaining the flexibility to change
+                        or remove mechanics that do not
+                        contribute to his enjoyment.
                     </p>
 
                     <p>
-                        Longer-term possibilities include customizable
-                        sensory settings, expanded environments,
-                        more sophisticated character interactions
-                        and a platform that could allow other
-                        families to create affordable, individualized
-                        gaming experiences for their children.
-                    </p>
-
-                    <p>
-                        I would welcome opportunities to explore
-                        these possibilities alongside parents,
-                        caregivers, developers and accessibility
-                        specialists.
+                        The larger vision remains a more
+                        expansive world with opportunities
+                        for exploration and discovery.
+                        This combined game gives me a
+                        manageable way to test that vision
+                        one experience at a time.
                     </p>
 
                     <blockquote>
-                        As long as Ridley enjoys playing this game,
-                        I will continue building the features
-                        he asks for.
+                        I didn't make the game smaller because
+                        I thought he couldn't learn more.
+                        I made this version simpler because
+                        I wanted him to enjoy more of it.
                     </blockquote>
 
                     <p class="p-notice">
-                        An individually designed recreational
-                        prototype. Features remain under development.
-                        This project is not a clinically validated
-                        therapeutic intervention.
+                        An individually designed, AI-assisted
+                        recreational prototype. It is not a
+                        clinically validated therapeutic
+                        intervention. Further physical-device,
+                        accessibility and performance testing
+                        remains necessary.
                     </p>
+
+                </div>
+            </details>
+
+            <p class="p-project-rights">
+                Original project contributions and case study
+                &copy; Rebecca Dearry, RN. AI-assisted development.
+                Third-party materials remain subject to their
+                respective rights and licenses.
+                <a href="intellectual-property.html">Intellectual property notice</a>.
+            </p>
+
+        </article>
+
+<article class="p-project" id="brawlpark">
+
+            <div class="p-project-topline">
+                <span>PROJECT STUDY / 012</span>
+                <span>MULTIPLAYER GAME</span>
+            </div>
+
+            <p class="p-category">MULTIPLAYER BROWSER GAME / GAME DEVELOPMENT / CREATIVE EXPERIMENT</p>
+
+            <h2>BrawlPark</h2>
+
+            <h3 class="p-project-subtitle">A Perfectly Good Baseball Game with a Little Mayhem.</h3>
+
+            <p class="p-tagline"><strong>Play Ball. Play Dirty.</strong><br>Built on Christmas Eve because being productive sounded boring.</p>
+
+            <p class="p-status">Playable &mdash; actively evolving</p>
+
+            <figure class="p-project-image p-image-portrait">
+                <a href="https://wiffle-ball.rdearry.workers.dev/" target="_blank" rel="noopener noreferrer">
+                    <img src="images/brawlpark.png" alt="Screenshot of BrawlPark, a cartoon backyard baseball browser game." width="748" height="814" loading="lazy" decoding="async">
+                </a>
+                <figcaption>FIG. 012 &mdash; Play Ball. Play Dirty.</figcaption>
+            </figure>
+
+            <p class="p-project-intro">My adult friends wouldn't play backyard baseball with me, so I built my own game. Four hours later, I had a playable multiplayer sports prototype. It now has 21 neighborhood kids, four parks, a bribable umpire, questionable equipment, stealable bases, between-inning sideshows and a riding lawnmower that absolutely does not belong on a baseball diamond.</p>
+
+            <div class="p-tags">
+                <span>Game Development</span>
+                <span>Multiplayer</span>
+                <span>Three.js</span>
+                <span>TypeScript</span>
+                <span>Cloudflare</span>
+                <span>Systems Design</span>
+                <span>Character Design</span>
+                <span>AI-Assisted Development</span>
+                <span>Creative Experiment</span>
+            </div>
+
+            <div class="p-project-actions">
+                <a class="p-button" href="https://wiffle-ball.rdearry.workers.dev/" target="_blank" rel="noopener noreferrer">Launch Game &#8599;</a>
+            </div>
+
+            <details class="p-case-study">
+
+                <summary>
+                    <span>Explore the complete case study</span>
+                    <span class="p-expand" aria-hidden="true"></span>
+                </summary>
+
+                <div class="p-case-content">
+
+                    <ul>
+                        <li><strong>Project type:</strong> Multiplayer browser game</li>
+                        <li><strong>Initial development:</strong> December 24, 2026</li>
+                        <li><strong>Time to playable prototype:</strong> Approximately four hours</li>
+                        <li><strong>Status:</strong> Playable &mdash; actively evolving</li>
+                        <li><strong>Price:</strong> Free</li>
+                        <li><strong>Intended audience:</strong> Ages 13+</li>
+                        <li><strong>Technology:</strong> Three.js, TypeScript and Cloudflare multiplayer infrastructure</li>
+                    </ul>
+
+                    <h3>Fine. I'll Make My Own Baseball Game.</h3>
+                    <p>One of my favorite things to follow on Instagram is the official Wiffle Ball League. I've been trying to convince my adult friends to play Wiffle ball with me for years, with remarkably little success.</p>
+                    <p>On Christmas Eve, I was sitting at home with absolutely no desire to do anything productive. I wanted to make something fun.</p>
+                    <p>I initially thought about building a miniature baseball game, but the idea of backyard baseball with lightweight plastic bats and balls made more sense. Then I started wondering what would happen if players could charge the mound, sabotage their opponents and interfere with the game in ways that had absolutely nothing to do with athletic ability.</p>
+                    <p>What if stealing a base meant literally picking it up and running away with it?</p>
+                    <p>What if the umpire could be bribed with a soggy hot dog?</p>
+                    <p>What if someone drove a riding lawnmower onto the field?</p>
+                    <p>Things escalated.</p>
+                    <p>Approximately four hours later, I had a playable shell of a browser-based multiplayer sports game.</p>
+                    <p>That game became BrawlPark.</p>
+                    <p>I'm still adding to it, but it's already genuinely fun to play. And considering that entertaining myself was the entire point, I'd call that a successful Christmas Eve.</p>
+
+                    <h3>Baseball, But Nobody Has to Stand Still</h3>
+                    <p>Traditional baseball games have a fundamental multiplayer problem: most players spend a considerable amount of time waiting for something to happen.</p>
+                    <p>I wanted to eliminate that downtime.</p>
+                    <p>BrawlPark is designed around simultaneous, free-roaming 5v5 gameplay. Each human player controls their own neighborhood kid throughout the match, whether they're batting, pitching, fielding, running bases or doing something deeply questionable behind the umpire's back.</p>
+                    <p>Underneath the chaos is a legitimate, skill-based baseball game featuring character-specific swing timing, pitch movement, catching mechanics, base running and rundowns.</p>
+                    <p>The difference is that being good at baseball isn't the only way to win.</p>
+                    <p>You can play strategically, competitively or with the moral compass of a particularly unsupervised neighborhood child.</p>
+
+                    <h3>Drafting Talent or Drafting Trouble?</h3>
+                    <p>I didn't want the best baseball players to automatically make the best team.</p>
+                    <p>If sabotage was going to be a legitimate gameplay mechanic, I needed characters who excelled at causing trouble just as much as others excelled at hitting or pitching.</p>
+                    <p>The game features 21 original playable neighborhood kids, each with distinct personalities, baseball statistics, sabotage abilities, umpire rapport, swing timings and signature moves.</p>
+                    <p>Players can draft an athletic powerhouse, assemble their own version of the Bad News Bears or build a team somewhere in between.</p>
+                    <p>A character who isn't particularly good at baseball might still be an excellent draft pick.</p>
+                    <p>They might just be exceptionally good at ruining someone else's afternoon.</p>
+                    <p>This creates an additional layer of strategy before the first pitch is even thrown.</p>
+
+                    <h3>Every Kid Belongs on the Field</h3>
+                    <p>Including characters with different abilities was a deliberate decision from the beginning.</p>
+                    <p>The roster includes Devon, who uses a custom sports wheelchair, and Sammy, who is Deaf.</p>
+                    <p>I have children with different abilities, and if they're playing this game&mdash;or anyone else is&mdash;I want them to feel represented.</p>
+                    <p>It took almost no additional effort to make that decision early in development.</p>
+                    <p>These characters aren't included as an afterthought. They're part of the neighborhood, with their own personalities, competitive strengths and signature abilities.</p>
+                    <p>I wanted a roster where every character could contribute something meaningful to a team.</p>
+                    <p>Representation doesn't always require a complicated initiative. Sometimes it just requires remembering who might be playing your game.</p>
+
+                    <h3>Questionable Equipment and Even More Questionable Officiating</h3>
+                    <p>Some of my favorite mechanics have very little to do with baseball.</p>
+                    <p>Players can purchase sabotage items using fictional in-game currency, distract opponents, move bases, initiate cartoon brawls and interfere with the opposing team's strategy.</p>
+                    <p>The neighborhood umpire, 17-year-old Tyler "T-Bone" Vance, has a line-of-sight enforcement system. He can't penalize what he doesn't see, which creates opportunities for players to distract him while their teammates cause trouble elsewhere.</p>
+                    <p>He can also be bribed with a soggy convenience-store hot dog.</p>
+                    <p>Apparently, his professional integrity has a very reasonable price.</p>
+                    <p>Then there's the riding lawnmower.</p>
+                    <p>There is something inherently funny about interrupting a perfectly legitimate baseball game with somebody driving lawn equipment across the diamond.</p>
+                    <p>Despite the ridiculous premise, these mechanics are intended to interact strategically with the underlying baseball systems.</p>
+
+                    <h3>A Love Letter to Saturday-Morning Cartoons</h3>
+                    <p>The game's creative direction draws inspiration from:</p>
+                    <ul>
+                        <li>Backyard Baseball</li>
+                        <li>Recess</li>
+                        <li>Hey Arnold!</li>
+                        <li>Super Battle Golf</li>
+                        <li>Goat Simulator</li>
+                    </ul>
+                    <p>I wanted the nostalgia and expressive personalities of 1990s cartoons combined with the unpredictable physical comedy of modern multiplayer sandbox games.</p>
+                    <p>All 21 playable kids, Umpire T-Bone and both commentators have original character designs and approved visual turnaround references.</p>
+                    <p>The first version used simple geometric models. The current version puts the approved character artwork right on the field, as paper cut-out characters in a 3D world with bold outlines and comic-book effects.</p>
+                    <p>Graphics remain the area I most want to improve.</p>
+                    <p>I'm still exploring how to achieve the cartoon aesthetic I envision while maintaining responsive browser-based multiplayer performance.</p>
+
+                    <h3>Four Hours, Four AI Tools and One Very Particular Creative Director</h3>
+                    <p>BrawlPark was built using a collaborative, AI-assisted development workflow.</p>
+                    <p>My role was Project Owner, Creative Director and Playtester.</p>
+                    <p>I established the vision, approved the characters, directed the visual style, made gameplay decisions, simplified controls, tested live builds and determined development priorities.</p>
+                    <p>The tools contributed different capabilities:</p>
+                    <ul>
+                        <li><strong>Rebecca Dearry:</strong> Project ownership, creative direction, product decisions and playtesting</li>
+                        <li><strong>ChatGPT:</strong> Initial concept and design brief, announcer lines and award copy, and sound direction</li>
+                        <li><strong>Artlist:</strong> Five custom-generated sound effects</li>
+                        <li><strong>Google AI / Gemini:</strong> Project and design management, creative design and gameplay planning</li>
+                        <li><strong>Microsoft Designer:</strong> Character turnaround reference artwork</li>
+                        <li><strong>Claude:</strong> Lead engineering, Three.js and TypeScript implementation, interface development and Cloudflare multiplayer infrastructure</li>
+                    </ul>
+                    <p>The playable prototype was assembled from scratch in approximately four hours on Christmas Eve.</p>
+                    <p>That doesn't mean the game is finished. There are many more hours of graphics work, testing, balancing and feature development ahead.</p>
+                    <p>What surprised me was how quickly it became something I actually enjoyed playing.</p>
+
+                    <h3>The Little Things Take the Longest</h3>
+                    <p>One of the most interesting lessons from this project was how much development time can disappear into seemingly insignificant details.</p>
+                    <p>Making sure fielders aren't holding baseball bats.</p>
+                    <p>Getting the lawnmower interaction radius to feel right.</p>
+                    <p>Making sure controls are intuitive enough that players can concentrate on having fun.</p>
+                    <p>An early control scheme involved approximately 15 buttons. We abandoned it in favor of a much simpler WASD and mouse approach.</p>
+                    <p>We also deferred more complicated environmental interactions, including climbing trees, fences and roofs, to keep development focused on the core experience.</p>
+                    <p>The game's physical comedy follows a deliberate design boundary: cartoon fighting is restricted to the playable neighborhood kids. Teen and adult non-player characters are not combat targets.</p>
+                    <p>These decisions are part of an ongoing process of figuring out what actually makes the game enjoyable rather than simply adding every feature I can imagine.</p>
+
+                    <h3>What's Playable Now?</h3>
+                    <p>The current version includes:</p>
+                    <ul>
+                        <li>Browser-based 5v5 solo gameplay</li>
+                        <li>Online multiplayer rooms designed for up to 10 players</li>
+                        <li>AI-controlled teammates and opponents with adjustable difficulty</li>
+                        <li>A practice sandbox for batting, stealing bases, pitching and free roaming</li>
+                        <li>Two-player hitting duels</li>
+                        <li>21 original playable characters with their own statistics, sabotage skills and signature moves</li>
+                        <li>A pre-game draft with scouting reports and filters</li>
+                        <li>Umpire T-Bone and distraction mechanics</li>
+                        <li>Skill-based batting, pitching, fielding, base running and rundowns</li>
+                        <li>Stealable bases</li>
+                        <li>Cartoon brawls, mound charges and tag clashes</li>
+                        <li>28 pranks, mines, special balls and gear items, bought in the Backyard Market or found during play</li>
+                        <li>Four parks, each with its own hazards and something to drive</li>
+                        <li>Games of 2, 5 or 9 innings, with a between-inning break show, in-game betting and shopping</li>
+                        <li>Two hands and two safe pockets, a quick item wheel and a protected bat slot</li>
+                        <li>Easy, Normal and Hard skill levels</li>
+                        <li>Grabbing, throwing, stealing, heckling, grudges and fights that can spread between kids</li>
+                        <li>End-of-game awards</li>
+                        <li>A two-person commentary booth and instant replays</li>
+                        <li>Three chaos presets and custom team names</li>
+                        <li>Keyboard and mouse, controller and touch input support, with changeable keyboard controls</li>
+                    </ul>
+                    <p>These features are built into the current version. Online play between separate devices, physical controllers and phones still need more real-world testing.</p>
+                    <p>The game is free to play and has no current monetization plans.</p>
+
+                    <h3>Apparently, There Wasn't Enough Chaos Yet</h3>
+                    <p>The first playable version was only the beginning. The original four phases remain here as a record of the first roadmap; six additional stages of work have since expanded the live game.</p>
+
+                    <h4>Phase 1 &mdash; Saturday Morning Makeover</h4>
+                    <p><strong>Live.</strong> The approved character artwork is now on the field.</p>
+                    <ul>
+                        <li>Paper cut-out versions of the playable kids and Umpire T-Bone</li>
+                        <li>Bold comic-book outlines</li>
+                        <li>Comic-book impact effects such as BONK!, CLANG! and SAFE!</li>
+                        <li>Mowed lawn stripes, dirt patches, fences and neighborhood scenery</li>
+                        <li>Dirt puffs, confetti and other particle effects</li>
+                    </ul>
+
+                    <h4>Phase 2 &mdash; The Black Market of Backyard Baseball</h4>
+                    <p><strong>Live.</strong> The last six sabotage and equipment items joined the game:</p>
+                    <ul>
+                        <li>Pocket Sand</li>
+                        <li>Confetti Trick Ball</li>
+                        <li>Remote-Control Monster Truck</li>
+                        <li>Super-Scuffed Ball</li>
+                        <li>Light-Up Sneakers</li>
+                        <li>Oven-Mitt Glove</li>
+                    </ul>
+                    <p>The game also remembers in-game cash, a favorite kid and a win-loss record. These are saved only in the player's own browser. A Dirty Underdog bonus helps teams that fall behind.</p>
+
+                    <h4>Phase 3 &mdash; Taking the Chaos Elsewhere</h4>
+                    <p><strong>Live.</strong> The first three parks. A fourth arrived on Christmas Day.</p>
+                    <ul>
+                        <li><strong>Suburban Backyard:</strong> A breakable greenhouse, sprinklers and the riding lawnmower</li>
+                        <li><strong>Neighborhood Cul-de-Sac:</strong> A drivable shopping cart, car alarms and a roaming ice cream truck</li>
+                        <li><strong>Golf Course Edge:</strong> A two-person golf cart, sand traps and popping turf sprinklers</li>
+                    </ul>
+
+                    <h4>Phase 4 &mdash; Questionably Professional Sports Coverage</h4>
+                    <p><strong>Live.</strong> Twelve-year-old Pippa "Stats" Callahan and lawn-chair dad "Coach" Greg call the action through on-screen captions, with instant replays of the biggest moments. Players can name their teams and choose how much chaos they want:</p>
+                    <ul>
+                        <li><strong>Just Play Ball:</strong> Traditional baseball without sabotage or fighting.</li>
+                        <li><strong>Neighborhood Rivalry:</strong> A balanced combination of baseball and mischief.</li>
+                        <li><strong>Absolute Mayhem:</strong> For players who have abandoned all reasonable expectations of an organized sporting event.</li>
+                    </ul>
+
+                    <h3>Christmas Day: The Mayhem Update</h3>
+                    <p><strong>Live.</strong> The baseball was fun. The real fun was messing with your friends, so I spent Christmas Day building more ways to do it.</p>
+                    <ul>
+                        <li><strong>The Grass Island:</strong> A fourth park, where the street is in play and so is the traffic. A big pine tree has a habit of eating fly balls.</li>
+                        <li><strong>The break between innings:</strong> Sixty seconds of undrafted kids putting on a show. Players can bet with pretend in-game cash, shop, roam the field or use the distraction to set traps.</li>
+                        <li><strong>Eight break shows:</strong> Dizzy bat race, shell game, sack race, water-balloon hot potato, wheelbarrow relay, beach-ball bumper sumo, blindfolded tee whack and boombox freeze dance.</li>
+                        <li><strong>Hidden mines:</strong> Five varieties can be buried and are hidden from everyone, including the player who planted them. They can catch your own team, too.</li>
+                        <li><strong>Hired help:</strong> Pay another kid to sneak a trap onto the field. The cheap one trips a lot.</li>
+                        <li><strong>Grudges and trouble:</strong> Grab and throw, steal items from hands, heckle, start fights that spread, and occasionally trigger the Secret Bench Mob.</li>
+                        <li><strong>A yard you can wreck:</strong> Fences, flower beds, a kiddie pool and three garden gnomes who did nothing wrong.</li>
+                        <li><strong>Backyard Awards:</strong> End-of-game superlatives recognizing the memorable moments.</li>
+                    </ul>
+                    <p>There are 60-second breaks when teams switch sides, and matches can run for 2, 5 or 9 innings. The Market also offers special bats, balls, shoes, a cart, bribes for T-Bone and undercover helpers. A four-slot carry system gives players two hands and two pockets, while keeping the bat protected.</p>
+                    <p>Nobody gets hurt. Pranks slow you down, knock you over or cost you what you're holding. One hard rule: nobody can take your bat.</p>
+
+                    <h4>What's Next</h4>
+                    <p>I'm still playtesting, balancing and improving the graphics. Ideas on my list include livelier character animation, reactions from a grumpy neighbor and more detailed match statistics.</p>
+                    <p>This list is intentionally flexible. Features may change as development and playtesting continue.</p>
+
+                    <h3>Not Everything Needs to Be Productive</h3>
+                    <p>Building something purely for entertainment is just as fulfilling to me as building a healthcare application.</p>
+                    <p>It's simply a different piece of who I am.</p>
+                    <p>I love solving real-world problems for people. I also love laughing, experimenting and making things that exist for no other reason than being enjoyable.</p>
+                    <p>Every project surprises me with something new I can build or understand.</p>
+                    <p>I'm proud that I was able to take an imaginative idea, coordinate multiple creative and technical tools, make dozens of product decisions and end the day with a playable multiplayer sports prototype.</p>
+                    <p>There is still plenty I want to improve.</p>
+                    <p>But BrawlPark started as a way to amuse myself on Christmas Eve.</p>
+                    <p>And it worked.</p>
+                    <p>Now, if I could just convince my actual friends to play.</p>
+
+                    <blockquote>Play Ball. Play Dirty.</blockquote>
+
+                    <p><a class="p-button" href="https://wiffle-ball.rdearry.workers.dev/" target="_blank" rel="noopener noreferrer">Launch Game &#8599;</a></p>
 
                 </div>
 
             </details>
 
             <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
+
         </article>
 
+<article class="p-project" id="project-stardust">
 
+            <div class="p-project-topline">
+                <span>PROJECT STUDY / 013</span>
+                <span>INTERACTIVE STORY</span>
+            </div>
 
+            <p class="p-category">INTERACTIVE STORYTELLING / CREATIVE DEVELOPMENT / FAN PROJECT</p>
 
+            <h2>Project Stardust</h2>
 
-        <!-- =============================================
-             PROJECT 11 - RIDLEY'S ELEVATOR ADVENTURES
-        ============================================== -->
+            <h3 class="p-project-subtitle">A journal entry with a rebellion hiding inside it.</h3>
 
-        <article class="p-project" id="ridleys-elevator-adventures">
+            <p class="p-tagline">An optional interactive story unfolding behind a readable journal entry.</p>
+
+            <p class="p-status">Live, still evolving</p>
+
+            <figure class="p-project-image">
+                <a href="stardust-prototype.html#sd-initiate">
+                    <img src="images/project-stardust.webp" alt="Project Stardust Rebel operations desk surrounding Journal 005, with a Death Star reconstruction schematic, fleet tracking, sensor feed and Spotify player visible." width="900" height="459" loading="lazy" decoding="async">
+                </a>
+                <figcaption>FIG. 013 &mdash; A rebellion hiding inside a journal entry.</figcaption>
+            </figure>
+
+            <p class="p-project-intro">I wrote a journal entry about why I love <em>Rogue One</em>. Then I hid a button in it. Press it and the page becomes a Rebel operations desk, with ships launching, messages coming in and a Death Star schematic slowly filling in while you read. It was supposed to be a small extra. It got out of hand.</p>
+
+            <div class="p-tags">
+                <span>Interactive Storytelling</span>
+                <span>JavaScript</span>
+                <span>Animation</span>
+                <span>Accessibility</span>
+                <span>Creative Direction</span>
+                <span>AI-Assisted Development</span>
+                <span>Fan Project</span>
+            </div>
+
+            <div class="p-project-actions">
+                <a class="p-button" href="stardust-prototype.html#sd-initiate">Enter Stardust Protocol &#8599;</a>
+                <a class="p-button p-button-secondary" href="stardust-prototype.html">Read Journal 005 &#8599;</a>
+            </div>
+
+            <details class="p-case-study">
+                <summary>
+                    <span>Explore the complete case study</span>
+                    <span class="p-expand" aria-hidden="true"></span>
+                </summary>
+                <div class="p-case-content">
+                    <h3>It Started With One Little Button</h3>
+                    <p>Project Stardust was never supposed to become a project of its own.</p>
+                    <p>I had written a journal entry about <em>Rogue One</em>, a film I've always loved. I wanted to add one small interactive detail: a button that would let readers step inside the Rebellion for a moment.</p>
+                    <p>That was the entire idea.</p>
+                    <p>But I kept noticing things. If there was an operations desk, it needed to feel like a real place. If there were ships, they needed somewhere to go. If intelligence was arriving, it needed to change what was happening. If the Death Star was being reconstructed, the stolen plans needed to arrive at the right moment.</p>
+                    <p>Every little detail opened another possibility.</p>
+                    <p>I wasn't following a grand development plan. I was following the feeling that something could be a little better, a little more convincing, or a little more connected. What started as a small addition to a journal entry gradually became an interactive environment with its own story, timing, characters and evolving events.</p>
+
+                    <h3>Building a Living Rebel Operations Desk</h3>
+                    <p>The experience grew into an optional Rebel operations environment that unfolds behind the original journal entry.</p>
+                    <p>A fleet of ships launches, appears on radar, moves through the story and generates incoming communications. Eight original ship images represent seven ship types. Flight activity, radar contacts and a remote battle feed help make the operations desk feel active rather than decorative.</p>
+                    <p>The Death Star schematic develops over a shared two-minute story clock. Information arrives, the structure takes shape, and the stolen plans eventually complete the picture.</p>
+                    <p>That timing matters. I didn't want the experience to be a collection of unrelated animations. Events needed to happen in a meaningful order, and the reader needed to feel that something was unfolding even when they weren't actively interacting with it.</p>
+
+                    <h3>The Details Became the Experience</h3>
+                    <p>The project eventually grew to include five development stages, 185 written transmissions and 69 conversations.</p>
+                    <p>The droids became part of the personality of the experience. Their exchanges aren't simply background text; they give the operations environment humor, tension and a sense of ongoing activity.</p>
+                    <p>Once the plans arrive, another experience becomes available: a 67-second wireframe simulation of the attack run, accompanied by the droids' commentary about the odds.</p>
+                    <p>Return visits introduce another layer. Previously heard conversations take their turn rather than simply repeating, and the simulation's odds improve.</p>
+                    <p>These are details many visitors might never consciously notice. That was never a reason to leave them out.</p>
+
+                    <h3>The Reader Always Comes First</h3>
+                    <p>There was one design principle I didn't want to compromise: the interactive experience could never take ownership of the journal.</p>
+                    <p>It had to remain optional. Readers could initiate it, pause it or ignore it entirely. Reduced-motion preferences are respected, and the experience was designed around the existing reading and music experience rather than replacing it.</p>
+                    <p>I wanted the reader to feel that they had discovered something, not that the page had hijacked their attention.</p>
+                    <p>That distinction influenced decisions throughout development, from animation timing to the way the operations interface shares space with the original article.</p>
+
+                    <h3>What I Learned From Following the Details</h3>
+                    <p>Project Stardust taught me something about how I approach creative and technical work.</p>
+                    <p>I don't always know where an idea will end when I begin. Sometimes I start with a very small improvement and discover that the underlying experience has much more potential than I initially recognized.</p>
+                    <p>The important part is being willing to keep asking questions. Does this feel right? Does this detail belong? Does it make the experience more coherent? Is there a better way to do it?</p>
+                    <p>The project became an exercise in creative direction, interactive storytelling, JavaScript, animation, coordinated state and timing, accessibility and iterative development.</p>
+                    <p>It also reinforced something I believe applies well beyond creative projects: quality isn't only about the big features. It's often the accumulation of small decisions that makes something feel considered.</p>
+                    <p><strong>Stardust was supposed to be a little extra in a journal entry. I kept improving it because the little things mattered. They still do.</strong></p>
+                </div>
+            </details>
+
+            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Star Wars, Rogue One, their characters and ship designs remain the property of their respective rights holders. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
+
+        </article>
+
+<article class="p-project" id="ridleys-elevator-adventures">
 
             <div class="p-project-topline">
                 <span>PROJECT STUDY / 011</span>
@@ -1883,52 +2561,83 @@
 
         </article>
 
-
-        <!-- =============================================
-             PROJECT 12 - BRAWLPARK
-        ============================================== -->
-
-        <article class="p-project" id="brawlpark">
+<article class="p-project" id="ridley">
 
             <div class="p-project-topline">
-                <span>PROJECT STUDY / 012</span>
-                <span>MULTIPLAYER GAME</span>
+                <span>PROJECT STUDY / 003</span>
+                <span>INCLUSIVE TECHNOLOGY</span>
             </div>
 
-            <p class="p-category">MULTIPLAYER BROWSER GAME / GAME DEVELOPMENT / CREATIVE EXPERIMENT</p>
+            <p class="p-category">
+                ACCESSIBILITY / PERSONALIZED INTERACTIVE EXPERIENCES
+            </p>
 
-            <h2>BrawlPark</h2>
+            <h2>Ridley's Pranking Game</h2>
 
-            <h3 class="p-project-subtitle">A Perfectly Good Baseball Game with a Little Mayhem.</h3>
+            <p class="p-tagline">
+                Exploring the intersection of accessibility,
+                imagination, emotional connection and
+                personalized technology.
+            </p>
 
-            <p class="p-tagline"><strong>Play Ball. Play Dirty.</strong><br>Built on Christmas Eve because being productive sounded boring.</p>
+            <p class="p-status">
+                Functional prototype â€” active development
+            </p>
 
-            <p class="p-status">Playable &mdash; actively evolving</p>
+            <figure class="p-project-image">
 
-            <figure class="p-project-image p-image-portrait">
-                <a href="https://wiffle-ball.rdearry.workers.dev/" target="_blank" rel="noopener noreferrer">
-                    <img src="images/brawlpark.png" alt="Screenshot of BrawlPark, a cartoon backyard baseball browser game." width="748" height="814" loading="lazy" decoding="async">
+                <a href="https://odd-bonus-1863.rdearry.workers.dev/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                    <img src="images/ridleys-pranking-game.webp.png" width="2217" height="1162"
+                         alt="Ridley's Pranking Game showing a personalized character, colorful 3D garden, companion bird and accessible controls."
+                         loading="lazy">
+
                 </a>
-                <figcaption>FIG. 012 &mdash; Play Ball. Play Dirty.</figcaption>
+
+                <figcaption>
+                    FIG. 003 â€” An individualized interactive environment.
+                </figcaption>
+
             </figure>
 
-            <p class="p-project-intro">My adult friends wouldn't play backyard baseball with me, so I built my own game. Four hours later, I had a playable multiplayer sports prototype. It now has 21 neighborhood kids, four parks, a bribable umpire, questionable equipment, stealable bases, between-inning sideshows and a riding lawnmower that absolutely does not belong on a baseball diamond.</p>
+            <p class="p-project-intro">
+                A personalized gaming experience inspired by
+                my son's interests, personality and individual
+                abilities, exploring how technology can support
+                independence, accessibility and meaningful
+                emotional connection.
+            </p>
 
             <div class="p-tags">
-                <span>Game Development</span>
-                <span>Multiplayer</span>
-                <span>Three.js</span>
-                <span>TypeScript</span>
-                <span>Cloudflare</span>
-                <span>Systems Design</span>
-                <span>Character Design</span>
-                <span>AI-Assisted Development</span>
-                <span>Creative Experiment</span>
+                <span>Human-Centered Design</span>
+                <span>Accessibility</span>
+                <span>3D Experimentation</span>
+                <span>Personalization</span>
             </div>
 
             <div class="p-project-actions">
-                <a class="p-button" href="https://wiffle-ball.rdearry.workers.dev/" target="_blank" rel="noopener noreferrer">Launch Game &#8599;</a>
+
+                <a class="p-button"
+                   href="https://odd-bonus-1863.rdearry.workers.dev/"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    Launch game â†—
+                </a>
+
+                <button class="p-button p-button-outline p-demo-button"
+                        type="button"
+                        hidden
+                        aria-expanded="false"
+                        aria-controls="demo-ridley"
+                        data-url="https://odd-bonus-1863.rdearry.workers.dev/">
+                    Interactive demonstration
+                </button>
+
             </div>
+
+            <div class="p-demo" id="demo-ridley" hidden></div>
 
             <details class="p-case-study">
 
@@ -1939,316 +2648,146 @@
 
                 <div class="p-case-content">
 
+                    <h3>Origin &amp; Inspiration</h3>
+
+                    <p>
+                        As a mother of children with autism,
+                        I wanted to create a digital experience
+                        that celebrated my son's individuality
+                        rather than expecting him to adapt to
+                        conventional gaming environments.
+                    </p>
+
+                    <p>
+                        Ridley's Pranking Game incorporates his
+                        favorite activities, his mischievous sense
+                        of humor and familiar family experiences.
+                        From racing go-karts with his brothers
+                        to virtually pranking family members,
+                        the game is designed around the things
+                        that bring him joy.
+                    </p>
+
+                    <p>
+                        Perhaps its most meaningful feature is the
+                        inclusion of Buddy, his beloved dog who
+                        passed away. By incorporating Buddy into
+                        the virtual environment, I wanted to create
+                        another way for Ridley to revisit cherished
+                        memories.
+                    </p>
+
+                    <p>
+                        The game also explores a simulated social
+                        media experience, allowing him to enjoy
+                        the excitement of content creation and
+                        gaining followers without participating
+                        in public social media.
+                    </p>
+
+                    <p>
+                        And, admittedly, I hoped that giving him
+                        a virtual environment in which to prank
+                        his mother might reduce the frequency of
+                        his real-world pranks.
+                    </p>
+
+                    <h3>Design &amp; Accessibility</h3>
+
+                    <p>
+                        The project incorporates individualized
+                        design principles, including:
+                    </p>
+
                     <ul>
-                        <li><strong>Project type:</strong> Multiplayer browser game</li>
-                        <li><strong>Initial development:</strong> December 24, 2026</li>
-                        <li><strong>Time to playable prototype:</strong> Approximately four hours</li>
-                        <li><strong>Status:</strong> Playable &mdash; actively evolving</li>
-                        <li><strong>Price:</strong> Free</li>
-                        <li><strong>Intended audience:</strong> Ages 13+</li>
-                        <li><strong>Technology:</strong> Three.js, TypeScript and Cloudflare multiplayer infrastructure</li>
+                        <li>Intuitive touchscreen controls and tablet accessibility.</li>
+                        <li>Reduced reliance on written instructions.</li>
+                        <li>Familiar characters, environments and sensory experiences.</li>
+                        <li>Forgiving gameplay and positive reinforcement.</li>
+                        <li>Opportunities for independent exploration and decision-making.</li>
+                        <li>Personalized difficulty and activities.</li>
+                        <li>Private, simulated social media experiences.</li>
                     </ul>
 
-                    <h3>Fine. I'll Make My Own Baseball Game.</h3>
-                    <p>One of my favorite things to follow on Instagram is the official Wiffle Ball League. I've been trying to convince my adult friends to play Wiffle ball with me for years, with remarkably little success.</p>
-                    <p>On Christmas Eve, I was sitting at home with absolutely no desire to do anything productive. I wanted to make something fun.</p>
-                    <p>I initially thought about building a miniature baseball game, but the idea of backyard baseball with lightweight plastic bats and balls made more sense. Then I started wondering what would happen if players could charge the mound, sabotage their opponents and interfere with the game in ways that had absolutely nothing to do with athletic ability.</p>
-                    <p>What if stealing a base meant literally picking it up and running away with it?</p>
-                    <p>What if the umpire could be bribed with a soggy hot dog?</p>
-                    <p>What if someone drove a riding lawnmower onto the field?</p>
-                    <p>Things escalated.</p>
-                    <p>Approximately four hours later, I had a playable shell of a browser-based multiplayer sports game.</p>
-                    <p>That game became BrawlPark.</p>
-                    <p>I'm still adding to it, but it's already genuinely fun to play. And considering that entertaining myself was the entire point, I'd call that a successful Christmas Eve.</p>
+                    <p>
+                        Accessibility is treated as a foundational
+                        design consideration rather than an
+                        accommodation introduced afterward.
+                    </p>
 
-                    <h3>Baseball, But Nobody Has to Stand Still</h3>
-                    <p>Traditional baseball games have a fundamental multiplayer problem: most players spend a considerable amount of time waiting for something to happen.</p>
-                    <p>I wanted to eliminate that downtime.</p>
-                    <p>BrawlPark is designed around simultaneous, free-roaming 5v5 gameplay. Each human player controls their own neighborhood kid throughout the match, whether they're batting, pitching, fielding, running bases or doing something deeply questionable behind the umpire's back.</p>
-                    <p>Underneath the chaos is a legitimate, skill-based baseball game featuring character-specific swing timing, pitch movement, catching mechanics, base running and rundowns.</p>
-                    <p>The difference is that being good at baseball isn't the only way to win.</p>
-                    <p>You can play strategically, competitively or with the moral compass of a particularly unsupervised neighborhood child.</p>
+                    <h3>Development &amp; Discovery</h3>
 
-                    <h3>Drafting Talent or Drafting Trouble?</h3>
-                    <p>I didn't want the best baseball players to automatically make the best team.</p>
-                    <p>If sabotage was going to be a legitimate gameplay mechanic, I needed characters who excelled at causing trouble just as much as others excelled at hitting or pitching.</p>
-                    <p>The game features 21 original playable neighborhood kids, each with distinct personalities, baseball statistics, sabotage abilities, umpire rapport, swing timings and signature moves.</p>
-                    <p>Players can draft an athletic powerhouse, assemble their own version of the Bad News Bears or build a team somewhere in between.</p>
-                    <p>A character who isn't particularly good at baseball might still be an excellent draft pick.</p>
-                    <p>They might just be exceptionally good at ruining someone else's afternoon.</p>
-                    <p>This creates an additional layer of strategy before the first pitch is even thrown.</p>
+                    <p>
+                        Developing an interactive 3D environment
+                        has presented numerous technical challenges,
+                        including character design, camera movement,
+                        environmental interactions, touchscreen
+                        controls, racing mechanics and device
+                        performance.
+                    </p>
 
-                    <h3>Every Kid Belongs on the Field</h3>
-                    <p>Including characters with different abilities was a deliberate decision from the beginning.</p>
-                    <p>The roster includes Devon, who uses a custom sports wheelchair, and Sammy, who is Deaf.</p>
-                    <p>I have children with different abilities, and if they're playing this game&mdash;or anyone else is&mdash;I want them to feel represented.</p>
-                    <p>It took almost no additional effort to make that decision early in development.</p>
-                    <p>These characters aren't included as an afterthought. They're part of the neighborhood, with their own personalities, competitive strengths and signature abilities.</p>
-                    <p>I wanted a roster where every character could contribute something meaningful to a team.</p>
-                    <p>Representation doesn't always require a complicated initiative. Sometimes it just requires remembering who might be playing your game.</p>
+                    <p>
+                        Through AI-assisted development, iterative
+                        testing and direct observation of Ridley's
+                        experiences, I have learned to break
+                        complex problems into manageable components
+                        and refine the application around the needs
+                        of its intended user.
+                    </p>
 
-                    <h3>Questionable Equipment and Even More Questionable Officiating</h3>
-                    <p>Some of my favorite mechanics have very little to do with baseball.</p>
-                    <p>Players can purchase sabotage items using fictional in-game currency, distract opponents, move bases, initiate cartoon brawls and interfere with the opposing team's strategy.</p>
-                    <p>The neighborhood umpire, 17-year-old Tyler "T-Bone" Vance, has a line-of-sight enforcement system. He can't penalize what he doesn't see, which creates opportunities for players to distract him while their teammates cause trouble elsewhere.</p>
-                    <p>He can also be bribed with a soggy convenience-store hot dog.</p>
-                    <p>Apparently, his professional integrity has a very reasonable price.</p>
-                    <p>Then there's the riding lawnmower.</p>
-                    <p>There is something inherently funny about interrupting a perfectly legitimate baseball game with somebody driving lawn equipment across the diamond.</p>
-                    <p>Despite the ridiculous premise, these mechanics are intended to interact strategically with the underlying baseball systems.</p>
+                    <p>
+                        The project has strengthened my interest
+                        in inclusive technology and demonstrated
+                        how digital experiences can extend beyond
+                        entertainment to become deeply personal
+                        and meaningful.
+                    </p>
 
-                    <h3>A Love Letter to Saturday-Morning Cartoons</h3>
-                    <p>The game's creative direction draws inspiration from:</p>
-                    <ul>
-                        <li>Backyard Baseball</li>
-                        <li>Recess</li>
-                        <li>Hey Arnold!</li>
-                        <li>Super Battle Golf</li>
-                        <li>Goat Simulator</li>
-                    </ul>
-                    <p>I wanted the nostalgia and expressive personalities of 1990s cartoons combined with the unpredictable physical comedy of modern multiplayer sandbox games.</p>
-                    <p>All 21 playable kids, Umpire T-Bone and both commentators have original character designs and approved visual turnaround references.</p>
-                    <p>The first version used simple geometric models. The current version puts the approved character artwork right on the field, as paper cut-out characters in a 3D world with bold outlines and comic-book effects.</p>
-                    <p>Graphics remain the area I most want to improve.</p>
-                    <p>I'm still exploring how to achieve the cartoon aesthetic I envision while maintaining responsive browser-based multiplayer performance.</p>
+                    <h3>Future Development</h3>
 
-                    <h3>Four Hours, Four AI Tools and One Very Particular Creative Director</h3>
-                    <p>BrawlPark was built using a collaborative, AI-assisted development workflow.</p>
-                    <p>My role was Project Owner, Creative Director and Playtester.</p>
-                    <p>I established the vision, approved the characters, directed the visual style, made gameplay decisions, simplified controls, tested live builds and determined development priorities.</p>
-                    <p>The tools contributed different capabilities:</p>
-                    <ul>
-                        <li><strong>Rebecca Dearry:</strong> Project ownership, creative direction, product decisions and playtesting</li>
-                        <li><strong>ChatGPT:</strong> Initial concept and design brief, announcer lines and award copy, and sound direction</li>
-                        <li><strong>Artlist:</strong> Five custom-generated sound effects</li>
-                        <li><strong>Google AI / Gemini:</strong> Project and design management, creative design and gameplay planning</li>
-                        <li><strong>Microsoft Designer:</strong> Character turnaround reference artwork</li>
-                        <li><strong>Claude:</strong> Lead engineering, Three.js and TypeScript implementation, interface development and Cloudflare multiplayer infrastructure</li>
-                    </ul>
-                    <p>The playable prototype was assembled from scratch in approximately four hours on Christmas Eve.</p>
-                    <p>That doesn't mean the game is finished. There are many more hours of graphics work, testing, balancing and feature development ahead.</p>
-                    <p>What surprised me was how quickly it became something I actually enjoyed playing.</p>
+                    <p>
+                        My immediate objective is to continue
+                        expanding the game according to Ridley's
+                        interests and feedback.
+                    </p>
 
-                    <h3>The Little Things Take the Longest</h3>
-                    <p>One of the most interesting lessons from this project was how much development time can disappear into seemingly insignificant details.</p>
-                    <p>Making sure fielders aren't holding baseball bats.</p>
-                    <p>Getting the lawnmower interaction radius to feel right.</p>
-                    <p>Making sure controls are intuitive enough that players can concentrate on having fun.</p>
-                    <p>An early control scheme involved approximately 15 buttons. We abandoned it in favor of a much simpler WASD and mouse approach.</p>
-                    <p>We also deferred more complicated environmental interactions, including climbing trees, fences and roofs, to keep development focused on the core experience.</p>
-                    <p>The game's physical comedy follows a deliberate design boundary: cartoon fighting is restricted to the playable neighborhood kids. Teen and adult non-player characters are not combat targets.</p>
-                    <p>These decisions are part of an ongoing process of figuring out what actually makes the game enjoyable rather than simply adding every feature I can imagine.</p>
+                    <p>
+                        Longer-term possibilities include customizable
+                        sensory settings, expanded environments,
+                        more sophisticated character interactions
+                        and a platform that could allow other
+                        families to create affordable, individualized
+                        gaming experiences for their children.
+                    </p>
 
-                    <h3>What's Playable Now?</h3>
-                    <p>The current version includes:</p>
-                    <ul>
-                        <li>Browser-based 5v5 solo gameplay</li>
-                        <li>Online multiplayer rooms designed for up to 10 players</li>
-                        <li>AI-controlled teammates and opponents with adjustable difficulty</li>
-                        <li>A practice sandbox for batting, stealing bases, pitching and free roaming</li>
-                        <li>Two-player hitting duels</li>
-                        <li>21 original playable characters with their own statistics, sabotage skills and signature moves</li>
-                        <li>A pre-game draft with scouting reports and filters</li>
-                        <li>Umpire T-Bone and distraction mechanics</li>
-                        <li>Skill-based batting, pitching, fielding, base running and rundowns</li>
-                        <li>Stealable bases</li>
-                        <li>Cartoon brawls, mound charges and tag clashes</li>
-                        <li>28 pranks, mines, special balls and gear items, bought in the Backyard Market or found during play</li>
-                        <li>Four parks, each with its own hazards and something to drive</li>
-                        <li>Games of 2, 5 or 9 innings, with a between-inning break show, in-game betting and shopping</li>
-                        <li>Two hands and two safe pockets, a quick item wheel and a protected bat slot</li>
-                        <li>Easy, Normal and Hard skill levels</li>
-                        <li>Grabbing, throwing, stealing, heckling, grudges and fights that can spread between kids</li>
-                        <li>End-of-game awards</li>
-                        <li>A two-person commentary booth and instant replays</li>
-                        <li>Three chaos presets and custom team names</li>
-                        <li>Keyboard and mouse, controller and touch input support, with changeable keyboard controls</li>
-                    </ul>
-                    <p>These features are built into the current version. Online play between separate devices, physical controllers and phones still need more real-world testing.</p>
-                    <p>The game is free to play and has no current monetization plans.</p>
+                    <p>
+                        I would welcome opportunities to explore
+                        these possibilities alongside parents,
+                        caregivers, developers and accessibility
+                        specialists.
+                    </p>
 
-                    <h3>Apparently, There Wasn't Enough Chaos Yet</h3>
-                    <p>The first playable version was only the beginning. The original four phases remain here as a record of the first roadmap; six additional stages of work have since expanded the live game.</p>
+                    <blockquote>
+                        As long as Ridley enjoys playing this game,
+                        I will continue building the features
+                        he asks for.
+                    </blockquote>
 
-                    <h4>Phase 1 &mdash; Saturday Morning Makeover</h4>
-                    <p><strong>Live.</strong> The approved character artwork is now on the field.</p>
-                    <ul>
-                        <li>Paper cut-out versions of the playable kids and Umpire T-Bone</li>
-                        <li>Bold comic-book outlines</li>
-                        <li>Comic-book impact effects such as BONK!, CLANG! and SAFE!</li>
-                        <li>Mowed lawn stripes, dirt patches, fences and neighborhood scenery</li>
-                        <li>Dirt puffs, confetti and other particle effects</li>
-                    </ul>
-
-                    <h4>Phase 2 &mdash; The Black Market of Backyard Baseball</h4>
-                    <p><strong>Live.</strong> The last six sabotage and equipment items joined the game:</p>
-                    <ul>
-                        <li>Pocket Sand</li>
-                        <li>Confetti Trick Ball</li>
-                        <li>Remote-Control Monster Truck</li>
-                        <li>Super-Scuffed Ball</li>
-                        <li>Light-Up Sneakers</li>
-                        <li>Oven-Mitt Glove</li>
-                    </ul>
-                    <p>The game also remembers in-game cash, a favorite kid and a win-loss record. These are saved only in the player's own browser. A Dirty Underdog bonus helps teams that fall behind.</p>
-
-                    <h4>Phase 3 &mdash; Taking the Chaos Elsewhere</h4>
-                    <p><strong>Live.</strong> The first three parks. A fourth arrived on Christmas Day.</p>
-                    <ul>
-                        <li><strong>Suburban Backyard:</strong> A breakable greenhouse, sprinklers and the riding lawnmower</li>
-                        <li><strong>Neighborhood Cul-de-Sac:</strong> A drivable shopping cart, car alarms and a roaming ice cream truck</li>
-                        <li><strong>Golf Course Edge:</strong> A two-person golf cart, sand traps and popping turf sprinklers</li>
-                    </ul>
-
-                    <h4>Phase 4 &mdash; Questionably Professional Sports Coverage</h4>
-                    <p><strong>Live.</strong> Twelve-year-old Pippa "Stats" Callahan and lawn-chair dad "Coach" Greg call the action through on-screen captions, with instant replays of the biggest moments. Players can name their teams and choose how much chaos they want:</p>
-                    <ul>
-                        <li><strong>Just Play Ball:</strong> Traditional baseball without sabotage or fighting.</li>
-                        <li><strong>Neighborhood Rivalry:</strong> A balanced combination of baseball and mischief.</li>
-                        <li><strong>Absolute Mayhem:</strong> For players who have abandoned all reasonable expectations of an organized sporting event.</li>
-                    </ul>
-
-                    <h3>Christmas Day: The Mayhem Update</h3>
-                    <p><strong>Live.</strong> The baseball was fun. The real fun was messing with your friends, so I spent Christmas Day building more ways to do it.</p>
-                    <ul>
-                        <li><strong>The Grass Island:</strong> A fourth park, where the street is in play and so is the traffic. A big pine tree has a habit of eating fly balls.</li>
-                        <li><strong>The break between innings:</strong> Sixty seconds of undrafted kids putting on a show. Players can bet with pretend in-game cash, shop, roam the field or use the distraction to set traps.</li>
-                        <li><strong>Eight break shows:</strong> Dizzy bat race, shell game, sack race, water-balloon hot potato, wheelbarrow relay, beach-ball bumper sumo, blindfolded tee whack and boombox freeze dance.</li>
-                        <li><strong>Hidden mines:</strong> Five varieties can be buried and are hidden from everyone, including the player who planted them. They can catch your own team, too.</li>
-                        <li><strong>Hired help:</strong> Pay another kid to sneak a trap onto the field. The cheap one trips a lot.</li>
-                        <li><strong>Grudges and trouble:</strong> Grab and throw, steal items from hands, heckle, start fights that spread, and occasionally trigger the Secret Bench Mob.</li>
-                        <li><strong>A yard you can wreck:</strong> Fences, flower beds, a kiddie pool and three garden gnomes who did nothing wrong.</li>
-                        <li><strong>Backyard Awards:</strong> End-of-game superlatives recognizing the memorable moments.</li>
-                    </ul>
-                    <p>There are 60-second breaks when teams switch sides, and matches can run for 2, 5 or 9 innings. The Market also offers special bats, balls, shoes, a cart, bribes for T-Bone and undercover helpers. A four-slot carry system gives players two hands and two pockets, while keeping the bat protected.</p>
-                    <p>Nobody gets hurt. Pranks slow you down, knock you over or cost you what you're holding. One hard rule: nobody can take your bat.</p>
-
-                    <h4>What's Next</h4>
-                    <p>I'm still playtesting, balancing and improving the graphics. Ideas on my list include livelier character animation, reactions from a grumpy neighbor and more detailed match statistics.</p>
-                    <p>This list is intentionally flexible. Features may change as development and playtesting continue.</p>
-
-                    <h3>Not Everything Needs to Be Productive</h3>
-                    <p>Building something purely for entertainment is just as fulfilling to me as building a healthcare application.</p>
-                    <p>It's simply a different piece of who I am.</p>
-                    <p>I love solving real-world problems for people. I also love laughing, experimenting and making things that exist for no other reason than being enjoyable.</p>
-                    <p>Every project surprises me with something new I can build or understand.</p>
-                    <p>I'm proud that I was able to take an imaginative idea, coordinate multiple creative and technical tools, make dozens of product decisions and end the day with a playable multiplayer sports prototype.</p>
-                    <p>There is still plenty I want to improve.</p>
-                    <p>But BrawlPark started as a way to amuse myself on Christmas Eve.</p>
-                    <p>And it worked.</p>
-                    <p>Now, if I could just convince my actual friends to play.</p>
-
-                    <blockquote>Play Ball. Play Dirty.</blockquote>
-
-                    <p><a class="p-button" href="https://wiffle-ball.rdearry.workers.dev/" target="_blank" rel="noopener noreferrer">Launch Game &#8599;</a></p>
+                    <p class="p-notice">
+                        An individually designed recreational
+                        prototype. Features remain under development.
+                        This project is not a clinically validated
+                        therapeutic intervention.
+                    </p>
 
                 </div>
 
             </details>
 
             <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
-
         </article>
 
-
-        <!-- =============================================
-             PROJECT 13 â€” PROJECT STARDUST
-        ============================================== -->
-
-        <article class="p-project" id="project-stardust">
-
-            <div class="p-project-topline">
-                <span>PROJECT STUDY / 013</span>
-                <span>INTERACTIVE STORY</span>
-            </div>
-
-            <p class="p-category">INTERACTIVE STORYTELLING / CREATIVE DEVELOPMENT / FAN PROJECT</p>
-
-            <h2>Project Stardust</h2>
-
-            <h3 class="p-project-subtitle">A journal entry with a rebellion hiding inside it.</h3>
-
-            <p class="p-tagline">An optional interactive story unfolding behind a readable journal entry.</p>
-
-            <p class="p-status">Live, still evolving</p>
-
-            <figure class="p-project-image">
-                <a href="stardust-prototype.html#sd-initiate">
-                    <img src="images/project-stardust.webp" alt="Project Stardust Rebel operations desk surrounding Journal 005, with a Death Star reconstruction schematic, fleet tracking, sensor feed and Spotify player visible." width="900" height="459" loading="lazy" decoding="async">
-                </a>
-                <figcaption>FIG. 013 &mdash; A rebellion hiding inside a journal entry.</figcaption>
-            </figure>
-
-            <p class="p-project-intro">I wrote a journal entry about why I love <em>Rogue One</em>. Then I hid a button in it. Press it and the page becomes a Rebel operations desk, with ships launching, messages coming in and a Death Star schematic slowly filling in while you read. It was supposed to be a small extra. It got out of hand.</p>
-
-            <div class="p-tags">
-                <span>Interactive Storytelling</span>
-                <span>JavaScript</span>
-                <span>Animation</span>
-                <span>Accessibility</span>
-                <span>Creative Direction</span>
-                <span>AI-Assisted Development</span>
-                <span>Fan Project</span>
-            </div>
-
-            <div class="p-project-actions">
-                <a class="p-button" href="stardust-prototype.html#sd-initiate">Enter Stardust Protocol &#8599;</a>
-                <a class="p-button p-button-secondary" href="stardust-prototype.html">Read Journal 005 &#8599;</a>
-            </div>
-
-            <details class="p-case-study">
-                <summary>
-                    <span>Explore the complete case study</span>
-                    <span class="p-expand" aria-hidden="true"></span>
-                </summary>
-                <div class="p-case-content">
-                    <h3>It Started With One Little Button</h3>
-                    <p>Project Stardust was never supposed to become a project of its own.</p>
-                    <p>I had written a journal entry about <em>Rogue One</em>, a film I've always loved. I wanted to add one small interactive detail: a button that would let readers step inside the Rebellion for a moment.</p>
-                    <p>That was the entire idea.</p>
-                    <p>But I kept noticing things. If there was an operations desk, it needed to feel like a real place. If there were ships, they needed somewhere to go. If intelligence was arriving, it needed to change what was happening. If the Death Star was being reconstructed, the stolen plans needed to arrive at the right moment.</p>
-                    <p>Every little detail opened another possibility.</p>
-                    <p>I wasn't following a grand development plan. I was following the feeling that something could be a little better, a little more convincing, or a little more connected. What started as a small addition to a journal entry gradually became an interactive environment with its own story, timing, characters and evolving events.</p>
-
-                    <h3>Building a Living Rebel Operations Desk</h3>
-                    <p>The experience grew into an optional Rebel operations environment that unfolds behind the original journal entry.</p>
-                    <p>A fleet of ships launches, appears on radar, moves through the story and generates incoming communications. Eight original ship images represent seven ship types. Flight activity, radar contacts and a remote battle feed help make the operations desk feel active rather than decorative.</p>
-                    <p>The Death Star schematic develops over a shared two-minute story clock. Information arrives, the structure takes shape, and the stolen plans eventually complete the picture.</p>
-                    <p>That timing matters. I didn't want the experience to be a collection of unrelated animations. Events needed to happen in a meaningful order, and the reader needed to feel that something was unfolding even when they weren't actively interacting with it.</p>
-
-                    <h3>The Details Became the Experience</h3>
-                    <p>The project eventually grew to include five development stages, 185 written transmissions and 69 conversations.</p>
-                    <p>The droids became part of the personality of the experience. Their exchanges aren't simply background text; they give the operations environment humor, tension and a sense of ongoing activity.</p>
-                    <p>Once the plans arrive, another experience becomes available: a 67-second wireframe simulation of the attack run, accompanied by the droids' commentary about the odds.</p>
-                    <p>Return visits introduce another layer. Previously heard conversations take their turn rather than simply repeating, and the simulation's odds improve.</p>
-                    <p>These are details many visitors might never consciously notice. That was never a reason to leave them out.</p>
-
-                    <h3>The Reader Always Comes First</h3>
-                    <p>There was one design principle I didn't want to compromise: the interactive experience could never take ownership of the journal.</p>
-                    <p>It had to remain optional. Readers could initiate it, pause it or ignore it entirely. Reduced-motion preferences are respected, and the experience was designed around the existing reading and music experience rather than replacing it.</p>
-                    <p>I wanted the reader to feel that they had discovered something, not that the page had hijacked their attention.</p>
-                    <p>That distinction influenced decisions throughout development, from animation timing to the way the operations interface shares space with the original article.</p>
-
-                    <h3>What I Learned From Following the Details</h3>
-                    <p>Project Stardust taught me something about how I approach creative and technical work.</p>
-                    <p>I don't always know where an idea will end when I begin. Sometimes I start with a very small improvement and discover that the underlying experience has much more potential than I initially recognized.</p>
-                    <p>The important part is being willing to keep asking questions. Does this feel right? Does this detail belong? Does it make the experience more coherent? Is there a better way to do it?</p>
-                    <p>The project became an exercise in creative direction, interactive storytelling, JavaScript, animation, coordinated state and timing, accessibility and iterative development.</p>
-                    <p>It also reinforced something I believe applies well beyond creative projects: quality isn't only about the big features. It's often the accumulation of small decisions that makes something feel considered.</p>
-                    <p><strong>Stardust was supposed to be a little extra in a journal entry. I kept improving it because the little things mattered. They still do.</strong></p>
-                </div>
-            </details>
-
-            <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Star Wars, Rogue One, their characters and ship designs remain the property of their respective rights holders. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
-
-        </article>
-
-
-        <!-- =============================================
-             PROJECT 05 â€” MOONFIELD STABLES
-        ============================================== -->
-
-        <article class="p-project" id="moonfield">
+<article class="p-project" id="moonfield">
 
             <div class="p-project-topline">
                 <span>PROJECT STUDY / 005</span>
@@ -2496,12 +3035,7 @@
             <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
         </article>
 
-
-        <!-- =============================================
-             PROJECT 06 â€” SATURDAY SECRETS
-        ============================================== -->
-
-        <article class="p-project" id="saturday">
+<article class="p-project" id="saturday">
 
             <div class="p-project-topline">
                 <span>PROJECT STUDY / 006</span>
@@ -2669,12 +3203,14 @@
             <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
         </article>
 
+</details>
 
-        <!-- =============================================
-             COLLECTION II â€” WORK IN DEVELOPMENT
-        ============================================== -->
-
-        <section class="p-section-heading" id="development-archive">
+<details class="p-collection" id="collection-development">
+    <summary>
+        <strong>Development Archive</strong>
+        <span>Explore projects still taking shape</span>
+    </summary>
+<section class="p-section-heading" id="development-archive">
 
             <p class="p-kicker">
                 COLLECTION IV / THE DEVELOPMENT ARCHIVE
@@ -2689,13 +3225,7 @@
             </p>
 
         </section>
-
-
-        <!-- =============================================
-             PROJECT 07 â€” NEON MERIDIAN
-        ============================================== -->
-
-        <article class="p-project p-neon" id="neon-meridian">
+<article class="p-project p-neon" id="neon-meridian">
 
             <div class="p-project-topline">
                 <span>DEVELOPMENT STUDY / 007</span>
@@ -2959,6 +3489,68 @@
 
             <p class="p-project-rights">Original project contributions and case study &copy; Rebecca Dearry, RN. Third-party materials remain subject to their respective rights and licenses. <a href="intellectual-property.html">Intellectual property notice</a>.</p>
         </article>
+</details>
+
+
+
+
+        <!-- =============================================
+             PROJECT 07 â€” NEON MERIDIAN
+        ============================================== -->
+
+
+
+
+
+        <!-- =============================================
+             PROJECT 13 â€” PROJECT STARDUST
+        ============================================== -->
+
+
+
+
+        <!-- =============================================
+             PROJECT 05 â€” MOONFIELD STABLES
+        ============================================== -->
+
+
+
+
+
+
+
+        <!-- =============================================
+             PROJECT 11 - RIDLEY'S ELEVATOR ADVENTURES
+        ============================================== -->
+
+
+
+
+
+        <!-- =============================================
+             PROJECT 12 - BRAWLPARK
+        ============================================== -->
+
+
+
+
+
+        <!-- =============================================
+             PROJECT 06 â€” SATURDAY SECRETS
+        ============================================== -->
+
+
+
+
+        <!-- =============================================
+             COLLECTION II â€” WORK IN DEVELOPMENT
+        ============================================== -->
+
+                <!-- =============================================
+             PROJECT 14 - RIDLEY'S COMBINED ADVENTURE
+        ============================================== -->
+
+
 
 
         <!-- =============================================
@@ -3294,6 +3886,28 @@
         data-cf-beacon='{"token": "5d217c2c19114db9856373a0dcaa0ede"}'>
 </script>
 <!-- End Cloudflare Web Analytics -->
+
+<script id="collection-navigation-handler">
+document.addEventListener("click", function(event) {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+
+    const id = link.getAttribute("href").slice(1);
+    const target = document.getElementById(id);
+    const collection = target?.closest(".p-collection");
+
+    if (collection) collection.open = true;
+});
+
+window.addEventListener("DOMContentLoaded", function() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id) return;
+
+    const target = document.getElementById(id);
+    const collection = target?.closest(".p-collection");
+
+    if (collection) collection.open = true;
+});
+</script>
 </body>
 </html>
-

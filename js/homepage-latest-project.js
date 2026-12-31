@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 
 /*
  * Homepage latest project announcement.
@@ -37,7 +37,7 @@
 
         const entries = Array.from(
             doc.querySelectorAll(
-                "#project-updates > a.p-release-row"
+                "#project-updates a.p-release-row"
             )
         ).map(row => {
             const time = row.querySelector("time[datetime]");

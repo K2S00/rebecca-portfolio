@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 
 /*
  * Portfolio publication log
@@ -16,6 +16,7 @@
         const log = document.getElementById("project-updates");
 
         if (!log || log.dataset.archiveReady === "true") return;
+        if (log.classList.contains("p-release-columns")) return;
 
         const archive = log.querySelector(".p-release-archive");
         const details = archive && archive.closest("details");
